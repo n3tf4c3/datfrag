@@ -1,0 +1,30 @@
+{
+  "ambiente": "Microsoft Edge headless, painel local do Estrato, perfil e arquivos temporários exclusivos do teste",
+  "geometria": {
+    "roteiro": "node qa/MapaBlocos.cjs",
+    "aprovado": true,
+    "verificado": ["proporção de bytes e de variação absoluta", "nenhuma sobreposição", "soma das áreas", "cinco formatos de janela", "retângulo de um byte sem área mínima", "estabilidade da ordenação"]
+  },
+  "historico": {
+    "blocos": 7,
+    "selecoesAtivas": 1,
+    "seletorDePeriodo": true,
+    "previaManual": true,
+    "cursorMudouDeCelula": true,
+    "encerrarPrevia": true,
+    "movimentoReduzido": {"previaAutomatica": false, "cursoresVisiveis": 0, "duracaoTransicao": "0s"}
+  },
+  "leituraLocal": {
+    "entrada": "Seleção de um diretório de teste no input webkitdirectory do navegador",
+    "arquivos": 6,
+    "pastas": 5,
+    "totalBytes": 129024,
+    "filhosNaRaiz": {"target": 98304, "node_modules": 16384, "src": 8192, "logs": 4096, "Cargo.lock": 2048},
+    "abrirPastaEVoltar": true,
+    "lotes": {"arquivosDeTeste": 3000, "bytesPorArquivo": 4096, "pastas": 4, "atualizacoesComItensAtivos": 21, "itensAtivosAoTerminar": 0}
+  },
+  "tela": {
+    "desktop": {"largura": 1400, "altura": 1000, "rolagemHorizontal": false},
+    "mobile": {"largura": 390, "altura": 844, "mapaHistoricoPx": 340, "mapaVarreduraPx": 344, "rolagemHorizontal": false}
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "ambiente": "Windows Sandbox",
+  "prova": "Leitura real do Registro nas duas etapas, com atribuições controladas para verificar a projeção do catálogo.",
+  "verificacoes": {
+    "tipoAntes": true,
+    "tipoDepois": true,
+    "valorApagado": true,
+    "novaComBytes": true,
+    "semVizinho": true,
+    "protegida": true,
+    "permissao": true,
+    "exclusaoImplicita": true,
+    "exclusaoExplicita": true,
+    "subchaveSemProva": true,
+    "vistaCompartilhada": true,
+    "conflitoNaOutraVista": true,
+    "operacaoIncompativel": true
+  },
+  "antesMs": 80,
+  "depoisMs": 29,
+  "chavesInspecionadas": 105
+}

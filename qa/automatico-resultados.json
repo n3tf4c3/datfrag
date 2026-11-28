@@ -1,0 +1,275 @@
+{
+  "sete": {
+    "sessao": "b7778d4cc8a54a1ca4807564aeb6621f",
+    "destinoAnterior": "Ausente",
+    "arquivos": 107,
+    "arquivosReversiveisNoDestino": 105,
+    "itensObservados": 269,
+    "elegiveis": 127,
+    "diferencas": 127,
+    "xmlBytes": 32081065,
+    "raiz": {
+      "Pid": 5108,
+      "Amostras": 10,
+      "PeakWorkingSetBytes": 17760256,
+      "MaiorPrivateBytesObservado": 6750208
+    },
+    "modulos": 36,
+    "reversaoIndividual": [
+      {
+        "Kind": "File",
+        "Name": "",
+        "Path": "C:\\Program Files\\7-Zip\\7z.dll"
+      }
+    ],
+    "resultadoDoLote": [
+      {
+        "Name": "Applied",
+        "Count": 123
+      },
+      {
+        "Name": "Blocked",
+        "Count": 3
+      },
+      {
+        "Name": "AlreadyApplied",
+        "Count": 1
+      }
+    ],
+    "executavel7z": {
+      "motivo": "",
+      "outrosEscritores": []
+    },
+    "verificacoes": {
+      "sessaoReabertaIntegra": true,
+      "modoAutomatico": true,
+      "instalados107Arquivos": true,
+      "executavelDescobertoNoDestino": true,
+      "desfazerIndividual": true,
+      "registroAnterior": true,
+      "escritaPosteriorPreservada": true,
+      "vizinhosPreservados": true,
+      "idempotente": true,
+      "requestersVssEncerrados": true
+    }
+  },
+  "paiEFilho": {
+    "sessao": "40b88c233af94c26b07766fac91218a4",
+    "diferencas": 14,
+    "itensObservados": 17,
+    "elegiveis": 14,
+    "xmlBytes": 37549428,
+    "reversoes": [
+      {
+        "Name": "Applied",
+        "Count": 12
+      },
+      {
+        "Name": "Blocked",
+        "Count": 2
+      }
+    ],
+    "pidPai": 4688,
+    "pidFilho": 4716,
+    "milissegundosEntreSaidas": 2446.0,
+    "verificacoes": {
+      "sessaoReabertaIntegra": true,
+      "modoAutomatico": true,
+      "paiEFilhoDistintos": true,
+      "terceiroForaDaArvore": true,
+      "doisObjetosComAutoriaMistaBloqueados": true,
+      "sessaoDescobriuCaminhosAleatorios": true,
+      "vizinhoForaDoCatalogo": true,
+      "paiArquivoCapturado": true,
+      "paiRegistroCapturado": true,
+      "filhoArquivoCapturado": true,
+      "filhoRegistroCapturado": true,
+      "paiArquivoCriadoRemovido": true,
+      "paiArquivoModificadoRestaurado": true,
+      "paiArquivoApagadoRestaurado": true,
+      "paiValorCriadoRemovido": true,
+      "paiValorModificadoRestaurado": true,
+      "paiValorApagadoRestaurado": true,
+      "filhoArquivoCriadoRemovido": true,
+      "filhoArquivoModificadoRestaurado": true,
+      "filhoArquivoApagadoRestaurado": true,
+      "filhoValorCriadoRemovido": true,
+      "filhoValorModificadoRestaurado": true,
+      "filhoValorApagadoRestaurado": true,
+      "terceiroPreservado": true,
+      "posteriorPreservado": true,
+      "vizinhoPreservado": true,
+      "requestersVssEncerrados": true
+    }
+  },
+  "registro": {
+    "antesMs": 67,
+    "depoisMs": 32,
+    "chavesInspecionadas": 107,
+    "verificacoes": {
+      "tipoAntes": true,
+      "tipoDepois": true,
+      "valorApagado": true,
+      "novaComBytes": true,
+      "semVizinho": true,
+      "protegida": true,
+      "permissao": true,
+      "exclusaoImplicita": true,
+      "exclusaoExplicita": true,
+      "subchaveSemProva": true,
+      "vistaCompartilhada": true,
+      "conflitoNaOutraVista": true,
+      "operacaoIncompativel": true
+    }
+  },
+  "interface": {
+    "valorAnteriorConferido": true,
+    "traceBytes": 33823816,
+    "campoUnico": true,
+    "botaoInstalar": true,
+    "desfazerSelecionado": true,
+    "revisaoAutomatica": true
+  },
+  "revisao": {
+    "CamposDeCaminho": 1,
+    "Abas": 4,
+    "Diferencas": 7,
+    "LinhasNaRevisao": 17,
+    "Operacoes": 17,
+    "Processos": 2
+  },
+  "vss": {
+    "doisEstadosAcessiveis": true,
+    "liberouAposQueda": false,
+    "outraSombraContinua": true,
+    "liberouAposSaidaNormal": true,
+    "leituraAposInterrupcaoForcada": {
+      "segundos": 49,
+      "primeiroAindaAcessivel": true,
+      "segundoAindaAcessivel": true
+    }
+  },
+  "seteNtfs": {
+    "sessao": "a514ee794eee4f8686f7904273850f23",
+    "arquivosInstalados": 107,
+    "arquivosReversiveisNoDestino": 2,
+    "itensObservados": 268,
+    "elegiveis": 22,
+    "diferencas": 22,
+    "traceBytes": 36506937,
+    "reversoes": [
+      {
+        "Name": "Applied",
+        "Count": 19
+      },
+      {
+        "Name": "AlreadyApplied",
+        "Count": 1
+      },
+      {
+        "Name": "Blocked",
+        "Count": 2
+      }
+    ],
+    "selecaoIndividual": [
+      {
+        "Kind": "File",
+        "Name": "",
+        "Path": "R:\\estrato-qa-790b749411bf43c68b63b163839755a1\\temp\\Produto-790b749411bf43c68b63b163839755a1\\7zFM.exe"
+      }
+    ],
+    "motivo7zExe": "Outro processo modificou o objeto ou um ancestral durante a sessão.",
+    "escritores7zExe": [
+      "System (4)"
+    ],
+    "verificacoes": {
+      "sessaoReabertaIntegra": true,
+      "modoAutomatico": true,
+      "instalados107Arquivos": true,
+      "executavelDescobertoNoDestino": true,
+      "arquivoComReversaoNoNTFS": true,
+      "desfazerIndividual": true,
+      "registroAnterior": true,
+      "escritaPosteriorPreservada": true,
+      "vizinhosPreservados": true,
+      "idempotente": true,
+      "requestersVssEncerrados": true
+    }
+  },
+  "repeticaoNtfs": {
+    "aprovado": false,
+    "verificacoes": {
+      "sessaoReabertaIntegra": true,
+      "modoAutomatico": true,
+      "instalados107Arquivos": true,
+      "executavelDescobertoNoDestino": true,
+      "arquivoComReversaoNoNTFS": false,
+      "desfazerIndividual": true,
+      "registroAnterior": true,
+      "escritaPosteriorPreservada": true,
+      "vizinhosPreservados": true,
+      "idempotente": true,
+      "requestersVssEncerrados": true
+    },
+    "arquivosReversiveisNoDestino": 0,
+    "escritores7zExe": [
+      "System (4)"
+    ],
+    "motivo7zExe": "Outro processo modificou o objeto ou um ancestral durante a sessão.",
+    "reversoes": [
+      {
+        "Name": "Applied",
+        "Count": 19
+      },
+      {
+        "Name": "Blocked",
+        "Count": 2
+      },
+      {
+        "Name": "AlreadyApplied",
+        "Count": 1
+      }
+    ],
+    "sessao": "d40261f27a33462d82c1c8b6483f75ed",
+    "traceBytes": 35862401
+  },
+  "repeticaoPadrao": {
+    "aprovado": true,
+    "sessao": "04b3620c9c4d4d38af030a8881cb5dfe",
+    "verificacoes": {
+      "sessaoReabertaIntegra": true,
+      "modoAutomatico": true,
+      "instalados107Arquivos": true,
+      "executavelDescobertoNoDestino": true,
+      "desfazerIndividual": true,
+      "registroAnterior": true,
+      "escritaPosteriorPreservada": true,
+      "vizinhosPreservados": true,
+      "idempotente": true,
+      "requestersVssEncerrados": true
+    },
+    "arquivosInstalados": 107,
+    "arquivosRestantes": 2,
+    "arquivosRemovidosNoDestino": 105,
+    "exemplosPreservados": [
+      "History.txt",
+      "Lang\\cs.txt"
+    ],
+    "arquivosReversiveisNoDestino": 106,
+    "reversoes": [
+      {
+        "Name": "Applied",
+        "Count": 124
+      },
+      {
+        "Name": "Blocked",
+        "Count": 3
+      },
+      {
+        "Name": "AlreadyApplied",
+        "Count": 1
+      }
+    ],
+    "traceBytes": 31466112
+  }
+}

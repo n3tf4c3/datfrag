@@ -1,0 +1,1030 @@
+{
+  "cenario": "Windows Sandbox · instalação padrão",
+  "versao": "26.06",
+  "sha256": "9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec",
+  "instalador": "7z2606-x64.exe",
+  "pid": 1352,
+  "exitCode": 0,
+  "totalArquivos": 107,
+  "bytesArquivos": 5899436.0,
+  "arquivos": [
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\7-zip.chm",
+      "bytes": 127444
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\7-zip.dll",
+      "bytes": 101888
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\7-zip32.dll",
+      "bytes": 67584
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\7z.dll",
+      "bytes": 1897984
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\7z.exe",
+      "bytes": 574464
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\7z.sfx",
+      "bytes": 214016
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\7zCon.sfx",
+      "bytes": 193024
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\7zFM.exe",
+      "bytes": 1001472
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\7zG.exe",
+      "bytes": 722432
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\descript.ion",
+      "bytes": 366
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\History.txt",
+      "bytes": 12451
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\af.txt",
+      "bytes": 4621
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\an.txt",
+      "bytes": 7372
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ar.txt",
+      "bytes": 13661
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ast.txt",
+      "bytes": 4967
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\az.txt",
+      "bytes": 10289
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ba.txt",
+      "bytes": 10837
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\be.txt",
+      "bytes": 11457
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\bg.txt",
+      "bytes": 17574
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\bn.txt",
+      "bytes": 14633
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\br.txt",
+      "bytes": 4953
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ca.txt",
+      "bytes": 9747
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\co.txt",
+      "bytes": 11444
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\cs.txt",
+      "bytes": 9720
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\cy.txt",
+      "bytes": 4812
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\da.txt",
+      "bytes": 7870
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\de.txt",
+      "bytes": 10040
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\el.txt",
+      "bytes": 18214
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\en.ttt",
+      "bytes": 7881
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\eo.txt",
+      "bytes": 4848
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\es.txt",
+      "bytes": 10597
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\et.txt",
+      "bytes": 6667
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\eu.txt",
+      "bytes": 8399
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ext.txt",
+      "bytes": 7317
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\fa.txt",
+      "bytes": 13282
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\fi.txt",
+      "bytes": 8517
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\fr.txt",
+      "bytes": 10866
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\fur.txt",
+      "bytes": 7113
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\fy.txt",
+      "bytes": 6029
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ga.txt",
+      "bytes": 7906
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\gl.txt",
+      "bytes": 9099
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\gu.txt",
+      "bytes": 17365
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\he.txt",
+      "bytes": 10909
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\hi.txt",
+      "bytes": 17467
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\hr.txt",
+      "bytes": 8122
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\hu.txt",
+      "bytes": 10401
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\hy.txt",
+      "bytes": 13636
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\id.txt",
+      "bytes": 8739
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\io.txt",
+      "bytes": 4604
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\is.txt",
+      "bytes": 8251
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\it.txt",
+      "bytes": 9906
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ja.txt",
+      "bytes": 12890
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ka.txt",
+      "bytes": 17799
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\kaa.txt",
+      "bytes": 7698
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\kab.txt",
+      "bytes": 8094
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\kk.txt",
+      "bytes": 10328
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ko.txt",
+      "bytes": 10489
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ku-ckb.txt",
+      "bytes": 11933
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ku.txt",
+      "bytes": 5370
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ky.txt",
+      "bytes": 12052
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\lij.txt",
+      "bytes": 7471
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\lt.txt",
+      "bytes": 10016
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\lv.txt",
+      "bytes": 5016
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\mk.txt",
+      "bytes": 8352
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\mn.txt",
+      "bytes": 8069
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\mng.txt",
+      "bytes": 19786
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\mng2.txt",
+      "bytes": 21169
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\mr.txt",
+      "bytes": 10395
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ms.txt",
+      "bytes": 4785
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\nb.txt",
+      "bytes": 5649
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ne.txt",
+      "bytes": 13050
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\nl.txt",
+      "bytes": 9608
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\nn.txt",
+      "bytes": 5525
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\pa-in.txt",
+      "bytes": 14259
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\pl.txt",
+      "bytes": 9911
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ps.txt",
+      "bytes": 8236
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\pt-br.txt",
+      "bytes": 10094
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\pt.txt",
+      "bytes": 10167
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ro.txt",
+      "bytes": 10040
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ru.txt",
+      "bytes": 15936
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\sa.txt",
+      "bytes": 18834
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\si.txt",
+      "bytes": 18706
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\sk.txt",
+      "bytes": 10209
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\sl.txt",
+      "bytes": 8407
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\sq.txt",
+      "bytes": 5579
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\sr-spc.txt",
+      "bytes": 11589
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\sr-spl.txt",
+      "bytes": 6765
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\sv.txt",
+      "bytes": 8711
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\sw.txt",
+      "bytes": 8039
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ta.txt",
+      "bytes": 12057
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\tg.txt",
+      "bytes": 14632
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\th.txt",
+      "bytes": 15450
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\tk.txt",
+      "bytes": 8736
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\tr.txt",
+      "bytes": 9754
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\tt.txt",
+      "bytes": 13706
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\ug.txt",
+      "bytes": 10982
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\uk.txt",
+      "bytes": 16419
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\uz-cyrl.txt",
+      "bytes": 14672
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\uz.txt",
+      "bytes": 8888
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\va.txt",
+      "bytes": 9508
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\vi.txt",
+      "bytes": 8111
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\yo.txt",
+      "bytes": 10469
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\zh-cn.txt",
+      "bytes": 8236
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Lang\\zh-tw.txt",
+      "bytes": 8383
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\License.txt",
+      "bytes": 6031
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\readme.txt",
+      "bytes": 1711
+    },
+    {
+      "caminho": "C:\\Program Files\\7-Zip\\Uninstall.exe",
+      "bytes": 17408
+    }
+  ],
+  "registro": [
+    {
+      "nome": "Path64",
+      "tipo": "String",
+      "depois": "C:\\Program Files\\7-Zip\\"
+    },
+    {
+      "nome": "Path",
+      "tipo": "String",
+      "depois": "C:\\Program Files\\7-Zip\\"
+    }
+  ],
+  "escritasRegistro": [
+    {
+      "caminho": "HKCR\\*\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 2
+    },
+    {
+      "caminho": "HKCR\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\(Default)",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKCR\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\(Default)",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKCR\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\ThreadingModel",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKCR\\Directory\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 2
+    },
+    {
+      "caminho": "HKCR\\Directory\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 2
+    },
+    {
+      "caminho": "HKCR\\Drive\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 2
+    },
+    {
+      "caminho": "HKCR\\Folder\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 2
+    },
+    {
+      "caminho": "HKCR\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\(Default)",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKCR\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\(Default)",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKCR\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\ThreadingModel",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\7-Zip\\Path",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\7-Zip\\Path64",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\418A073AA3BC1C75",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 5
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe\\(Default)",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe\\Path",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip\\DisplayIcon",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip\\DisplayName",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip\\DisplayVersion",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip\\EstimatedSize",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip\\InstallLocation",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip\\NoModify",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip\\NoRepair",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip\\Publisher",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip\\QuietUninstallString",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip\\UninstallString",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip\\VersionMajor",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip\\VersionMinor",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKU\\.DEFAULT\\Software\\7-Zip\\Path",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKU\\.DEFAULT\\Software\\7-Zip\\Path64",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap\\AutoDetect",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 2
+    },
+    {
+      "caminho": "HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap\\IntranetName",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 2
+    },
+    {
+      "caminho": "HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap\\ProxyBypass",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 2
+    },
+    {
+      "caminho": "HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap\\UNCAsIntranet",
+      "operacoes": [
+        "RegSetValue"
+      ],
+      "eventos": 2
+    }
+  ],
+  "arquivosExternos": [
+    {
+      "caminho": "C:\\$LogFile",
+      "operacoes": [
+        "WriteFile"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "C:\\$Mft",
+      "operacoes": [
+        "WriteFile"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip",
+      "operacoes": [
+        "CreateFile"
+      ],
+      "eventos": 1
+    },
+    {
+      "caminho": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+      "operacoes": [
+        "CreateFile",
+        "WriteFile"
+      ],
+      "eventos": 2
+    },
+    {
+      "caminho": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+      "operacoes": [
+        "CreateFile",
+        "WriteFile"
+      ],
+      "eventos": 2
+    }
+  ],
+  "modulos": [
+    {
+      "caminho": "C:\\Windows\\Temp\\estrato-real-7zip\\7z2606-x64.exe",
+      "bytes": 69632,
+      "versao": "26.06"
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\cscapi.dll",
+      "bytes": 77824,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\ntshrui.dll",
+      "bytes": 704512,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\linkinfo.dll",
+      "bytes": 61440,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\virtdisk.dll",
+      "bytes": 94208,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\urlmon.dll",
+      "bytes": 1966080,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\iertutil.dll",
+      "bytes": 2904064,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\srvcli.dll",
+      "bytes": 167936,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\propsys.dll",
+      "bytes": 999424,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\windows.storage.dll",
+      "bytes": 9175040,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\netutils.dll",
+      "bytes": 53248,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\kernel.appcore.dll",
+      "bytes": 110592,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\sspicli.dll",
+      "bytes": 303104,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\cfgmgr32.dll",
+      "bytes": 335872,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\profapi.dll",
+      "bytes": 167936,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\gdi32full.dll",
+      "bytes": 1216512,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\msvcp_win.dll",
+      "bytes": 667648,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\bcryptprimitives.dll",
+      "bytes": 704512,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\KernelBase.dll",
+      "bytes": 4231168,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\ucrtbase.dll",
+      "bytes": 1359872,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\win32u.dll",
+      "bytes": 159744,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\ole32.dll",
+      "bytes": 1675264,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\rpcrt4.dll",
+      "bytes": 1146880,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\shlwapi.dll",
+      "bytes": 425984,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\user32.dll",
+      "bytes": 1957888,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\SHCore.dll",
+      "bytes": 1015808,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\kernel32.dll",
+      "bytes": 831488,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\gdi32.dll",
+      "bytes": 176128,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\sechost.dll",
+      "bytes": 688128,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\shell32.dll",
+      "bytes": 8060928,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\clbcatq.dll",
+      "bytes": 716800,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\combase.dll",
+      "bytes": 3821568,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\oleaut32.dll",
+      "bytes": 892928,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\advapi32.dll",
+      "bytes": 770048,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\msvcrt.dll",
+      "bytes": 692224,
+      "versao": ""
+    },
+    {
+      "caminho": "\\Device\\vmsmb\\VSMB-{dcc079ae-60ba-4d07-847c-3493609c0870}\\os\\Windows\\System32\\ntdll.dll",
+      "bytes": 2539520,
+      "versao": ""
+    }
+  ],
+  "peakWorkingSet": 17743872,
+  "peakPrivateBytes": 6750208,
+  "amostras": [
+    {
+      "hora": "2026-11-28T03:40:30.6308863-04:00",
+      "workingSet": 10186752,
+      "privados": 6750208,
+      "picoWorkingSet": 10186752,
+      "pid": 1352
+    },
+    {
+      "hora": "2026-11-28T03:40:30.6841794-04:00",
+      "workingSet": 9256960,
+      "privados": 2052096,
+      "picoWorkingSet": 13217792,
+      "pid": 1352
+    },
+    {
+      "hora": "2026-11-28T03:40:30.70001-04:00",
+      "workingSet": 12603392,
+      "privados": 2347008,
+      "picoWorkingSet": 13217792,
+      "pid": 1352
+    },
+    {
+      "hora": "2026-11-28T03:40:30.7160024-04:00",
+      "workingSet": 14786560,
+      "privados": 2641920,
+      "picoWorkingSet": 14786560,
+      "pid": 1352
+    },
+    {
+      "hora": "2026-11-28T03:40:30.7318649-04:00",
+      "workingSet": 15802368,
+      "privados": 2678784,
+      "picoWorkingSet": 15802368,
+      "pid": 1352
+    },
+    {
+      "hora": "2026-11-28T03:40:30.7477962-04:00",
+      "workingSet": 15929344,
+      "privados": 2723840,
+      "picoWorkingSet": 15929344,
+      "pid": 1352
+    },
+    {
+      "hora": "2026-11-28T03:40:30.763674-04:00",
+      "workingSet": 16052224,
+      "privados": 2736128,
+      "picoWorkingSet": 16052224,
+      "pid": 1352
+    },
+    {
+      "hora": "2026-11-28T03:40:30.7796153-04:00",
+      "workingSet": 16130048,
+      "privados": 2752512,
+      "picoWorkingSet": 16130048,
+      "pid": 1352
+    },
+    {
+      "hora": "2026-11-28T03:40:30.7956629-04:00",
+      "workingSet": 16130048,
+      "privados": 2752512,
+      "picoWorkingSet": 16130048,
+      "pid": 1352
+    },
+    {
+      "hora": "2026-11-28T03:40:30.8114109-04:00",
+      "workingSet": 16424960,
+      "privados": 2777088,
+      "picoWorkingSet": 16424960,
+      "pid": 1352
+    },
+    {
+      "hora": "2026-11-28T03:40:30.8271996-04:00",
+      "workingSet": 16424960,
+      "privados": 2777088,
+      "picoWorkingSet": 16424960,
+      "pid": 1352
+    },
+    {
+      "hora": "2026-11-28T03:40:30.8432355-04:00",
+      "workingSet": 16662528,
+      "privados": 2793472,
+      "picoWorkingSet": 16662528,
+      "pid": 1352
+    },
+    {
+      "hora": "2026-11-28T03:40:30.8593016-04:00",
+      "workingSet": 16793600,
+      "privados": 2818048,
+      "picoWorkingSet": 16793600,
+      "pid": 1352
+    },
+    {
+      "hora": "2026-11-28T03:40:30.8752263-04:00",
+      "workingSet": 16969728,
+      "privados": 2830336,
+      "picoWorkingSet": 16969728,
+      "pid": 1352
+    }
+  ],
+  "eventosTrace": 12391
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>DatFrag · Comparação de disco</title>
+  <link rel="icon" type="image/svg+xml" href="docs/branding/logo.svg">
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="dados.js"></script>
+  <script defer src="graficos.js"></script>
+  <script defer src="interface.js"></script>
+  <script defer src="reversao-demo.js"></script>
+  <script defer src="instalacoes.js"></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Pular para a análise</a>
+  <div class="shell">
+    <header class="side app-menu">
+      <div class="brand" aria-label="DatFrag"><img src="docs/branding/logo.svg" width="37" height="37" alt=""><span>DatFrag</span></div>
+      <div class="side-body">
+        <nav class="nav" aria-label="Análise"><button class="nav-btn" id="nav-historico"><i data-i="drive"></i><span>Meus discos</span></button><button class="nav-btn" id="nav-scan"><i data-i="focus"></i><span>Escanear pasta</span></button><button class="nav-btn" id="nav-photos"><i data-i="photos"></i><span>Fotografias</span></button><button class="nav-btn" id="nav-build"><i data-i="pulse"></i><span>Picos de build</span></button><button class="nav-btn" id="nav-compare"><i data-i="map"></i><span>Demonstração</span></button></nav>
+        <nav class="nav" aria-label="Utilitários"><button class="nav-btn" id="nav-installs"><i data-i="package"></i><span>Instalações</span></button><button class="nav-btn" id="nav-tray"><i data-i="tray"></i><span>Bandeja</span></button></nav>
+      </div>
+    </header>
+    <div class="workspace">
+      <div class="topbar"><div class="crumb"><i data-i="panel"></i><span>Armazenamento</span><b>/</b><strong id="crumb-volume"></strong></div><div class="volume-tools"><span id="volume-heading">Volumes</span><div id="volumes"></div><button id="scan-sidebar-root" class="volume-btn" hidden><i data-i="folder"></i><span id="scan-sidebar-name"></span></button></div><span class="demo"><span></span>Discos simulados</span></div>
+      <main id="principal">
+        <section id="historico-view" hidden aria-labelledby="hist-titulo">
+          <div class="page-head"><div><h1 id="hist-titulo">Meus discos</h1><div class="subtitle">Fotografias diárias e crescimento por pasta</div></div></div>
+          <p id="hist-conexao" class="panel hist-nota" role="status" hidden>Execute <strong>Iniciar DatFrag.cmd</strong> para conectar o painel ao monitor de discos.</p>
+          <p id="hist-erro" class="hist-aviso" role="alert" hidden></p>
+          <div id="hist-dados" hidden>
+            <section class="panel hist-fonte" aria-label="Coleta do disco">
+              <label class="hist-campo">Disco inteiro<select id="hist-volume"></select></label>
+              <div class="hist-volume-info"><strong id="hist-capacidade"></strong><small id="hist-agenda"></small></div>
+              <div class="hist-acoes"><button class="scan-primary" id="hist-monitorar"></button><button class="plain-btn" id="hist-capturar">Fotografar agora</button></div>
+              <p class="hist-andamento" id="hist-andamento" role="status" hidden></p>
+            </section>
+            <section class="panel hist-mapa-painel" id="hist-leitura" hidden><div class="panel-head"><div><h2>Varredura em andamento</h2><p>Área proporcional aos bytes já medidos em cada pasta</p></div></div><div id="hist-mapa-vivo" aria-label="Mapa de blocos durante a leitura"></div></section>
+            <p class="panel hist-nota" id="hist-sem-foto" role="status" hidden></p>
+            <div id="hist-analise" hidden>
+              <div class="hist-controles">
+                <div class="hist-periodo" id="hist-periodo"><label class="hist-campo">Fotografia inicial<select id="hist-antes"></select></label><span aria-hidden="true">→</span><label class="hist-campo">Fotografia final<select id="hist-depois"></select></label></div>
+                <form class="hist-busca" id="hist-busca"><label class="hist-campo" for="hist-termo">Localizar pasta no disco</label><div><input id="hist-termo" type="search" placeholder="Ex. target" required maxlength="240"><button class="plain-btn">Buscar</button></div></form>
+              </div>
+              <div id="hist-resultados" class="panel hist-resultados" aria-label="Pastas encontradas" hidden></div>
+              <p class="hist-aviso" id="hist-cobertura" hidden></p>
+              <div class="hist-grade">
+                <section class="panel hist-mapa-painel">
+                  <div class="panel-head"><div><h2>Mapa de pastas</h2><p id="hist-caminho"></p></div><div class="seg small" aria-label="Área dos blocos"><button id="hist-tamanho" aria-pressed="true">Tamanho</button><button id="hist-variacao" aria-pressed="false">Variação</button></div></div>
+                  <div id="hist-mapa" aria-label="Mapa de ocupação das pastas"></div>
+                  <div class="hist-rodape"><span class="legend" id="hist-legenda"><span><u class="dot up"></u>Cresceu</span><span><u class="dot down"></u>Diminuiu</span><span><u class="dot flat"></u>Estável</span></span><button class="plain-btn" id="hist-subir">Pasta acima</button></div>
+                </section>
+                <section class="panel hist-detalhe" id="hist-detalhe" aria-label="Histórico da pasta selecionada" hidden>
+                  <button class="detail-close plain-btn" id="hist-fechar" aria-label="Fechar detalhes da pasta">Fechar <i data-i="x"></i></button>
+                  <div class="section-label"><i data-i="folder"></i>Pasta selecionada</div><h2 id="hist-nome"></h2><p id="hist-selecao" class="path"></p>
+                  <dl class="hist-medidas"><div><dt>Antes</dt><dd id="hist-inicial">—</dd></div><div><dt>Depois</dt><dd id="hist-final">—</dd></div><div><dt>Variação</dt><dd id="hist-delta">—</dd></div></dl>
+                  <p id="hist-estimativa" class="hist-aviso" hidden></p><button class="plain-btn" id="hist-abrir">Abrir pasta</button>
+                  <div class="detail-tabs"><button id="hist-tab-fotos" aria-pressed="true">Histórico diário</button><button id="hist-tab-picos" aria-pressed="false">Picos de build</button></div>
+                  <div id="hist-serie" class="hist-serie" aria-live="polite"></div>
+                  <div id="hist-picos" hidden>
+                    <label class="hist-campo">Dia do build<input type="date" id="hist-dia-picos"></label>
+                    <p id="hist-picos-status"></p><button class="plain-btn" id="hist-watch" hidden></button><div id="hist-amostras"></div>
+                  </div>
+                </section>
+              </div>
+              <section class="panel hist-tabela">
+                <div class="panel-head"><h2>Conteúdo da pasta</h2><span id="hist-contagem"></span></div>
+                <div class="table-scroll"><table><thead><tr><th>Pasta ou grupo</th><th class="num">Antes</th><th class="num">Depois</th><th class="num">Variação</th></tr></thead><tbody id="hist-linhas"></tbody></table></div>
+                <div class="hist-rodape" id="hist-paginacao" hidden><button class="plain-btn" id="hist-prev">Anterior</button><span id="hist-pagina"></span><button class="plain-btn" id="hist-next">Próxima</button></div>
+              </section>
+            </div>
+          </div>
+        </section>
+        <div id="comparison-view">
+        <div class="page-head"><div><h1>Comparação de disco</h1><div id="subtitle" class="subtitle"></div></div>
+          <div class="head-actions"><button class="period-trigger" id="period-open" aria-haspopup="dialog"><i data-i="calendar"></i><span id="period-label"></span><i data-i="chevron-down"></i></button><button class="scan-primary" id="scan-start-main"><i data-i="focus"></i>Escanear pasta</button></div>
+        </div>
+        <section class="metrics" id="metrics" aria-label="Antes e depois"></section>
+        <div class="analysis-grid">
+          <section class="panel map-panel" aria-labelledby="map-title">
+            <div class="panel-head"><div><h2 id="map-title">Mapa de pastas</h2><p id="map-sub"></p></div>
+              <div class="seg small" aria-label="Área dos blocos"><button id="mode-size" aria-pressed="true">Tamanho</button><button id="mode-change" aria-pressed="false">Variação</button></div>
+            </div>
+            <div id="treemap" class="treemap" role="group" aria-label="Mapa interativo de pastas"></div>
+            <div class="map-foot"><div class="legend"><span><u class="dot up"></u>Cresceu</span><span><u class="dot down"></u>Diminuiu</span><span><u class="dot flat"></u>Estável</span></div><button id="map-replay" class="map-replay" aria-pressed="false">Prévia da varredura</button></div>
+          </section>
+          <section class="panel detail-panel" id="detail" aria-labelledby="folder-title" hidden>
+            <button class="detail-close plain-btn" id="demo-detail-close" aria-label="Fechar detalhes da pasta">Fechar <i data-i="x"></i></button>
+            <div class="detail-head"><div class="section-label"><i data-i="focus"></i>Pasta selecionada</div><div class="folder-name"><h2 id="folder-title"></h2><span id="folder-badge"></span></div><div class="path" id="folder-path"></div></div>
+            <div class="detail-tabs" aria-label="Detalhe da pasta"><button id="tab-history">Histórico</button><button id="tab-build">Picos de build</button></div>
+            <div class="detail-body"><div id="chart-intro"></div><div id="chart" data-height="143"></div><div id="chart-foot"></div></div>
+          </section>
+        </div>
+        <section class="panel table-panel" aria-labelledby="table-title">
+          <div class="panel-head"><div class="table-title"><h2 id="table-title">Variações por pasta</h2><span id="count" class="count"></span></div><label class="search"><i data-i="search"></i><input id="filter" type="search" placeholder="Buscar pasta" aria-label="Buscar pasta por nome ou caminho"></label></div>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Pasta</th><th scope="col" class="num">Antes</th><th scope="col" class="num">Depois</th><th scope="col" class="num"><button id="sort-change" title="Alterar ordenação por variação">Variação <span id="sort-arrow">↓</span></button></th><th class="trend" scope="col">Tendência</th></tr></thead><tbody id="rows"></tbody></table></div>
+        </section>
+        </div>
+        <section id="scan-view" hidden aria-labelledby="scan-title">
+          <section class="panel scan-map-panel">
+            <header class="scan-map-head">
+              <h1 id="scan-title">Mapa de ocupação</h1>
+              <div class="scan-location">
+                <nav id="scan-crumbs" aria-label="Caminho da pasta"></nav>
+                <span id="scan-map-total" title="Tamanho da pasta aberta" hidden></span>
+              </div>
+              <div id="scan-map-tools" hidden>
+                <button class="plain-btn" id="scan-toggle-details" aria-controls="scan-details" aria-expanded="false">Conteúdo</button>
+                <button class="plain-btn" id="scan-zoom" title="Usar todo o mapa para esta pasta" aria-label="Ampliar pasta" hidden>Ampliar</button>
+                <button class="plain-btn" id="scan-up"><i data-i="up"></i>Subir</button>
+              </div>
+            </header>
+            <div id="scan-empty" class="scan-empty">Escolha uma pasta para ver o espaço ocupado por seus arquivos.</div>
+            <div id="scan-results" hidden><div id="scan-map" aria-label="Mapa proporcional aos tamanhos das pastas e arquivos"></div></div>
+            <footer class="scan-footer" aria-label="Varredura da pasta">
+              <div id="scan-counters" class="scan-counters" hidden>
+                <span class="scan-status"><span id="scan-light" aria-hidden="true"></span><span id="scan-state" role="status"></span></span>
+                <span>Lidos <strong id="scan-bytes">0 B</strong></span>
+                <span>Arquivos <strong id="scan-files">0</strong></span>
+                <span>Pastas <strong id="scan-dirs">0</strong></span>
+              </div>
+              <div class="scan-controls">
+                <button id="hist-do-scan" class="plain-btn" title="Escolher disco inteiro">Disco inteiro</button>
+                <button id="scan-stop" class="plain-btn" hidden>Interromper</button>
+                <button id="scan-choose" class="scan-primary"><i data-i="folder"></i>Escolher pasta</button>
+                <button id="scan-alternative" class="plain-btn" hidden>Usar seletor alternativo</button>
+              </div>
+            </footer>
+            <div id="scan-note" role="status" hidden></div>
+          </section>
+            <div class="scan-detail-grid" id="scan-details" hidden><button class="detail-close plain-btn" id="scan-detail-close" aria-label="Fechar detalhes da pasta">Fechar <i data-i="x"></i></button><section class="panel scan-list"><div class="panel-head"><h2>Conteúdo da pasta</h2><span id="scan-count" class="count"></span></div><div class="scan-table-wrap"><table><thead><tr><th>Nome</th><th>Tipo</th><th class="num">Tamanho</th></tr></thead><tbody id="scan-rows"></tbody></table></div><div class="scan-pagination" hidden><button class="plain-btn" id="scan-prev">Anterior</button><span id="scan-page"></span><button class="plain-btn" id="scan-next">Próxima</button></div></section>
+            <section class="panel scan-inspector"><div class="section-label"><i data-i="focus"></i>Item selecionado</div><h2 id="scan-name"></h2><div id="scan-path" class="path"></div><dl><div><dt>Tamanho</dt><dd id="scan-item-size"></dd></div><div><dt>Fração da pasta</dt><dd id="scan-share"></dd></div></dl><button id="scan-open" class="plain-btn">Abrir pasta <i data-i="right"></i></button></section></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog id="period-dialog"><form id="range-form"><div class="modal-head"><h2>Selecionar período</h2><button type="button" class="icon-btn" data-close aria-label="Fechar"><i data-i="x"></i></button></div>
+    <div class="preset-row" id="presets"></div>
+    <div class="range-strip"><div class="strip-label"><strong>Ocupação ao longo do mês</strong><span id="strip-extent"></span></div><div id="strip-bars" aria-hidden="true"></div><div class="range-control"><input id="range-left" type="range" min="0" max="29" step="1" aria-label="Mover início do período"><input id="range-right" type="range" min="0" max="29" step="1" aria-label="Mover fim do período"></div><div class="strip-ticks"><span>30 out</span><span>28 nov</span></div></div>
+    <div class="date-fields"><label>Fotografia inicial<input type="date" id="start" required></label><label>Fotografia final<input type="date" id="end" required></label></div><p id="range-note" class="form-note"></p><div class="modal-actions"><button type="button" class="plain-btn" data-close>Cancelar</button><button type="submit" class="primary">Comparar período</button></div></form></dialog>
+  <dialog id="photos-dialog" class="browse-dialog"><div class="modal-head"><div><h2>Fotografias do disco</h2><p id="photos-sub"></p></div><button class="icon-btn" data-close aria-label="Fechar"><i data-i="x"></i></button></div><div id="photos-list" class="modal-list"></div></dialog>
+  <dialog id="build-dialog" class="browse-dialog"><div class="modal-head"><div><h2>Picos de build</h2><p id="build-sub"></p></div><button class="icon-btn" data-close aria-label="Fechar"><i data-i="x"></i></button></div><div id="build-list" class="modal-list"></div></dialog>
+  <div id="announce" role="status" class="sr-only"></div>
+</body>
+</html>
