@@ -121,6 +121,8 @@ async function main(){
     await change('hist-dia-picos','2025-03-21');await wait(isText('hist-amostras','20 MiB'),'pico entre fotografias');
     await click('hist-watch');await wait(isText('hist-watch','Monitorar picos'),'pausa do monitor');
     await click('hist-subir');await wait(isText('hist-nome','Repo'),'retorno à pasta superior');
+    assert.equal(await js("document.querySelector('#hist-mapa .mb-bloco').dispatchEvent(new MouseEvent('contextmenu',{button:2,bubbles:true,cancelable:true}))"),false);
+    await wait(isText('hist-nome','Laboratório'),'botão direito volta da pasta ao volume');
     await js("document.querySelector('#hist-termo').value='target';document.querySelector('#hist-busca').requestSubmit()");
     await wait("document.querySelector('#hist-resultados button')?.textContent.includes('target')",'busca');
     await js("document.querySelector('#hist-resultados button').click()");

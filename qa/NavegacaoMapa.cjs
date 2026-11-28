@@ -59,6 +59,64 @@ async function run() {
     const up = page.locator('#scan-up');
     const details = page.locator('#scan-details');
     const close = page.locator('#scan-detail-close');
+    async function tileStyle(button) {
+      const style=await button.evaluate(el=>{
+        const edge=getComputedStyle(el,'::after');
+        return {
+          tile:getComputedStyle(el,'::before').backgroundColor, edge:edge.borderTopColor,
+          left:edge.borderLeftColor, widths:[edge.borderTopWidth,edge.borderRightWidth,edge.borderBottomWidth,edge.borderLeftWidth]
+        };
+      });
+      const [red,green,blue]=style.edge.match(/\d+/g).map(Number);
+      assert.ok(green>red && green>blue && green<=135, 'a divisória deve ser verde escura: '+style.edge);
+      assert.deepEqual(style.widths,['1px','0px','0px','1px']);
+      assert.equal(style.left,style.edge);
+      return style;
+    }
+    async function compactLabelAndTip(button) {
+      await button.scrollIntoViewIfNeeded();
+      const accessible = await button.getAttribute('aria-label');
+      assert.match(accessible, / · .*B.*%/);
+      const [name,value] = accessible.split(' · ');
+      const label = await button.evaluate(block => {
+        const box=block.querySelector('.mb-rotulo'), name=box.querySelector('.mb-nome'), value=box.querySelector('.mb-valor');
+        const pct=box.querySelector('.mb-parcela'), rect=box.getBoundingClientRect(), tile=block.getBoundingClientRect();
+        const r1=name.getBoundingClientRect(), r2=value.getBoundingClientRect();
+        const edge=getComputedStyle(block,'::after');
+        return {
+          name:name.innerText, value:value.innerText, text:block.innerText, fonts:[name,value].map(n=>parseFloat(getComputedStyle(n).fontSize)),
+          tileWidth:tile.width, x:rect.left-tile.left, y:rect.top-tile.top, height:rect.height,
+          centers:[name,value,pct].filter(n=>n && n.getClientRects().length)
+            .map(n=>{const r=n.getBoundingClientRect();return r.top+r.height/2;}),
+          nameWidth:r1.width, valueWidth:r2.width, inOrder:!r2.width || r2.left>=r1.right-1,
+          clickThrough:document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2)===block,
+          border:[edge.borderTopWidth,edge.borderRightWidth,edge.borderBottomWidth,edge.borderLeftWidth]
+        };
+      });
+      assert.equal(label.name,name);
+      assert.equal(label.value,value);
+      const percent = accessible.match(/[\d.,]+\s*%/)[0];
+      assert.equal(label.text.includes(percent),label.tileWidth>=125);
+      assert.ok(label.fonts.every(n=>n>=8 && n<=10));
+      assert.equal(label.valueWidth>0,label.tileWidth>=64);
+      assert.ok(label.nameWidth>0 && label.inOrder && Math.max(...label.centers)-Math.min(...label.centers)<=1, JSON.stringify(label));
+      assert.ok(label.x>=0 && label.y>=0 && label.x<=6 && label.y<=8 && label.height>0 && label.height<=16, JSON.stringify(label));
+      assert.ok(label.clickThrough,'o rótulo precisa aceitar o mesmo clique do bloco');
+      assert.deepEqual(label.border,['1px','0px','0px','1px'],'divisórias de 1 px sem somar as bordas de vizinhos');
+      const tip = button.locator('..').locator(':scope > .mb-dica');
+      await button.hover();
+      await tip.waitFor({state:'visible'});
+      assert.equal(await tip.innerText(), accessible);
+      await page.mouse.move(0,0);
+      await tip.waitFor({state:'hidden'});
+      await page.locator('#nav-scan').focus();
+      await page.keyboard.press('Tab');
+      await button.focus();
+      await tip.waitFor({state:'visible'});
+      assert.equal(await tip.innerText(), accessible);
+      await page.keyboard.press('Escape');
+      await tip.waitFor({state:'hidden'});
+    }
     function relativeRect(locator) {
       return locator.evaluate(el => {
         const r = el.getBoundingClientRect(), map = document.getElementById('scan-map').getBoundingClientRect();
@@ -111,15 +169,31 @@ async function run() {
       assert.equal(await page.locator('#scan-bytes').textContent(), '120 KiB');
       const targetBox = await relativeRect(block('target'));
       const rootSiblingBox = await relativeRect(block('manifesto.toml'));
+      const rootStyle=await tileStyle(block('manifesto.toml'));
+      if(width===960)await compactLabelAndTip(block('target'));
+      if(width===960 || width===1400)await compactLabelAndTip(block('manifesto.toml'));
       await block('target').click();
       await folder('target');
       const layers = page.locator('#scan-map .scan-ramo');
       assert.equal(await layers.count(),1);
       sameRect(await relativeRect(layers.first()), targetBox, 'a pasta deve abrir no próprio retângulo');
       sameRect(await relativeRect(block('manifesto.toml')), rootSiblingBox, 'um irmão externo não deve se mover');
+      assert.equal((await tileStyle(block('manifesto.toml'))).tile,rootStyle.tile);
+      const childStyle=await tileStyle(block('build.log'));
       const debugBox = await relativeRect(block('debug'));
       const logBox = await relativeRect(block('build.log'));
       inside(debugBox,targetBox);
+      if(width===960){
+        const parent=block('target'), rect=await parent.boundingBox();
+        await page.mouse.move(rect.x+rect.width/2,rect.y+2);
+        const parentTip=page.locator('#scan-map > .mb-plano > .mb-dica');
+        await parentTip.waitFor({state:'visible'});
+        assert.equal(await parentTip.innerText(),await parent.getAttribute('aria-label'));
+        await tileStyle(parent);
+        await block('debug').hover();
+        await tileStyle(block('debug'));
+        await compactLabelAndTip(block('debug'));
+      }
       assert.equal(await details.isHidden(), true);
       await page.locator('#scan-toggle-details').click();
       assert.equal(await details.isVisible(), true);
@@ -136,6 +210,11 @@ async function run() {
       assert.equal(await nestedLayer.count(), 1);
       sameRect(await relativeRect(nestedLayer), debugBox, 'o segundo nível deve ocupar a própria caixa');
       sameRect(await relativeRect(block('build.log')),logBox,'o irmão interno deve ficar no mesmo lugar');
+      assert.equal((await tileStyle(block('build.log'))).tile,childStyle.tile);
+      assert.equal((await tileStyle(block('manifesto.toml'))).tile,rootStyle.tile);
+      const grandchildStyle=await tileStyle(block('lib.rlib'));
+      const layerColors=[rootStyle.tile,childStyle.tile,grandchildStyle.tile];
+      assert.equal(new Set(layerColors).size,3,'cores distintas para as três camadas: '+layerColors.join(', '));
       sameRect(await relativeRect(block('manifesto.toml')),rootSiblingBox,'o irmão na raiz deve continuar estável');
       inside(await relativeRect(block('lib.rlib')),debugBox);
       await block('lib.rlib').click();
@@ -144,9 +223,15 @@ async function run() {
       assert.equal(await page.locator('#scan-path').textContent(), 'projeto / target / debug / lib.rlib');
       assert.equal(await page.locator('#scan-item-size').textContent(), '64 KiB');
       assert.equal(await page.locator('#scan-open').isHidden(), true);
+      if(width===960){
+        await page.locator('#scan-zoom').click();
+        assert.equal((await tileStyle(block('lib.rlib'))).tile,grandchildStyle.tile,'ampliar deve preservar a cor da camada');
+        console.log('Cores por camada: '+layerColors.join(' → ')+'. Divisória: '+rootStyle.edge+'.');
+      }
       await up.click();
       await folder('target');
       assert.equal(await layers.count(),1);
+      assert.equal((await tileStyle(block('build.log'))).tile,childStyle.tile,'Subir deve restaurar a cor do nível anterior');
       assert.equal(await details.isHidden(), true);
       await page.locator('#scan-crumbs').getByRole('button', {name:'projeto'}).click();
       await folder('projeto');
@@ -170,9 +255,68 @@ async function run() {
         Math.round(geometry.mapWidth) + ' × ' + Math.round(geometry.mapHeight) + ' px em Y=' + Math.round(geometry.mapTop) +
         ', faixa inferior de ' + Math.round(geometry.footerHeight) + ' px, detalhes e navegação aprovados.');
     }
+    async function testRightClick() {
+      // Keep the real event so its final cancellation can be checked even if a
+      // map handler stops propagation or removes the clicked tile while going up.
+      await page.evaluate(() => {
+        window.qaRightClicks=[];
+        window.addEventListener('contextmenu', event => {
+          window.qaRightClicks.push({event,inside:!!event.target.closest('#scan-map')});
+        }, true);
+      });
+      async function verifyEvent(click, inside) {
+        const before=await page.evaluate(()=>window.qaRightClicks.length);
+        await click();
+        const actual=await page.evaluate(()=>{
+          const {event,inside}=window.qaRightClicks.at(-1);
+          return {count:window.qaRightClicks.length,inside,canceled:event.defaultPrevented,trusted:event.isTrusted,button:event.button};
+        });
+        assert.deepEqual(actual,{count:before+1,inside,canceled:inside,trusted:true,button:2});
+      }
+      const rightOn=locator=>verifyEvent(()=>locator.click({button:'right'}),true);
+      const layers=page.locator('#scan-map .scan-ramo');
+      await block('target').click();
+      await block('debug').click();
+      await folder('debug');
+      await verifyEvent(()=>page.locator('.app-menu .brand').click({button:'right'}),false);
+      await folder('debug');
+      await page.keyboard.press('Escape');
+
+      await block('lib.rlib').scrollIntoViewIfNeeded();
+      const file=await block('lib.rlib').boundingBox();
+      const atSamePoint=()=>page.mouse.click(file.x+file.width/2,file.y+file.height/2,{button:'right'});
+      await verifyEvent(atSamePoint,true);
+      await folder('target');
+      assert.equal(await layers.count(),1);
+      await verifyEvent(atSamePoint,true);
+      await folder('projeto');
+      assert.equal(await layers.count(),0);
+      await verifyEvent(atSamePoint,true);
+      await folder('projeto');
+      assert.equal(await up.isDisabled(),true);
+
+      await block('target').click();
+      await block('debug').click();
+      await rightOn(block('manifesto.toml'));
+      await folder('target');
+      await block('debug').click();
+      await page.locator('#scan-zoom').click();
+      await rightOn(block('lib.rlib'));
+      await folder('target');
+      await rightOn(block('build.log'));
+      await folder('projeto');
+      await block('target').click();
+      await folder('target');
+      console.log('Clique direito aprovado em camadas aninhadas, no mesmo ponto, em um irmão externo, após ampliar e na raiz. Fora do mapa o evento conservou o padrão do navegador.');
+    }
     await testViewport(1400,960);
     await testViewport(960,760);
+    await testRightClick();
     await testViewport(390,844);
+    await page.locator('#nav-compare').click();
+    const demoMap = page.locator('#treemap');
+    await compactLabelAndTip(demoMap.locator('button.mb-bloco').first());
+    await page.locator('#nav-scan').click();
 
     const narrow = path.join(lab,'estreito');
     await fs.mkdir(path.join(narrow,'menor'),{recursive:true});

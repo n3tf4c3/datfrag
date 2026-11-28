@@ -125,7 +125,8 @@
       parent.host.append(overlay);
     }
     const map=window.EstratoMapaBlocos.criar(host,{
-      formatarBytes:formatBytes, pastasExpansiveis:true, aoSelecionar:item=>openItem(item,dir.id,true)
+      formatarBytes:formatBytes, pastasExpansiveis:true,
+      aoSelecionar:item=>openItem(item,dir.id,true), aoSubir:subir
     });
     levels.push({id:dir.id,host,overlay,map,measurements:new Map()});
   }
@@ -155,7 +156,7 @@
       level.measurements=measurements;
       if(!child && selection)selection=items.find(item=>item.id===selection.id) || selection;
       level.map.atualizar(items,{
-        modo:'tamanho', emLeitura:live, selecionado:child ? child.id : selection?.id,
+        modo:'tamanho', nivel:start+index, emLeitura:live, selecionado:child ? child.id : selection?.id,
         submapa:child && {id:child.id,camada:child.overlay}
       });
     }
@@ -256,7 +257,11 @@
     focusMap(true);
   };
   byId('scan-zoom').onclick=()=>{mapRoot=current;draw();focusMap();};
-  byId('scan-up').onclick=()=>{const p=scanner.pasta(current,{limite:1})?.pai;if(p!=null)browse(p);};
+  function subir() {
+    const pai=scanner.pasta(current,{limite:1})?.pai;
+    if(pai!=null)browse(pai);
+  }
+  byId('scan-up').onclick=subir;
   byId('scan-prev').onclick=()=>{page--;draw();};
   byId('scan-next').onclick=()=>{page++;draw();};
   for (const id of ['nav-compare','nav-photos','nav-build','volumes'])

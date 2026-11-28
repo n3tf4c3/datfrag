@@ -1,4 +1,5 @@
 .estrato-mapa {
+  --mb-divisa:#155038;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -33,7 +34,6 @@
   border-radius: 0;
   background-color: #101820;
   color: #f5fffc;
-  box-shadow: inset 0 0 0 1px #385b5e;
   font-family: inherit;
   line-height: 1.12;
   text-align: left;
@@ -43,7 +43,7 @@
 .mb-bloco::before {
   content: "";
   position: absolute;
-  inset: 1px;
+  inset: 1px 0 0 1px;
   z-index: -1;
   pointer-events: none;
   background: var(--mb-tom);
@@ -51,20 +51,43 @@
   mask-size: 7px 7px;
 }
 .mb-plano[data-comparacao="true"] .mb-bloco::before { background: var(--mb-sinal); }
-.mb-plano .mb-bloco:hover { box-shadow: inset 1px 1px #c1d9cd, inset -2px -2px #082e33; }
+.mb-bloco::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  border:solid var(--mb-divisa);
+  border-width:1px 0 0 1px;
+  pointer-events:none;
+}
 .mb-plano .mb-bloco:focus-visible,
 .mb-plano .mb-bloco[aria-pressed="true"] {
   z-index: 1;
-  outline: 0;
-  box-shadow: inset 0 0 0 2px #cce8d8, inset 0 0 0 3px #163f47;
 }
-.mb-plano .mb-bloco:focus-visible::after {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 1px dashed #f6fff5;
-  pointer-events: none;
+.mb-bloco[aria-pressed="true"] .mb-rotulo { background:var(--mb-divisa) }
+.mb-plano .mb-bloco:focus-visible {
+  outline:1px dashed #f6fff5;
+  outline-offset:-4px;
 }
+.mb-rotulo {
+  position:absolute;
+  top:2px;
+  left:2px;
+  z-index:1;
+  display:inline-flex;
+  align-items:baseline;
+  gap:3px;
+  max-width:calc(100% - 4px);
+  padding:0 2px;
+  background:#101820f2;
+  color:#fff;
+  font:500 9px/10px Tahoma, "Segoe UI", sans-serif;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.mb-nome { min-width:0; overflow:hidden; text-overflow:ellipsis }
+.mb-valor,.mb-parcela { flex:none; color:#d8e7e4; font-variant-numeric:tabular-nums }
+.mb-plano[data-comparacao="true"] .mb-rotulo { top:6px }
 .mb-marca { display: none; }
 .mb-plano[data-comparacao="true"] .mb-marca {
   position: absolute;
@@ -76,23 +99,6 @@
   display: block;
   background: var(--mb-sinal);
 }
-.mb-plano .mb-grande { padding: 12px 12px 10px; }
-.mb-plano .mb-medio { padding: 7px 7px 5px; }
-.mb-plano[data-comparacao="true"] .mb-medio { padding-top: 9px; }
-.mb-cabecalho {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  max-width: 100%;
-}
-.mb-etiqueta {
-  position: relative; z-index: 1; display: block; max-width: 100%;
-  padding: 5px 7px; background: #101820f5;
-  border: 1px solid #75c6bd80; border-radius: 3px;
-}
-.mb-medio .mb-etiqueta { padding: 3px; }
-.mb-pequeno .mb-etiqueta { display:none; }
-.mb-plano .mb-medio { padding-left: 4px; padding-right: 3px; }
 .mb-cursor {
   position:absolute; top:0; left:0; z-index:0; pointer-events:none;
   width:5px; height:5px; background:#fffaac;
@@ -104,73 +110,6 @@
   background-image:linear-gradient(90deg,transparent 6px,#0d3045 6px),linear-gradient(0deg,#17364b 1px,transparent 1px);
   background-size:7px 7px;
 }
-.mb-nome, .mb-quantidade, .mb-medida {
-  display: block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.mb-nome { font-size: 14px; font-weight: 650; }
-.mb-quantidade {
-  margin-top: 5px;
-  color: #eefff5;
-  font: 600 clamp(17px, 2.1vw, 25px)/1.04 "Segoe UI", Tahoma, sans-serif;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -.035em;
-}
-.mb-base { position:relative; display: flex; align-items: center; gap: 6px; max-width: 100%; margin-top: auto; min-height: 13px; padding:3px 5px; background:#123744ec; }
-.mb-trilho {
-  display: block;
-  flex: 1 1 auto;
-  max-width: 85px;
-  min-width: 12px;
-  height: 6px;
-  box-sizing: border-box;
-  background: #173e43;
-  box-shadow: inset 1px 1px #103238, inset -1px -1px #87a9a0;
-  padding: 1px;
-}
-.mb-cheio {
-  display: block;
-  height: 100%;
-  width: 100%;
-  background: #ace5bc;
-  transform: scaleX(var(--mb-fracao));
-  transform-origin: left;
-}
-.mb-medida { flex: 0 1 auto; color: #d1e6dc; font: 11px/1.15 Tahoma, "Segoe UI", sans-serif; }
-.mb-icone {
-  position: relative;
-  width: 13px;
-  height: 9px;
-  box-sizing: border-box;
-  flex: none;
-  color: #d7e9ba;
-  border: 1px solid #e7f5d6;
-  background: #9bbf9b;
-  box-shadow: inset 0 -1px #709478, 1px 1px #194548;
-}
-.mb-icone::before {
-  content: "";
-  position: absolute;
-  top: -3px;
-  left: 0;
-  width: 5px;
-  height: 2px;
-  background: #d9eac9;
-}
-.mb-bloco[data-tipo="file"] .mb-icone { width: 9px; height: 12px; background: #e5eee2; }
-.mb-bloco[data-tipo="file"] .mb-icone::before {
-  width: 4px; height: 1px; top: 4px; left: 1px; background: #5e888c; box-shadow: 0 2px #5e888c;
-}
-.mb-bloco[data-tipo="group"] .mb-icone { width: 5px; height: 5px; margin-right: 5px; box-shadow: 6px 0 #bdd5b5, 0 6px #83aaa1, 6px 6px #bdd5b5; }
-.mb-bloco[data-tipo="group"] .mb-icone::before { content: none; }
-.mb-medio .mb-nome { font-size: 11px; }
-.mb-medio .mb-cabecalho { gap: 4px; }
-.mb-medio .mb-quantidade { margin-top: 3px; font: 600 12px/1.05 Tahoma, "Segoe UI", sans-serif; letter-spacing: -.015em; }
-.mb-medio .mb-icone { display: none; }
-.mb-medio .mb-base, .mb-pequeno .mb-cabecalho, .mb-pequeno .mb-base, .mb-pequeno .mb-quantidade { display: none; }
 .mb-leitura {
   display: none;
   position: absolute;
@@ -183,7 +122,6 @@
   transform: scaleX(var(--mb-fracao));
   transform-origin: left;
 }
-.mb-plano[data-leitura="true"] .mb-cheio { transition: transform 180ms steps(5,end); }
 .mb-bloco[data-ativo="true"] .mb-leitura { display: block; transition: transform 180ms steps(5,end); }
 .mb-vazio { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; color: #daede4; font-size: 13px; text-align: center; }
 .mb-dica {
@@ -202,23 +140,12 @@
 }
 .mb-plano [hidden] { display: none; }
 
-/* O nome identifica o bloco; as medidas ficam na dica e no inspetor. */
-#scan-map .mb-bloco { padding:1px 2px }
-#scan-map .mb-etiqueta {
-  padding:0 2px;
-  border:0;
-  border-radius:1px;
-}
-#scan-map .mb-nome { font-size:9px; line-height:11px; font-weight:500 }
-#scan-map :is(.mb-icone,.mb-quantidade,.mb-base) { display:none }
-#scan-map .mb-bloco[data-aberto="true"] :is(.mb-etiqueta,.mb-cabecalho) { display:block }
 #scan-map .mb-dica { padding:2px 4px; font-size:10px }
 .scan-ramo { position:absolute; z-index:2; overflow:hidden; pointer-events:none }
 .scan-ramo-mapa {
   position:absolute;
   inset:13px 2px 2px;
   pointer-events:auto;
-  outline:1px solid #385159;
 }
 @media (prefers-reduced-motion: reduce) {
   .mb-plano *, .mb-plano *::before { animation: none !important; transition: none !important; }

@@ -12,7 +12,7 @@ As fotografias registram tamanhos lógicos por pasta e somam os arquivos diretos
 
 ## Mapa de ocupação
 
-Em **Escanear pasta**, use **Escolher pasta** na faixa inferior. Ao lado ficam o andamento, a quantidade de arquivos e o tamanho lido. Cada retângulo ocupa uma área proporcional aos bytes encontrados. Clique em uma pasta para ver os filhos dentro do próprio bloco. Use **Ampliar** para examinar uma área pequena, **Subir** para voltar um nível ou o caminho no cabeçalho para voltar a um antecessor. Um clique em um arquivo mostra seus detalhes.
+Em **Escanear pasta**, use **Escolher pasta** na faixa inferior. Ao lado ficam o andamento, a quantidade de arquivos e o tamanho lido. Cada retângulo ocupa uma área proporcional aos bytes encontrados. Clique em uma pasta para ver os filhos dentro do próprio bloco. Com o ponteiro sobre o mapa, cada clique com o botão direito volta um nível. O mesmo atalho funciona na comparação de fotografias. Use **Ampliar** para examinar uma área pequena ou clique no caminho do cabeçalho para ir direto a uma pasta anterior. Um clique em um arquivo mostra seus detalhes.
 
 A leitura usa os tamanhos lógicos que o navegador consegue consultar localmente. O seletor alternativo inclui as pastas que contêm arquivos. Leituras interrompidas, acessos incompletos e o limite de 150 mil itens aparecem na tela. Os resultados da varredura de pasta ficam na aba atual.
 

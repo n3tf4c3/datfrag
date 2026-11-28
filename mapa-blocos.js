@@ -76,9 +76,17 @@
     return blocos;
   }
 
-  const tons = ['#24cdb4', '#189e94', '#21b6a4', '#14847f', '#36beac', '#18968d'];
+  const tonsPorNivel = [
+    ['#24cdb4', '#189e94', '#21b6a4', '#14847f', '#36beac', '#18968d'],
+    ['#6ba9df', '#5593cc', '#80bae5'],
+    ['#dfb267', '#c99950', '#e8bf7d'],
+    ['#ad8fd2', '#9677c0', '#bda1df'],
+    ['#95bb80', '#7ca268', '#abca94'],
+    ['#d695a1', '#c27e8f', '#e3a8b0']
+  ];
   const variacoes = { cresce: '#ff9b76', diminui: '#8ae3b1', estavel: '#b5c0bd', incerto: '#cbbde1' };
-  function cor(id) {
+  function cor(id, nivel = 0) {
+    const tons = tonsPorNivel[nivel % tonsPorNivel.length];
     let indice = 0;
     for (let i = 0; i < id.length; i++) indice = (indice * 31 + id.charCodeAt(i)) >>> 0;
     return tons[indice % tons.length];
@@ -149,38 +157,31 @@
       const parcela = finito(opcoes.pesoTotal) && opcoes.pesoTotal > 0
         ? limitar(bloco.peso / opcoes.pesoTotal) : bloco.parcela;
       const preenchido = temProgresso ? limitar(item.progresso) : parcela;
-      const medida = percentual.format(preenchido) + (temProgresso ? ' lido' : emDelta ? ' da variação' : ' do total');
+      const porcentagem = percentual.format(preenchido);
+      const medida = porcentagem + (temProgresso ? ' lido' : emDelta ? ' da variação' : ' do total');
       const detalhe = emComparacao() ? ' · ' + (emDelta ? 'tamanho ' + formatar(item.bytes || 0) : finito(item.delta) ? 'variação ' + deltaTexto(item.delta) : 'variação indeterminada') : '';
-      return { nome, valor, preenchido, medida, descricao: nome + ' · ' + valor + detalhe + ' · ' + medida };
+      return { nome, valor, porcentagem, preenchido, descricao: nome + ' · ' + valor + detalhe + ' · ' + medida };
     }
     function criarBotao(id) {
       const el = criarEl('button', 'mb-bloco');
       el.type = 'button';
       el.dataset.mbId = id;
       const marca = criarEl('span', 'mb-marca');
-      const cabecalho = criarEl('span', 'mb-cabecalho');
-      const icone = criarEl('span', 'mb-icone');
-      icone.setAttribute('aria-hidden', 'true');
+      const rotulo = criarEl('span', 'mb-rotulo');
       const nome = criarEl('span', 'mb-nome');
-      cabecalho.append(icone, nome);
-      const quantidade = criarEl('span', 'mb-quantidade');
-      const base = criarEl('span', 'mb-base');
-      const trilho = criarEl('span', 'mb-trilho');
-      const preenchido = criarEl('span', 'mb-cheio');
-      trilho.append(preenchido);
-      const descricao = criarEl('span', 'mb-medida');
-      base.append(trilho, descricao);
+      const valor = criarEl('span', 'mb-valor');
+      const parcela = criarEl('span', 'mb-parcela');
+      rotulo.setAttribute('aria-hidden', 'true');
+      rotulo.append(nome, valor, parcela);
       const leitura = criarEl('span', 'mb-leitura');
       leitura.setAttribute('aria-hidden', 'true');
       const cursor=criarEl('span','mb-cursor');
       cursor.hidden=true;cursor.setAttribute('aria-hidden','true');
       const pendente=criarEl('span','mb-pendente');
       pendente.hidden=true;pendente.setAttribute('aria-hidden','true');
-      const etiqueta=criarEl('span','mb-etiqueta');
-      etiqueta.append(cabecalho,quantidade);
-      el.append(pendente,cursor,marca,etiqueta,base,leitura);
+      el.append(pendente,cursor,marca,leitura,rotulo);
       plano.insertBefore(el, dica);
-      const referencia = { el, nome, quantidade, descricao, cursor, pendente, medido:0 };
+      const referencia = { el, cursor, pendente, rotulo, nome, valor, parcela, medido:0 };
       botoes.set(id, referencia);
       return referencia;
     }
@@ -194,9 +195,6 @@
         if(!quadroCelulas)quadroCelulas=win.requestAnimationFrame(animarCelulas);
       }
       ref.medido=bloco.peso;
-      const tamanho = bloco.largura >= 115 && bloco.altura >= 78 ? 'grande' :
-        bloco.largura >= 55 && bloco.altura >= 39 ? 'medio' : 'pequeno';
-      el.className = 'mb-bloco mb-' + tamanho;
       el.dataset.tipo = ['file', 'folder', 'group'].includes(item.kind) ? item.kind : 'folder';
       el.dataset.sinal = sinal(item.delta);
       el.dataset.ativo = String(!!opcoes.emLeitura && !!item.active);
@@ -204,9 +202,15 @@
       el.style.top = bloco.y + 'px';
       el.style.width = bloco.largura + 'px';
       el.style.height = bloco.altura + 'px';
-      el.style.setProperty('--mb-tom', cor(bloco.id));
+      el.style.setProperty('--mb-tom', cor(bloco.id, opcoes.nivel));
       el.style.setProperty('--mb-sinal', variacoes[sinal(item.delta)]);
       el.style.setProperty('--mb-fracao', info.preenchido.toFixed(6));
+      ref.rotulo.hidden = bloco.largura < 24 || bloco.altura < (emComparacao() ? 18 : 14);
+      ref.valor.hidden = bloco.largura < 64;
+      ref.parcela.hidden = bloco.largura < 125;
+      ref.nome.textContent = info.nome;
+      ref.valor.textContent = info.valor;
+      ref.parcela.textContent = info.porcentagem;
       el.setAttribute('aria-label', info.descricao);
       el.setAttribute('aria-pressed', String(bloco.id === selecionado));
       if (callbacks.pastasExpansiveis && item.kind === 'folder') {
@@ -218,10 +222,8 @@
         else el.removeAttribute('aria-controls');
       }
       el.tabIndex = bloco.id === foco ? 0 : -1;
-      ref.nome.textContent = info.nome;
-      ref.quantidade.textContent = info.valor;
-      ref.descricao.textContent = info.medida;
     }
+    const corDivisa = win.getComputedStyle(container).getPropertyValue('--mb-divisa').trim();
     function pintar() {
       if (encerrado) return;
       const w = plano.clientWidth, h = plano.clientHeight;
@@ -258,8 +260,11 @@
         // Subpixel entries share a bitmap, preserving their real areas. They
         // remain selectable via hit-testing, arrow keys or the companion list.
         if (ctx && (bloco.largura < 22 || bloco.altura < 16) && bloco.id !== selecionado && bloco.id !== foco) {
-          ctx.fillStyle = emComparacao() ? variacoes[sinal(bloco.item.delta)] : cor(bloco.id);
+          ctx.fillStyle = emComparacao() ? variacoes[sinal(bloco.item.delta)] : cor(bloco.id, opcoes.nivel);
           ctx.fillRect(bloco.x, bloco.y, bloco.largura, bloco.altura);
+          ctx.fillStyle = corDivisa;
+          if (bloco.largura >= 2) ctx.fillRect(bloco.x, bloco.y, 1, bloco.altura);
+          if (bloco.altura >= 2) ctx.fillRect(bloco.x, bloco.y, bloco.largura, 1);
         } else {
           visiveis.add(bloco.id);
           pintarBotao(bloco);
@@ -271,7 +276,7 @@
       mostrarDica(porId.get(sobCursor));
     }
     function mostrarDica(bloco) {
-      if (!bloco || (opcoes.submapa && bloco.id === String(opcoes.submapa.id))) { dica.hidden = true; return; }
+      if (!bloco) { dica.hidden = true; return; }
       dica.textContent = dados(bloco).descricao;
       dica.hidden = false;
       const w = plano.clientWidth, h = plano.clientHeight;
@@ -330,6 +335,11 @@
       if (callback) callback(bloco.item);
     }
     plano.addEventListener('click', e => { const b = alvo(e); if (b) { focar(b); chamar(b, false); } });
+    if (callbacks.aoSubir) plano.addEventListener('contextmenu', e => {
+      if (e.button !== 2 || e.pointerType === 'touch') return;
+      e.preventDefault();
+      callbacks.aoSubir();
+    });
     plano.addEventListener('dblclick', e => { const b = alvo(e); if (b && callbacks.aoAbrir) chamar(b, true); });
     plano.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return;
@@ -359,6 +369,7 @@
     else win.addEventListener('resize', agendar);
     function atualizar(entradas, novas = {}) {
       lista = entradas || [];
+      if (novas.submapa?.id !== opcoes.submapa?.id) sobCursor = null;
       opcoes = novas;
       if (Object.prototype.hasOwnProperty.call(novas, 'selecionado')) {
         selecionado = novas.selecionado == null ? null : String(novas.selecionado);

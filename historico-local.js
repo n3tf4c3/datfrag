@@ -57,7 +57,9 @@
     if (item.entry.tipo === 'pasta') browse(item.entry.id);
     else selectItem(item.entry, true);
   }
-  const map = window.EstratoMapaBlocos.criar(h('mapa'), {formatarBytes:bytes, aoSelecionar:openBlock, aoAbrir:openBlock});
+  const map = window.EstratoMapaBlocos.criar(h('mapa'), {
+    formatarBytes:bytes, aoSelecionar:openBlock, aoAbrir:openBlock, aoSubir:subir
+  });
   async function api(route, query, body) {
     if (!credential || !panelLocal) throw Error('Reabra o painel pelo ícone do DatFrag na bandeja.');
     const path = '/api/' + route + (query ? '?' + new URLSearchParams(query) : '');
@@ -460,7 +462,10 @@
   h('depois').onchange=()=>setDates(first,h('depois').value);
   h('tamanho').onclick=()=>{if(mode!=='tamanho'){mode='tamanho';offset=0;void loadMap();}};
   h('variacao').onclick=()=>{if(mode!=='variacao'){mode='variacao';offset=0;void loadMap();}};
-  h('subir').onclick=()=>browse(comparison?.pai||root);
+  function subir() {
+    if (!h('subir').disabled) browse(comparison?.pai || root);
+  }
+  h('subir').onclick=subir;
   h('abrir').onclick=()=>{if(selected?.tipo==='pasta')browse(selected.id);};
   h('fechar').onclick=()=>{
     ++detailRequest; inspectorOpen=false; selected=null; watch=null; peakLoading=false;
