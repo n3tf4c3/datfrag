@@ -3,6 +3,69 @@
 . (Join-Path $PSScriptRoot 'Evidencia.ps1')
 . (Join-Path $PSScriptRoot 'Estados.ps1')
 
+function Enable-EstratoApprovedAudit {
+    $audit=Join-Path ([Environment]::SystemDirectory) 'auditpol.exe'
+    # Preserve failure auditing and all existing SACL entries.
+    foreach($category in '{0CCE921E-69AE-11D9-BED3-505054503030}','{0CCE922F-69AE-11D9-BED3-505054503030}'){
+        & $audit /set ("/subcategory:"+$category) /success:enable | Out-Null
+        if($LASTEXITCODE){throw 'Falha ao habilitar a auditoria do Registro.'}
+    }
+    $sid=[Security.Principal.SecurityIdentifier]::new('S-1-1-0')
+    $rule=[Security.AccessControl.RegistryAuditRule]::new($sid,'SetValue,Delete,ChangePermissions,TakeOwnership','None','None','Success')
+    $probe=[Microsoft.Win32.Registry]::LocalMachine.CreateSubKey('SOFTWARE\DatFrag\ApprovedAudit')
+    $probe.Dispose()
+    foreach($sub in 'SOFTWARE\DatFrag\ApprovedAudit','SOFTWARE\Microsoft\Windows\CurrentVersion\Shell Extensions\Approved','SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Shell Extensions\Approved'){
+        $path="Registry::HKEY_LOCAL_MACHINE\$sub"
+        $acl=Get-Acl -Path $path -Audit -ErrorAction Stop
+        $existing=@($acl.GetAuditRules($true,$true,$sid.GetType()) | Where-Object {
+            $_.IdentityReference -eq $sid -and ($_.AuditFlags -band 1) -and
+            ($_.RegistryRights -band $rule.RegistryRights) -eq $rule.RegistryRights -and
+            !($_.PropagationFlags -band [Security.AccessControl.PropagationFlags]::InheritOnly)
+        })
+        if(!$existing.Count){
+            $acl.AddAuditRule($rule)
+            Set-Acl -Path $path -AclObject $acl -ErrorAction Stop
+        }
+    }
+}
+
+function Enable-EstratoApprovedBootRecorder([string]$Temp) {
+    $root=[Estrato.Reversao.ApprovedTrace]::ApprovedRecorderDirectory()
+    $taskName='DatFrag-Approved-Recorder'
+    $files=@('EstadosNativos.cs','RegistroAuto.cs','ArquivosAuto.cs','ApprovedTrace.cs','ApprovedBoot.cs','ApprovedRecorder.cs' | ForEach-Object {Join-Path $PSScriptRoot $_})
+    $revision=[Estrato.Reversao.Native]::Digest(((Get-FileHash -LiteralPath $files -Algorithm SHA256).Hash -join ':'))
+    $exe=Join-Path $root ("Recorder-"+$revision+".exe")
+    if([IO.File]::Exists($exe) -and ([IO.File]::GetAttributes($exe) -band [IO.FileAttributes]::ReparsePoint)){
+        throw 'Executável de rastreamento redirecionado.'
+    }
+    if(![IO.File]::Exists($exe)){
+        $provider=[Microsoft.CSharp.CSharpCodeProvider]::new()
+        $compiler=[CodeDom.Compiler.CompilerParameters]::new()
+        $compiler.GenerateExecutable=$true
+        $compiler.OutputAssembly=Join-Path $Temp 'ApprovedRecorder.exe'
+        $compiler.TempFiles=[CodeDom.Compiler.TempFileCollection]::new($Temp,$false)
+        $compiler.CompilerOptions='/platform:x64'
+        $compiler.ReferencedAssemblies.AddRange([string[]]@('System.dll','System.Core.dll','System.Xml.dll'))
+        try{
+            $result=$provider.CompileAssemblyFromFile($compiler,[string[]]$files)
+            if($result.Errors.HasErrors){throw ('Compilação do rastreador de Approved falhou. '+($result.Errors -join ' / '))}
+            [IO.File]::Copy($compiler.OutputAssembly,$exe,$false)
+        }finally{
+            $provider.Dispose()
+            $compiler.TempFiles.Delete()
+            [IO.File]::Delete($compiler.OutputAssembly)
+        }
+    }
+    $existing=Get-ScheduledTask -TaskPath '\' -TaskName $taskName -ErrorAction SilentlyContinue
+    if($existing -and $existing.State -ne 'Disabled' -and $existing.Actions.Count -eq 1 -and
+       $existing.Actions[0].Execute -eq $exe -and !$existing.Actions[0].Arguments){return}
+    $action=New-ScheduledTaskAction -Execute $exe -WorkingDirectory $root
+    $trigger=New-ScheduledTaskTrigger -AtStartup
+    $principal=New-ScheduledTaskPrincipal -UserId 'S-1-5-18' -LogonType ServiceAccount -RunLevel Highest
+    $settings=New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::FromMinutes(1))
+    Register-ScheduledTask -TaskPath '\' -TaskName $taskName -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Force | Out-Null
+}
+
 function Get-EstratoProcmon([string]$Caminho) {
     $p=(Get-Item -LiteralPath $Caminho -ErrorAction Stop).FullName
     if([IO.Path]::GetFileName($p) -ne 'Procmon64.exe'){throw 'Selecione o Procmon64.exe oficial da Microsoft Sysinternals.'}
@@ -84,6 +147,21 @@ function Get-EstratoChangeView($c) {
     [pscustomobject]@{ Id=$c.Id;Tipo=$c.Kind;Acao=$c.Action;Caminho=$c.Path;Valor=$c.Name;Antes=(Vista $c.Before);Depois=(Vista $c.After);Elegivel=$c.Eligible;Motivo=$c.Reason }
 }
 
+function Get-EstratoInstallerOutcome([string]$Nome,$ExitCode) {
+    if($null -eq $ExitCode){return 'Resultado do instalador indisponível'}
+    $prefixo='Código de saída '+$ExitCode+' · '
+    if($ExitCode -eq 0){return ($prefixo+'o instalador informou sucesso')}
+    if([IO.Path]::GetExtension($Nome) -eq '.msi'){
+        switch($ExitCode){
+            1602 {return ($prefixo+'instalação cancelada')}
+            1641 {return ($prefixo+'sucesso, reinicialização iniciada')}
+            3010 {return ($prefixo+'sucesso, reinicialização necessária')}
+            default {return ($prefixo+'o Windows Installer informou erro')}
+        }
+    }
+    return ($prefixo+'possível falha, consulte a mensagem do instalador')
+}
+
 function New-EstratoInstallation {
     [CmdletBinding()]param(
         [Parameter(Mandatory)][string]$Installer,
@@ -97,27 +175,45 @@ function New-EstratoInstallation {
         [scriptblock]$OnStage
     )
     $ErrorActionPreference='Stop'
+    # Existing callbacks that take only the text keep their original contract.
+    # The optional second argument marks when the installer process actually starts.
+    function InformarEtapa([string]$Texto,[string]$Inicio){
+        if($OnStage){& $OnStage $Texto $Inicio | Out-Null}
+    }
     Assert-EstratoAdministrator
     if(-not [Environment]::Is64BitProcess){throw 'Use o Windows PowerShell x64.'}
     $automatic=($FileRoots.Count+$RegistryRoots.Count -eq 0)
     if($automatic){. (Join-Path $PSScriptRoot 'Automatico.ps1')}
+    InformarEtapa 'Preparando o leitor de eventos do DatFrag.'
     if(-not ('Estrato.Captura.LeitorXml' -as [type])){Initialize-EstratoLeitorXml}
     $exe=Get-EstratoProcmon $Procmon
     $setup=(Get-Item -LiteralPath $Installer -ErrorAction Stop).FullName
     $ext=[IO.Path]::GetExtension($setup)
     if($ext -notin '.exe','.msi'){throw 'Selecione um instalador EXE ou MSI.'}
     $backup=Get-EstratoBackupDirectory $BackupDirectory
-    $null=Get-EstratoAge;$null=Get-EstratoAge -Keygen
     # Uma instância externa nunca pode ser encerrada pelo DatFrag.
     if(Get-Process -Name Procmon,Procmon64,Procmon64a -ErrorAction SilentlyContinue){throw 'Há uma captura do Process Monitor aberta. Finalize-a antes de iniciar uma sessão do Estrato.'}
     $guard=[Threading.Mutex]::new($false,'Global\Estrato.Instalacao.Captura.v1')
     $locked=$false;$temp=$null;$started=$false;$capture=$null;$tree=$null
-    $files=$null;$registry=$null;$fence=$null
+    $files=$null;$registry=$null;$fence=$null;$pacote=$null
     $id=[guid]::NewGuid().ToString('N')
     try{
         try{$locked=$guard.WaitOne(0)}catch [Threading.AbandonedMutexException]{$locked=$true}
         if(-not $locked){throw 'Já existe uma instalação monitorada.'}
         $temp=New-EstratoPrivateTemp
+        $watchApproved=$automatic -or @($RegistryRoots | Where-Object {
+            (Test-EstratoDentro 'HKLM64\Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Approved' $_) -or
+            (Test-EstratoDentro 'HKLM32\Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Approved' $_)
+        }).Count
+        $durable=$false
+        if($watchApproved){
+            # The collector's own SACL setup must precede the installer's baseline.
+            try{Enable-EstratoApprovedAudit;$durable=$true}catch{Write-Verbose $_.Exception.GetBaseException().Message}
+            if($durable){
+                try{Enable-EstratoApprovedBootRecorder $temp}catch{Write-Verbose $_.Exception.GetBaseException().Message}
+            }
+        }
+        InformarEtapa 'Iniciando o Process Monitor (Procmon64.exe).'
         $pml=Join-Path $temp 'eventos.pml';$xml=Join-Path $temp 'eventos.xml'
         $cmd='/Quiet /Minimized /NoFilter /BackingFile "'+$pml+'"'
         if($AcceptProcmonLicense){$cmd='/AcceptEula '+$cmd}
@@ -126,7 +222,7 @@ function New-EstratoInstallation {
         Invoke-EstratoProcmon $exe '/WaitForIdle' 25
         if($capture.HasExited -or -not [IO.File]::Exists($pml)){throw 'O Process Monitor não iniciou a captura.'}
         Write-EstratoProbe $temp $id 'inicio'
-        if($OnStage){& $OnStage 'Guardando o estado anterior dos volumes e das configurações de aplicativos.' | Out-Null}
+        InformarEtapa 'Guardando o estado anterior dos volumes e das configurações de aplicativos.'
         if($automatic){
             $files=New-EstratoFileBaseline -SessionId $id
             $registry=New-EstratoRegistryBaseline
@@ -135,6 +231,16 @@ function New-EstratoInstallation {
         if(@($before.Issues).Count -gt 0){Write-Verbose 'Há cobertura parcial. Os objetos correspondentes serão bloqueados.'}
         $startedAt=[DateTimeOffset]::Now
         $setupHash=(Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash
+        if($automatic -and $setupHash -eq $hash7Zip2606){
+            try{
+                $pacote=[IO.File]::Open($setup,'Open','Read','Read')
+                if((Get-FileHash -InputStream $pacote -Algorithm SHA256).Hash -ne $setupHash){throw 'O instalador mudou durante a preparação.'}
+            }catch [IO.IOException]{
+                # O fluxo habitual continua, sem a referência adicional do pacote.
+                if($pacote){$pacote.Dispose()}
+                $pacote=$null
+            }
+        }
         $initial=[pscustomobject]@{
             Versao=1;Id=$id;Nome=[IO.Path]::GetFileName($setup);SHA256=$setupHash;Inicio=$startedAt.ToString('o')
             Fim=$null;ExitCode=$null;Integra=$false;FileRoots=$FileRoots;RegistryRoots=$RegistryRoots
@@ -145,15 +251,36 @@ function New-EstratoInstallation {
             $initial | Add-Member NoteProperty Modo 'Automatico'
             $initial.Avisos=@('Sessão iniciada. A gravação definitiva dos itens atribuídos depende da conclusão da captura.')
         }
+        InformarEtapa 'Protegendo o histórico local anterior à instalação com a conta do Windows.'
         Save-EstratoBundle $initial $backup $temp -Initial
         if($ext -eq '.msi'){$launcher=Join-Path $env:SystemRoot 'System32\msiexec.exe';$argsLine='/i "'+$setup+'" '+$Arguments}else{$launcher=$setup;$argsLine=$Arguments}
-        if($OnStage){& $OnStage 'Instalador e processos filhos em acompanhamento. Feche os programas que ele abriu para concluir a sessão.' | Out-Null}
-        $tree=[Estrato.Captura.Arvore]::Iniciar($launcher,$argsLine,[IO.Path]::GetDirectoryName($setup))
+        InformarEtapa ('Abrindo o instalador '+[IO.Path]::GetFileName($setup)+'.') 'Solicitado'
+        try{
+            $tree=[Estrato.Captura.Arvore]::Iniciar($launcher,$argsLine,[IO.Path]::GetDirectoryName($setup))
+        }catch{
+            $falhaAoAbrir=$_
+            try{
+                $key=Get-EstratoVaultKey $id
+                try{
+                    $key.SetValue('ErroAoAbrir',('Falha na abertura de '+[IO.Path]::GetFileName($setup)+'. '+(Get-EstratoErrorDetail $falhaAoAbrir.Exception)))
+                    $key.Flush()
+                }finally{$key.Dispose()}
+            }catch{Write-Warning ('O histórico não conseguiu guardar o motivo da falha. '+$_.Exception.Message)}
+            throw $falhaAoAbrir
+        }
+        InformarEtapa 'Instalador e processos filhos em acompanhamento. Feche os programas que ele abriu para concluir a sessão.' 'Aberto'
         $rootPid=$tree.Pid;$rootTime=$tree.Inicio
         $tree.Aguardar()
         $code=$tree.Saida;$samples=$tree.Amostras;$peak=$tree.PicoResidente;$priv=$tree.MaxPrivado
+        # Preserve the root's exit code even if the post-install capture fails.
+        $key=Get-EstratoVaultKey $id
+        try{$key.SetValue('SaidaInstalador',$code,[Microsoft.Win32.RegistryValueKind]::DWord)}finally{$key.Dispose()}
         if($BeforeFinish){& $BeforeFinish | Out-Null}
-        if($OnStage){& $OnStage 'A árvore terminou. Registrando o estado final.' | Out-Null}
+        InformarEtapa 'A árvore terminou. Registrando o estado final.'
+        $approvedMarker=$null
+        if($watchApproved){
+            try{$approvedMarker=[Estrato.Reversao.ApprovedTrace]::Begin($durable)}catch{Write-Verbose $_.Exception.GetBaseException().Message}
+        }
         $finalStarted=[DateTime]::UtcNow.ToFileTimeUtc()
         if($automatic){
             $files.FreezeNewBranches()
@@ -169,7 +296,7 @@ function New-EstratoInstallation {
         Invoke-EstratoProcmon $exe '/Terminate /Quiet' 30
         if(-not $capture.WaitForExit(30000)){throw 'A captura não foi finalizada.'}
         $started=$false
-        if($OnStage){& $OnStage 'Conferindo autoria e comparando os itens observados.' | Out-Null}
+        InformarEtapa 'Conferindo autoria e comparando os itens observados.'
         Invoke-EstratoProcmon $exe ('/Quiet /OpenLog "'+$pml+'" /SaveAs "'+$xml+'"') 240
         $complete=Test-EstratoProbes $xml $temp $id
         $e=Get-EstratoEvidencia -Xml $xml -RaizPid $rootPid -RaizNome ([IO.Path]::GetFileName($launcher)) -RaizInicio $rootTime -CapturaIntegral:$complete -FimInventario $fence
@@ -178,7 +305,7 @@ function New-EstratoInstallation {
             $e.avisos+=@('Um processo atribuído ainda estava em execução quando a fotografia final começou.')
         }
         if($automatic){
-            $comparison=Get-EstratoAutomaticComparison $e $files $registry $id
+            $comparison=Get-EstratoAutomaticComparison $e $files $registry $id -Pacote7Zip:($null -ne $pacote -and $code -eq 0) -ApprovedMarker $approvedMarker
             $changes=$comparison.Changes;$authority=$comparison.Authority;$activity=$comparison.Items
             $warnings=@($e.avisos)+@($comparison.Warnings)
         }else{
@@ -187,6 +314,10 @@ function New-EstratoInstallation {
             $warnings=@($e.avisos)+@($before.Issues)+@($after.Issues)
             $authority=[pscustomobject]@{Id=$before.Id;FileRoots=$before.FileRoots;RegistryRoots=$before.RegistryRoots}
             $activity=@($e.itens)
+        }
+        if($approvedMarker){$authority | Add-Member NoteProperty ApprovedMarker $approvedMarker}
+        if($approvedMarker -and $approvedMarker -notlike 'AB2|*' -and @($changes | Where-Object {$_.Path -like '*\Shell Extensions\Approved'}).Count){
+            $warnings+='A auditoria persistente de Approved está indisponível. Esta captura permite revisão de Approved somente no boot atual.'
         }
         if(-not $complete){$warnings+='Eventos de controle de início/fim ausentes no arquivo ou Registro. A reversão foi bloqueada.'}
         if($ext -eq '.msi'){$warnings+='Ações executadas por um serviço MSI preexistente podem ficar sem vínculo com a árvore iniciada.'}
@@ -207,10 +338,18 @@ function New-EstratoInstallation {
             Close-EstratoFileBaseline -Baseline $files
             $files=$null
         }
-        if($OnStage){& $OnStage 'Cifrando o catálogo e verificando a cópia de recuperação.' | Out-Null}
+        InformarEtapa 'Cifrando e verificando o histórico local desta instalação.'
         Save-EstratoBundle $bundle $backup $temp
+        if($BackupDirectory){
+            try{
+                $null=Export-EstratoInstallationBackup $id
+                $bundle.BackupAge=$true
+            }catch{Write-Warning ('Histórico local salvo. Não foi possível exportar a cópia age solicitada. '+$_.Exception.Message)}
+        }
+        Update-EstratoApprovedView $bundle $temp
         return $bundle
     }finally{
+        if($pacote){$pacote.Dispose()}
         if($started -and $capture -and -not $capture.HasExited){try{Invoke-EstratoProcmon $exe '/Terminate /Quiet' 30}catch{Write-Warning $_.Exception.Message}}
         if($registry){Close-EstratoRegistryBaseline -Baseline $registry}
         if($files){Close-EstratoFileBaseline -Baseline $files}
@@ -222,10 +361,39 @@ function New-EstratoInstallation {
     }
 }
 
+function Update-EstratoApprovedView($Bundle,[string]$Directory){
+    $items=@($Bundle.Mudancas | Where-Object {$_.Eligible -and [Estrato.Reversao.Native]::IsApprovedExtensionList($_.Path)})
+    if(!$items.Count){return}
+    $errorMessage=$null
+    try{$conflicts=[Estrato.Reversao.ApprovedTrace]::Review($Bundle.Antes.ApprovedMarker,[string[]]$items.Path,[string[]]$items.Name,$Directory)}
+    catch{$errorMessage=$_.Exception.GetBaseException().Message}
+    $key=Get-EstratoVaultKey $Bundle.Id
+    try{
+        foreach($c in $items){
+            if($key.GetValue('Done-'+$c.Id)){continue}
+            $entry='ApprovedConflict-'+$c.Id
+            $reason=$key.GetValue($entry)
+            if(!$reason){
+                if($c.Kind -ne 'RegistryValue' -or $c.Action -ne 'Created'){$reason='A revisão de Approved exige um valor criado pela instalação.'}
+                elseif($errorMessage){$reason=$errorMessage}
+                else{
+                    $reason=$conflicts[$c.Path+'|'+$c.Name]
+                    if($reason){$key.SetValue($entry,$reason)}
+                }
+            }
+            if($reason){$c.Eligible=$false;$c.Reason=$reason}
+        }
+    }finally{$key.Dispose()}
+}
+
 function Get-EstratoInstallation([string]$Id,[string]$BackupDirectory){
     Assert-EstratoAdministrator
     $dir=New-EstratoPrivateTemp
-    try{return Read-EstratoBundle $Id $BackupDirectory $dir}finally{Remove-EstratoPrivateTemp $dir}
+    try{
+        $bundle=Read-EstratoBundle $Id $BackupDirectory $dir
+        Update-EstratoApprovedView $bundle $dir
+        return $bundle
+    }finally{Remove-EstratoPrivateTemp $dir}
 }
 
 function Undo-EstratoInstallation {
@@ -255,13 +423,13 @@ function Undo-EstratoInstallation {
         foreach($c in $selected){
             if(-not $c.Eligible){[pscustomobject]@{Id=$c.Id;Status='Blocked';Message=$c.Reason};continue}
             $done=$key.GetValue('Done-'+$c.Id)
-            if($done){[pscustomobject]@{Id=$c.Id;Status='AlreadyApplied';Message='Item já revertido.'};continue}
+            if($done){[pscustomobject]@{Id=$c.Id;Status='AlreadyApplied';Message='Item já conferido em uma limpeza anterior. Alterações posteriores são preservadas.'};continue}
             $intent=$key.GetValue('Pending-'+$c.Id)
             if($intent){[pscustomobject]@{Id=$c.Id;Status='Blocked';Message='Interrupção durante uma aplicação anterior. Requer revisão manual.'};continue}
             $key.SetValue('Pending-'+$c.Id,[datetime]::UtcNow.ToString('o'));$key.Flush()
             $result=Undo-EstratoChange -Change $c -State $bundle.Antes -JournalPath $journal
             $key.SetValue(('Result-'+$c.Id),($result.Status+' · '+$result.Message))
-            if($result.Status -in 'Applied','Reverted','AlreadyApplied','AlreadyReverted'){$key.SetValue('Done-'+$c.Id,[datetime]::UtcNow.ToString('o'))}
+            if($result.Status -in 'Applied','Reverted','AlreadyApplied','AlreadyReverted','AlreadyAbsent'){$key.SetValue('Done-'+$c.Id,[datetime]::UtcNow.ToString('o'))}
             $key.DeleteValue('Pending-'+$c.Id,$false);$key.Flush()
             $result
         }

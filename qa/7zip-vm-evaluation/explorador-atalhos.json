@@ -1,0 +1,3214 @@
+{
+  "procedimento": [
+    "Instalador gráfico aberto por New-EstratoInstallation. Fotografia do Windows antes e após a instalação. Histórico reaberto no assistente em um novo processo e uma confirmação de Desfazer selecionados por rodada.",
+    "Nas rodadas mista e final, um PowerShell externo à árvore regravou o atalho do gerenciador com os mesmos bytes, alterou Approved de 64 bits e o valor sem nome do menu Directory e criou vizinhos em arquivo e Registro. Depois da captura, editou a descrição de Help, ThreadingModel de 64 bits e regravou Approved de 32 bits com o mesmo tipo e dados.",
+    "No ensaio base os dados do diário já aplicado foram reexportados após uma falha de compactação da evidência, sem reaplicar a reversão. Uma tentativa mista expirou durante a inicialização do Process Monitor, antes da instalação. A rodada válida começou do snapshot limpo."
+  ],
+  "ambiente": "Windows Server 2025 Evaluation x64, VMware Workstation, snapshot limpo antes de cada instalação. 7-Zip 26.06 x64.",
+  "escopo": "Seleção por objeto no histórico reaberto em outro processo. Leituras independentes do menu Iniciar comum e do Registro nas duas vistas. Um mesmo objeto compartilhado pode aparecer nas duas vistas.",
+  "rodadas": [
+    {
+      "caso": "base",
+      "sessao": "16287ae58fb14fccb091f6ea44948e1f",
+      "sha256Instalador": "9B697F65ECC2D9B0152F5EE96D72DDE522A7827690349D9307935DACF40F42EC",
+      "integridade": true,
+      "saida": 0,
+      "arvore": [
+        {
+          "pid": 7036,
+          "pidPai": 5932,
+          "imagem": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7z2606-x64.exe"
+        }
+      ],
+      "selecionados": 2,
+      "resultados": [
+        {
+          "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+          "nome": "Path",
+          "tipo": "RegistryValue",
+          "id": "1C273ABD809CA066AFB4E5F4ED711231C0EA04F4B8C452F4562AFE37F91BAE4F",
+          "elegivel": true,
+          "resultado": "Applied · Alteração revertida."
+        },
+        {
+          "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+          "nome": "",
+          "tipo": "RegistryKey",
+          "id": "1C3F97E733D22227D48D5C4E393C106D98A157C2A050FEE4628CFA580745942B",
+          "elegivel": true,
+          "resultado": "Blocked · Esta chave contém dados ou suas permissões mudaram."
+        }
+      ],
+      "leituras": {
+        "antes": {
+          "utc": "2026-11-29T01:13:25.8817373Z",
+          "arquivos": {},
+          "registro": {},
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": false,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": false,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": false,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": false,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": false,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": false,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        },
+        "instalado": {
+          "utc": "2026-11-29T01:13:35.8476586Z",
+          "arquivos": {
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk": {
+              "sha256": "EA9A9384F65F683BCB2E321F3E283B44734A057CDAF7C75644775BB468237FB9",
+              "bytes": 1524,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk": {
+              "sha256": "EEEBFCB3E4920C944270E8DA5BB5D2706B7CE3DBBC106BF837FF04A23386E177",
+              "bytes": 1529,
+              "atributos": 8224
+            }
+          },
+          "registro": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7zFM.exe"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7-zip.dll"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7zFM.exe"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7-zip32.dll"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            }
+          },
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        },
+        "preUndo": {
+          "utc": "2026-11-29T01:14:42.9965003Z",
+          "arquivos": {
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk": {
+              "sha256": "EA9A9384F65F683BCB2E321F3E283B44734A057CDAF7C75644775BB468237FB9",
+              "bytes": 1524,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk": {
+              "sha256": "EEEBFCB3E4920C944270E8DA5BB5D2706B7CE3DBBC106BF837FF04A23386E177",
+              "bytes": 1529,
+              "atributos": 8224
+            }
+          },
+          "registro": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7zFM.exe"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7-zip.dll"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7zFM.exe"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7-zip32.dll"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            }
+          },
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        },
+        "depois": {
+          "utc": "2026-11-29T01:15:24.4052957Z",
+          "arquivos": {
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk": {
+              "sha256": "EA9A9384F65F683BCB2E321F3E283B44734A057CDAF7C75644775BB468237FB9",
+              "bytes": 1524,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk": {
+              "sha256": "EEEBFCB3E4920C944270E8DA5BB5D2706B7CE3DBBC106BF837FF04A23386E177",
+              "bytes": 1529,
+              "atributos": 8224
+            }
+          },
+          "registro": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7zFM.exe"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7-zip.dll"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7zFM.exe"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7-zip32.dll"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            }
+          },
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        }
+      },
+      "atividade": [
+        {
+          "caminho": "HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "chave": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "nomeValor": "{23170F69-40C1-278A-1000-000100020000}",
+          "chaveEstado": "R|HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}",
+          "operacoes": [
+            "alterado"
+          ],
+          "motivo": "Área fora das configurações de aplicativos cobertas pelo DatFrag.",
+          "terceiros": [],
+          "ioSistema": null,
+          "observacao": null
+        },
+        {
+          "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "chave": "HKLM64\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "nomeValor": "{23170F69-40C1-278A-1000-000100020000}",
+          "chaveEstado": "R|HKLM64\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}",
+          "operacoes": [
+            "alterado"
+          ],
+          "motivo": "Área fora das configurações de aplicativos cobertas pelo DatFrag.",
+          "terceiros": [],
+          "ioSistema": null,
+          "observacao": null
+        },
+        {
+          "caminho": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "chave": null,
+          "nomeValor": null,
+          "chaveEstado": "F|C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "operacoes": [
+            "criado",
+            "alterado"
+          ],
+          "motivo": "Outro processo modificou o objeto ou um ancestral durante a sessão.",
+          "terceiros": [
+            "System (4)"
+          ],
+          "ioSistema": "SetEndOfFileInformationFile × 1 antes da sonda; WriteFile com Paging I/O × 1 antes da sonda",
+          "observacao": null
+        },
+        {
+          "caminho": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "chave": null,
+          "nomeValor": null,
+          "chaveEstado": "F|C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "operacoes": [
+            "criado",
+            "alterado"
+          ],
+          "motivo": "Outro processo modificou o objeto ou um ancestral durante a sessão.",
+          "terceiros": [
+            "System (4)"
+          ],
+          "ioSistema": "SetEndOfFileInformationFile × 1 antes da sonda; WriteFile com Paging I/O × 1 antes da sonda",
+          "observacao": null
+        }
+      ],
+      "motivosClasses": [
+        "Visão WOW64 ou Classes não comprovada pelo rastreamento."
+      ],
+      "eventos": [
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 210, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7-zip32.dll",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\ThreadingModel",
+          "detalhe": "Type: REG_SZ, Length: 20, Data: Apartment",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 206, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7-zip.dll",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\ThreadingModel",
+          "detalhe": "Type: REG_SZ, Length: 20, Data: Apartment",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\*\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\*\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\folder\\ShellEx\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\folder\\ShellEx\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Drive\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Drive\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 204, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7zFM.exe",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe\\Path",
+          "detalhe": "Type: REG_SZ, Length: 188, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "CreateFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Desired Access: Generic Read/Write, Disposition: OverwriteIf, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: 0, OpenResult: Created",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Offset: 0, Length: 1,524, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "CreateFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "Desired Access: Generic Read/Write, Disposition: OverwriteIf, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: 0, OpenResult: Created",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 7036,
+          "processo": "7z2606-x64.exe",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "Offset: 0, Length: 1,529, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Offset: 0, Length: 4,096, I/O Flags: Non-cached, Paging I/O, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "Offset: 0, Length: 4,096, I/O Flags: Non-cached, Paging I/O, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "SetEndOfFileInformationFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "EndOfFile: 1,524",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "SetEndOfFileInformationFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "EndOfFile: 1,529",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 3900,
+          "processo": "Explorer.EXE",
+          "op": "RegSetValue",
+          "alvo": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\UFH\\SHC\\1",
+          "detalhe": "Type: REG_MULTI_SZ, Length: 382, Data: C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk, C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Explorer-e0c2f2e0eca94981a088788f6d083b39\\7-Zip\\7zFM.exe",
+          "resultado": "SUCCESS"
+        }
+      ],
+      "recriacaoExperimental": [
+        "LINK 7-Zip File Manager.lnk original=1524 referencia=1524 totalDiferente=0 offsets=",
+        "LINK 7-Zip Help.lnk original=1529 referencia=1529 totalDiferente=5 offsets=434,462,490,491,492"
+      ],
+      "versao": "anterior"
+    },
+    {
+      "caso": "intacto",
+      "sessao": "7e8998ea5b41458a87f587f6caf7f5a8",
+      "sha256Instalador": "9B697F65ECC2D9B0152F5EE96D72DDE522A7827690349D9307935DACF40F42EC",
+      "integridade": true,
+      "saida": 0,
+      "arvore": [
+        {
+          "pid": 6408,
+          "pidPai": 5992,
+          "imagem": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7z2606-x64.exe"
+        }
+      ],
+      "selecionados": 4,
+      "resultados": [
+        {
+          "caminho": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "nome": "{23170F69-40C1-278A-1000-000100020000}",
+          "tipo": "RegistryValue",
+          "id": "5AD9D30A0C3681683A829853584F67EF061132EC849BD5E0C67F758DB1483609",
+          "elegivel": true,
+          "resultado": "Applied · Alteração revertida."
+        },
+        {
+          "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+          "nome": "Path",
+          "tipo": "RegistryValue",
+          "id": "5AC134DE5E687FF263ABD33ABAE099B6DB17EC770C353C456A78F7E8AD7CA6F0",
+          "elegivel": true,
+          "resultado": "Applied · Alteração revertida."
+        },
+        {
+          "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "nome": "{23170F69-40C1-278A-1000-000100020000}",
+          "tipo": "RegistryValue",
+          "id": "9F9D1260DF13B78897877BABBB3CAAD828CEA9BE537C42A6CDA2A20D93A0ABB9",
+          "elegivel": true,
+          "resultado": "Applied · Alteração revertida."
+        },
+        {
+          "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+          "nome": "",
+          "tipo": "RegistryKey",
+          "id": "B442956E55DE9B2BB1EEB1076B726BB4E51B770FFB1B127688D10F03CD891047",
+          "elegivel": true,
+          "resultado": "Blocked · Esta chave contém dados ou suas permissões mudaram."
+        }
+      ],
+      "leituras": {
+        "antes": {
+          "utc": "2026-11-29T01:17:11.9660752Z",
+          "arquivos": {},
+          "registro": {},
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": false,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": false,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": false,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": false,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": false,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": false,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        },
+        "instalado": {
+          "utc": "2026-11-29T01:17:19.1111625Z",
+          "arquivos": {
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk": {
+              "sha256": "90876BE171787C0A4FB28C1D743A03A5812E3C70DFF765EB29AEC21BE2BC8540",
+              "bytes": 1524,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk": {
+              "sha256": "DC486BB270B4141246E6CB10234254E84DA7B942DE6D10552B0AE3245B0B32EB",
+              "bytes": 1529,
+              "atributos": 8224
+            }
+          },
+          "registro": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7zFM.exe"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7-zip.dll"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7zFM.exe"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7-zip32.dll"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            }
+          },
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        },
+        "preUndo": {
+          "utc": "2026-11-29T01:18:26.0900308Z",
+          "arquivos": {
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk": {
+              "sha256": "90876BE171787C0A4FB28C1D743A03A5812E3C70DFF765EB29AEC21BE2BC8540",
+              "bytes": 1524,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk": {
+              "sha256": "DC486BB270B4141246E6CB10234254E84DA7B942DE6D10552B0AE3245B0B32EB",
+              "bytes": 1529,
+              "atributos": 8224
+            }
+          },
+          "registro": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7zFM.exe"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7-zip.dll"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7zFM.exe"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7-zip32.dll"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            }
+          },
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        },
+        "depois": {
+          "utc": "2026-11-29T01:18:33.3514695Z",
+          "arquivos": {
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk": {
+              "sha256": "90876BE171787C0A4FB28C1D743A03A5812E3C70DFF765EB29AEC21BE2BC8540",
+              "bytes": 1524,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk": {
+              "sha256": "DC486BB270B4141246E6CB10234254E84DA7B942DE6D10552B0AE3245B0B32EB",
+              "bytes": 1529,
+              "atributos": 8224
+            }
+          },
+          "registro": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7zFM.exe"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7-zip.dll"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7zFM.exe"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7-zip32.dll"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            }
+          },
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        }
+      },
+      "atividade": [
+        {
+          "caminho": "HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "chave": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "nomeValor": "{23170F69-40C1-278A-1000-000100020000}",
+          "chaveEstado": "R|HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}",
+          "operacoes": [
+            "alterado"
+          ],
+          "motivo": null,
+          "terceiros": [],
+          "ioSistema": null,
+          "observacao": null
+        },
+        {
+          "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "chave": "HKLM64\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "nomeValor": "{23170F69-40C1-278A-1000-000100020000}",
+          "chaveEstado": "R|HKLM64\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}",
+          "operacoes": [
+            "alterado"
+          ],
+          "motivo": null,
+          "terceiros": [],
+          "ioSistema": null,
+          "observacao": null
+        },
+        {
+          "caminho": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "chave": null,
+          "nomeValor": null,
+          "chaveEstado": "F|C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "operacoes": [
+            "criado",
+            "alterado"
+          ],
+          "motivo": "O instalador gravou o atalho e o Windows registrou paginação. Falta uma cópia independente para conferir os bytes do atalho.",
+          "terceiros": [
+            "System (4)"
+          ],
+          "ioSistema": "SetEndOfFileInformationFile × 1 antes da sonda; WriteFile com Paging I/O × 1 antes da sonda",
+          "observacao": null
+        },
+        {
+          "caminho": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "chave": null,
+          "nomeValor": null,
+          "chaveEstado": "F|C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "operacoes": [
+            "criado",
+            "alterado"
+          ],
+          "motivo": "O instalador gravou o atalho e o Windows registrou paginação. Falta uma cópia independente para conferir os bytes do atalho.",
+          "terceiros": [
+            "System (4)"
+          ],
+          "ioSistema": "SetEndOfFileInformationFile × 1 antes da sonda; WriteFile com Paging I/O × 1 antes da sonda",
+          "observacao": null
+        }
+      ],
+      "motivosClasses": [
+        "Visão WOW64 ou Classes não comprovada pelo rastreamento."
+      ],
+      "eventos": [
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 210, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7-zip32.dll",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\ThreadingModel",
+          "detalhe": "Type: REG_SZ, Length: 20, Data: Apartment",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 206, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7-zip.dll",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\ThreadingModel",
+          "detalhe": "Type: REG_SZ, Length: 20, Data: Apartment",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\*\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\*\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\folder\\ShellEx\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\folder\\ShellEx\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Drive\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Drive\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 204, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7zFM.exe",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe\\Path",
+          "detalhe": "Type: REG_SZ, Length: 188, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "CreateFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Desired Access: Generic Read/Write, Disposition: OverwriteIf, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: 0, OpenResult: Created",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Offset: 0, Length: 1,524, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "CreateFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "Desired Access: Generic Read/Write, Disposition: OverwriteIf, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: 0, OpenResult: Created",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6408,
+          "processo": "7z2606-x64.exe",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "Offset: 0, Length: 1,529, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Offset: 0, Length: 4,096, I/O Flags: Non-cached, Paging I/O, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "Offset: 0, Length: 4,096, I/O Flags: Non-cached, Paging I/O, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "SetEndOfFileInformationFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "EndOfFile: 1,524",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "SetEndOfFileInformationFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "EndOfFile: 1,529",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 884,
+          "processo": "Explorer.EXE",
+          "op": "RegSetValue",
+          "alvo": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\UFH\\SHC\\1",
+          "detalhe": "Type: REG_MULTI_SZ, Length: 382, Data: C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk, C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Explorer-0f919efaad6b4812ab0433b146e51335\\7-Zip\\7zFM.exe",
+          "resultado": "SUCCESS"
+        }
+      ],
+      "recriacaoExperimental": [
+        "LINK 7-Zip File Manager.lnk original=1524 referencia=1524 totalDiferente=0 offsets=",
+        "LINK 7-Zip Help.lnk original=1529 referencia=1529 totalDiferente=6 offsets=434,462,490,491,492,493"
+      ],
+      "versao": "experimental, descartada"
+    },
+    {
+      "caso": "misto",
+      "sessao": "788ac0ec843542f9be9a1fea2539beb4",
+      "sha256Instalador": "9B697F65ECC2D9B0152F5EE96D72DDE522A7827690349D9307935DACF40F42EC",
+      "integridade": true,
+      "saida": 0,
+      "arvore": [
+        {
+          "pid": 5424,
+          "pidPai": 6076,
+          "imagem": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7z2606-x64.exe"
+        }
+      ],
+      "selecionados": 3,
+      "resultados": [
+        {
+          "caminho": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "nome": "{23170F69-40C1-278A-1000-000100020000}",
+          "tipo": "RegistryValue",
+          "id": "6D680E0315FFAA1E286F80C83E3C2FFAE79526F7AB7984AD07DE57917861C20B",
+          "elegivel": true,
+          "resultado": "Applied · Alteração revertida."
+        },
+        {
+          "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+          "nome": "Path",
+          "tipo": "RegistryValue",
+          "id": "24BD9139E376809BFD6313064420A509FF6D8EBAD7365777DCEABAA9103AF7DF",
+          "elegivel": true,
+          "resultado": "Applied · Alteração revertida."
+        },
+        {
+          "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+          "nome": "",
+          "tipo": "RegistryKey",
+          "id": "69E243802EFBFF3A45BF143EE9CF7F67909E665DF0D018EC5FEDE6811A7A761A",
+          "elegivel": true,
+          "resultado": "Blocked · Esta chave contém dados ou suas permissões mudaram."
+        }
+      ],
+      "leituras": {
+        "antes": {
+          "utc": "2026-11-29T01:21:44.5259499Z",
+          "arquivos": {},
+          "registro": {},
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": false,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": false,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": false,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": false,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": false,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": false,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        },
+        "instalado": {
+          "utc": "2026-11-29T01:21:54.7848349Z",
+          "arquivos": {
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk": {
+              "sha256": "80AF4C284E9A4A5CE1DDB1AEBD0DA291B05D102E61FF03F1C6D26411580BA3E4",
+              "bytes": 1524,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk": {
+              "sha256": "F941272CCC44A2A95AB48046012609F2C272C1EF522FE8F3885AB2C7A4C8C917",
+              "bytes": 1529,
+              "atributos": 8224
+            }
+          },
+          "registro": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7zFM.exe"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7-zip.dll"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7zFM.exe"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7-zip32.dll"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            }
+          },
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        },
+        "preUndo": {
+          "utc": "2026-11-29T01:23:08.6638058Z",
+          "arquivos": {
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk": {
+              "sha256": "80AF4C284E9A4A5CE1DDB1AEBD0DA291B05D102E61FF03F1C6D26411580BA3E4",
+              "bytes": 1524,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk": {
+              "sha256": "F8FD52FE38FA6385E3D55A4DEBF272C6BF868356066A390E4E8D2AB0332059A8",
+              "bytes": 1593,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\vizinho.txt": {
+              "sha256": "549A507F38F1B4D8BD2ED1FEC62403016C95B1586E3E38003A350D4909702E35",
+              "bytes": 20,
+              "atributos": 8224
+            }
+          },
+          "registro": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7zFM.exe"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7-zip.dll"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Edicao posterior"
+            },
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "Registro alterado por terceiro"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|vizinho": {
+              "tipo": "String",
+              "dados": "valor independente"
+            },
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "Extensao ajustada por terceiro"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7zFM.exe"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7-zip32.dll"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "Registro alterado por terceiro"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|vizinho": {
+              "tipo": "String",
+              "dados": "valor independente"
+            },
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            }
+          },
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        },
+        "depois": {
+          "utc": "2026-11-29T01:23:17.3789794Z",
+          "arquivos": {
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk": {
+              "sha256": "80AF4C284E9A4A5CE1DDB1AEBD0DA291B05D102E61FF03F1C6D26411580BA3E4",
+              "bytes": 1524,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk": {
+              "sha256": "F8FD52FE38FA6385E3D55A4DEBF272C6BF868356066A390E4E8D2AB0332059A8",
+              "bytes": 1593,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\vizinho.txt": {
+              "sha256": "549A507F38F1B4D8BD2ED1FEC62403016C95B1586E3E38003A350D4909702E35",
+              "bytes": 20,
+              "atributos": 8224
+            }
+          },
+          "registro": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7zFM.exe"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7-zip.dll"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Edicao posterior"
+            },
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "Registro alterado por terceiro"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|vizinho": {
+              "tipo": "String",
+              "dados": "valor independente"
+            },
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "Extensao ajustada por terceiro"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7zFM.exe"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7-zip32.dll"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "Registro alterado por terceiro"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|vizinho": {
+              "tipo": "String",
+              "dados": "valor independente"
+            },
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            }
+          },
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        }
+      },
+      "atividade": [
+        {
+          "caminho": "HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "chave": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "nomeValor": "{23170F69-40C1-278A-1000-000100020000}",
+          "chaveEstado": "R|HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}",
+          "operacoes": [
+            "alterado"
+          ],
+          "motivo": null,
+          "terceiros": [],
+          "ioSistema": null,
+          "observacao": null
+        },
+        {
+          "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "chave": "HKLM64\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "nomeValor": "{23170F69-40C1-278A-1000-000100020000}",
+          "chaveEstado": "R|HKLM64\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}",
+          "operacoes": [
+            "alterado"
+          ],
+          "motivo": "Outro processo modificou o objeto ou um ancestral durante a sessão.",
+          "terceiros": [
+            "PowerShell.exe (6076)"
+          ],
+          "ioSistema": null,
+          "observacao": null
+        },
+        {
+          "caminho": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "chave": null,
+          "nomeValor": null,
+          "chaveEstado": "F|C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "operacoes": [
+            "criado",
+            "alterado"
+          ],
+          "motivo": "Outro processo modificou o objeto ou um ancestral durante a sessão.",
+          "terceiros": [
+            "PowerShell.exe (6076)",
+            "System (4)"
+          ],
+          "ioSistema": "SetEndOfFileInformationFile × 1 antes da sonda; SetEndOfFileInformationFile × 1 após a sonda; WriteFile com Paging I/O × 1 antes da sonda; WriteFile com Paging I/O × 1 após a sonda",
+          "observacao": null
+        },
+        {
+          "caminho": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "chave": null,
+          "nomeValor": null,
+          "chaveEstado": "F|C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "operacoes": [
+            "criado",
+            "alterado"
+          ],
+          "motivo": "O instalador gravou o atalho e o Windows registrou paginação. Falta uma cópia independente para conferir os bytes do atalho.",
+          "terceiros": [
+            "System (4)"
+          ],
+          "ioSistema": "SetEndOfFileInformationFile × 1 antes da sonda; WriteFile com Paging I/O × 1 antes da sonda",
+          "observacao": null
+        }
+      ],
+      "motivosClasses": [
+        "Visão WOW64 ou Classes não comprovada pelo rastreamento.",
+        "Outro processo modificou o objeto ou um ancestral durante a sessão."
+      ],
+      "eventos": [
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 210, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7-zip32.dll",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\ThreadingModel",
+          "detalhe": "Type: REG_SZ, Length: 20, Data: Apartment",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 206, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7-zip.dll",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\ThreadingModel",
+          "detalhe": "Type: REG_SZ, Length: 20, Data: Apartment",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\*\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\*\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\folder\\ShellEx\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\folder\\ShellEx\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Drive\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Drive\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 204, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7zFM.exe",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe\\Path",
+          "detalhe": "Type: REG_SZ, Length: 188, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "CreateFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Desired Access: Generic Read/Write, Disposition: OverwriteIf, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: 0, OpenResult: Created",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Offset: 0, Length: 1,524, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "CreateFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "Desired Access: Generic Read/Write, Disposition: OverwriteIf, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: 0, OpenResult: Created",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 5424,
+          "processo": "7z2606-x64.exe",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "Offset: 0, Length: 1,529, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Offset: 0, Length: 4,096, I/O Flags: Non-cached, Paging I/O, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "Offset: 0, Length: 4,096, I/O Flags: Non-cached, Paging I/O, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "SetEndOfFileInformationFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "EndOfFile: 1,529",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "SetEndOfFileInformationFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "EndOfFile: 1,524",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6076,
+          "processo": "PowerShell.exe",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Offset: 0, Length: 1,524, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6076,
+          "processo": "PowerShell.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "detalhe": "Type: REG_SZ, Length: 62, Data: Extensao ajustada por terceiro",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6076,
+          "processo": "PowerShell.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 62, Data: Registro alterado por terceiro",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6076,
+          "processo": "PowerShell.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\ContextMenuHandlers\\7-Zip\\vizinho",
+          "detalhe": "Type: REG_SZ, Length: 38, Data: valor independente",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 3860,
+          "processo": "Explorer.EXE",
+          "op": "RegSetValue",
+          "alvo": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\UFH\\SHC\\1",
+          "detalhe": "Type: REG_MULTI_SZ, Length: 382, Data: C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk, C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Explorer-f46cce6dd1754b20a5f049353f2ba4ea\\7-Zip\\7zFM.exe",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Offset: 0, Length: 4,096, I/O Flags: Non-cached, Paging I/O, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "SetEndOfFileInformationFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "EndOfFile: 1,524",
+          "resultado": "SUCCESS"
+        }
+      ],
+      "recriacaoExperimental": [
+        "LINK 7-Zip File Manager.lnk original=1524 referencia=1524 totalDiferente=0 offsets=",
+        "LINK 7-Zip Help.lnk original=1529 referencia=1529 totalDiferente=5 offsets=434,462,490,491,492"
+      ],
+      "pidIntervencao": 6076,
+      "pidRevisao": 6932,
+      "versao": "experimental, descartada"
+    },
+    {
+      "caso": "final",
+      "sessao": "469f6a9ce70240679a6d2a6cffff250b",
+      "sha256Instalador": "9B697F65ECC2D9B0152F5EE96D72DDE522A7827690349D9307935DACF40F42EC",
+      "integridade": true,
+      "saida": 0,
+      "arvore": [
+        {
+          "pid": 6404,
+          "pidPai": 6032,
+          "imagem": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7z2606-x64.exe"
+        }
+      ],
+      "selecionados": 2,
+      "resultados": [
+        {
+          "caminho": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "nome": "{23170F69-40C1-278A-1000-000100020000}",
+          "tipo": "RegistryValue",
+          "id": "EA5A25EF6DA55E0D7300E0671393C325E7CB77947657ED1FEFC37A93CB5DA478",
+          "elegivel": false,
+          "motivo": "Após a captura, outro processo pode registrar a mesma extensão com dados idênticos. O histórico não distingue essa gravação.",
+          "resultado": null
+        },
+        {
+          "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+          "nome": "Path",
+          "tipo": "RegistryValue",
+          "id": "DBCC11AF1050CE29F2F39A3DF93D1F522637C070C3385B31C753EB36F5B738E5",
+          "elegivel": true,
+          "motivo": "",
+          "resultado": "Applied · Alteração revertida."
+        },
+        {
+          "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+          "nome": "",
+          "tipo": "RegistryKey",
+          "id": "224E6F765EA0BD2B43E9DEAA2549393C3FBD31DF7038F1F6D024D383038018C1",
+          "elegivel": true,
+          "motivo": "",
+          "resultado": "Blocked · Esta chave contém dados ou suas permissões mudaram."
+        }
+      ],
+      "leituras": {
+        "antes": {
+          "utc": "2026-11-29T01:25:24.5103134Z",
+          "arquivos": {},
+          "registro": {},
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": false,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": false,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": false,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": false,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": false,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": false,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        },
+        "instalado": {
+          "utc": "2026-11-29T01:25:36.4615647Z",
+          "arquivos": {
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk": {
+              "sha256": "4488F722A37E8A0F83A5A6EE475789123BB4FE70191183179A23C4D8C295863E",
+              "bytes": 1524,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk": {
+              "sha256": "496AD37ADEF37CCAF2F11D2FFEEA247B403B868840ED6C13DD2677AB9CE89080",
+              "bytes": 1529,
+              "atributos": 8224
+            }
+          },
+          "registro": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7zFM.exe"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7-zip.dll"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7zFM.exe"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7-zip32.dll"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            }
+          },
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        },
+        "preUndo": {
+          "utc": "2026-11-29T01:26:54.3403690Z",
+          "arquivos": {
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk": {
+              "sha256": "4488F722A37E8A0F83A5A6EE475789123BB4FE70191183179A23C4D8C295863E",
+              "bytes": 1524,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk": {
+              "sha256": "454E19CA1F04E231A986FF8CEF690E6A86615376C3C8CEEA6B17A5A5DFD1C35C",
+              "bytes": 1593,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\vizinho.txt": {
+              "sha256": "549A507F38F1B4D8BD2ED1FEC62403016C95B1586E3E38003A350D4909702E35",
+              "bytes": 20,
+              "atributos": 8224
+            }
+          },
+          "registro": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7zFM.exe"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7-zip.dll"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Edicao posterior"
+            },
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "Registro alterado por terceiro"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|vizinho": {
+              "tipo": "String",
+              "dados": "valor independente"
+            },
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "Extensao ajustada por terceiro"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7zFM.exe"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7-zip32.dll"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "Registro alterado por terceiro"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|vizinho": {
+              "tipo": "String",
+              "dados": "valor independente"
+            },
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            }
+          },
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        },
+        "depois": {
+          "utc": "2026-11-29T01:27:02.7506293Z",
+          "arquivos": {
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk": {
+              "sha256": "4488F722A37E8A0F83A5A6EE475789123BB4FE70191183179A23C4D8C295863E",
+              "bytes": 1524,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk": {
+              "sha256": "454E19CA1F04E231A986FF8CEF690E6A86615376C3C8CEEA6B17A5A5DFD1C35C",
+              "bytes": 1593,
+              "atributos": 8224
+            },
+            "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\vizinho.txt": {
+              "sha256": "549A507F38F1B4D8BD2ED1FEC62403016C95B1586E3E38003A350D4909702E35",
+              "bytes": 20,
+              "atributos": 8224
+            }
+          },
+          "registro": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7zFM.exe"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7-zip.dll"
+            },
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Edicao posterior"
+            },
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "Registro alterado por terceiro"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|vizinho": {
+              "tipo": "String",
+              "dados": "valor independente"
+            },
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "Extensao ajustada por terceiro"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7zFM.exe"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+              "tipo": "String",
+              "dados": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7-zip32.dll"
+            },
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+              "tipo": "String",
+              "dados": "Apartment"
+            },
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "Registro alterado por terceiro"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|vizinho": {
+              "tipo": "String",
+              "dados": "valor independente"
+            },
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+              "tipo": "String",
+              "dados": "{23170F69-40C1-278A-1000-000100020000}"
+            },
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+              "tipo": "String",
+              "dados": "7-Zip Shell Extension"
+            }
+          },
+          "chaves": {
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+            "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+            "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+            "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+            "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+          }
+        }
+      },
+      "atividade": [
+        {
+          "caminho": "HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "chave": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "nomeValor": "{23170F69-40C1-278A-1000-000100020000}",
+          "chaveEstado": "R|HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}",
+          "operacoes": [
+            "alterado"
+          ],
+          "motivo": "Após a captura, outro processo pode registrar a mesma extensão com dados idênticos. O histórico não distingue essa gravação.",
+          "terceiros": [],
+          "ioSistema": null,
+          "observacao": null
+        },
+        {
+          "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "chave": "HKLM64\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "nomeValor": "{23170F69-40C1-278A-1000-000100020000}",
+          "chaveEstado": "R|HKLM64\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}",
+          "operacoes": [
+            "alterado"
+          ],
+          "motivo": "Outro processo modificou o objeto ou um ancestral durante a sessão.",
+          "terceiros": [
+            "PowerShell.exe (6032)"
+          ],
+          "ioSistema": null,
+          "observacao": null
+        },
+        {
+          "caminho": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "chave": null,
+          "nomeValor": null,
+          "chaveEstado": "F|C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "operacoes": [
+            "criado",
+            "alterado"
+          ],
+          "motivo": "Outro processo modificou o objeto ou um ancestral durante a sessão.",
+          "terceiros": [
+            "PowerShell.exe (6032)",
+            "System (4)"
+          ],
+          "ioSistema": "SetEndOfFileInformationFile × 1 antes da sonda; SetEndOfFileInformationFile × 1 após a sonda; WriteFile com Paging I/O × 1 antes da sonda; WriteFile com Paging I/O × 1 após a sonda",
+          "observacao": null
+        },
+        {
+          "caminho": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "chave": null,
+          "nomeValor": null,
+          "chaveEstado": "F|C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "operacoes": [
+            "criado",
+            "alterado"
+          ],
+          "motivo": "O instalador gravou o atalho e o Windows registrou paginação. Falta uma cópia independente para conferir os bytes do atalho.",
+          "terceiros": [
+            "System (4)"
+          ],
+          "ioSistema": "SetEndOfFileInformationFile × 1 antes da sonda; WriteFile com Paging I/O × 1 antes da sonda",
+          "observacao": null
+        }
+      ],
+      "motivosClasses": [
+        "Visão WOW64 ou Classes não comprovada pelo rastreamento.",
+        "Outro processo modificou o objeto ou um ancestral durante a sessão."
+      ],
+      "eventos": [
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 210, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7-zip32.dll",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\ThreadingModel",
+          "detalhe": "Type: REG_SZ, Length: 20, Data: Apartment",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 206, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7-zip.dll",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32\\ThreadingModel",
+          "detalhe": "Type: REG_SZ, Length: 20, Data: Apartment",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\*\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\*\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\folder\\ShellEx\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\folder\\ShellEx\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Drive\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Drive\\shellex\\DragDropHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 78, Data: {23170F69-40C1-278A-1000-000100020000}",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "detalhe": "Type: REG_SZ, Length: 44, Data: 7-Zip Shell Extension",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 204, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7zFM.exe",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe\\Path",
+          "detalhe": "Type: REG_SZ, Length: 188, Data: C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "CreateFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Desired Access: Generic Read/Write, Disposition: OverwriteIf, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: 0, OpenResult: Created",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Offset: 0, Length: 1,524, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "CreateFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "Desired Access: Generic Read/Write, Disposition: OverwriteIf, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: 0, OpenResult: Created",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6404,
+          "processo": "7z2606-x64.exe",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "Offset: 0, Length: 1,529, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Offset: 0, Length: 4,096, I/O Flags: Non-cached, Paging I/O, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "Offset: 0, Length: 4,096, I/O Flags: Non-cached, Paging I/O, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "SetEndOfFileInformationFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "EndOfFile: 1,524",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "SetEndOfFileInformationFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+          "detalhe": "EndOfFile: 1,529",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 2216,
+          "processo": "Explorer.EXE",
+          "op": "RegSetValue",
+          "alvo": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\UFH\\SHC\\1",
+          "detalhe": "Type: REG_MULTI_SZ, Length: 382, Data: C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk, C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7zFM.exe",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6032,
+          "processo": "PowerShell.exe",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Offset: 0, Length: 1,524, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6032,
+          "processo": "PowerShell.exe",
+          "op": "RegSetValue",
+          "alvo": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved\\{23170F69-40C1-278A-1000-000100020000}",
+          "detalhe": "Type: REG_SZ, Length: 62, Data: Extensao ajustada por terceiro",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6032,
+          "processo": "PowerShell.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\ContextMenuHandlers\\7-Zip\\(Default)",
+          "detalhe": "Type: REG_SZ, Length: 62, Data: Registro alterado por terceiro",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 6032,
+          "processo": "PowerShell.exe",
+          "op": "RegSetValue",
+          "alvo": "HKCR\\Directory\\shellex\\ContextMenuHandlers\\7-Zip\\vizinho",
+          "detalhe": "Type: REG_SZ, Length: 38, Data: valor independente",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "WriteFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "Offset: 0, Length: 4,096, I/O Flags: Non-cached, Paging I/O, Synchronous Paging I/O, Priority: Normal",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 4,
+          "processo": "System",
+          "op": "SetEndOfFileInformationFile",
+          "alvo": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+          "detalhe": "EndOfFile: 1,524",
+          "resultado": "SUCCESS"
+        },
+        {
+          "pid": 2216,
+          "processo": "Explorer.EXE",
+          "op": "RegSetValue",
+          "alvo": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\UFH\\SHC\\2",
+          "detalhe": "Type: REG_MULTI_SZ, Length: 382, Data: C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk, C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Explorer-182e72bc930b4c60968124a7bef42d5c\\7-Zip\\7zFM.exe",
+          "resultado": "SUCCESS"
+        }
+      ],
+      "recriacaoExperimental": [
+        "LINK 7-Zip File Manager.lnk original=1524 referencia=1524 totalDiferente=0 offsets=",
+        "LINK 7-Zip Help.lnk original=1529 referencia=1529 totalDiferente=6 offsets=434,462,490,491,492,493"
+      ],
+      "pidIntervencao": 6032,
+      "pidRevisao": 6936,
+      "versao": "entregue"
+    }
+  ]
+}

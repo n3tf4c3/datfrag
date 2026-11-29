@@ -1,0 +1,3049 @@
+{
+  "sessao": "0d94cddbae884284b0cc56eabc879517",
+  "ambiente": "Windows Server 2025 Evaluation em VMware, sem rede e sem pasta do host compartilhada",
+  "produto": "7-Zip 26.06 x64",
+  "sha256Instalador": "9B697F65ECC2D9B0152F5EE96D72DDE522A7827690349D9307935DACF40F42EC",
+  "codigoSaida": 0,
+  "destino": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip",
+  "fluxo": "Escolher o EXE no assistente, Monitorar e instalar, Install no instalador oficial. Fechar o primeiro assistente, reabrir a sessão em outro processo, selecionar todos os itens elegíveis e confirmar Desfazer selecionados uma vez.",
+  "pidAssistenteInicial": 5256,
+  "pidAssistenteReaberto": 7028,
+  "pidEscritaDuranteCaptura": 6568,
+  "pidEdicaoPosterior": 4868,
+  "arvoreInstalador": [
+    {
+      "pid": 1460,
+      "pidPai": 5256,
+      "imagem": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7z2606-x64.exe"
+    }
+  ],
+  "confirmacoes": 1,
+  "resultadoDaInterface": [
+    "Resultado: Revertido: 119 · Bloqueado: 5"
+  ],
+  "ocorrenciasDoEnsaio": "Duas tentativas anteriores foram bloqueadas por captura incompleta. Antes desta instalação, uma captura de preparação abriu e fechou o Procmon. A automação de leitura da primeira janela foi retomada pelo catálogo íntegro. Após uma tentativa sem confirmação, o diário ainda continha zero resultados. A confirmação seguinte aplicou um único lote na interface.",
+  "verificacao": {
+    "sessao": "0d94cddbae884284b0cc56eabc879517",
+    "pacoteRemovidos": 103,
+    "contagens": {
+      "File/Applied": 103,
+      "File/Blocked": 1,
+      "RegistryValue/Blocked": 1,
+      "RegistryValue/Applied": 15,
+      "RegistryKey/Applied": 1,
+      "RegistryKey/Blocked": 3
+    },
+    "resumo": [
+      "Resultado: Revertido: 119 · Bloqueado: 5"
+    ]
+  },
+  "escopoDasMedicoes": "Todos os arquivos e diretórios sob o destino e as duas pastas de atalhos do 7-Zip no menu Iniciar. Consultas diretas às configurações do 7-Zip, desinstalação, App Paths e locais de integração com Explorer nas vistas de Registro de 32 e 64 bits. As duas vistas podem expor o mesmo objeto. Valores sem nome aparecem após o delimitador |. Ausência de entrada em arquivos ou registro significa objeto ausente no caminho medido.",
+  "etapas": {
+    "antes": {
+      "fase": "antes",
+      "utc": "2026-11-29T00:35:15.9806242Z",
+      "arquivos": {},
+      "pastas": {
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip": false,
+        "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip": false,
+        "C:\\Users\\Administrator\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip": false
+      },
+      "registro": {},
+      "chaves": {
+        "HKLM64\\Software\\7-Zip": false,
+        "HKCU64\\Software\\7-Zip": false,
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip": false,
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": false,
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": false,
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": false,
+        "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+        "HKLM32\\Software\\7-Zip": false,
+        "HKCU32\\Software\\7-Zip": false,
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip": false,
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": false,
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": false,
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": false,
+        "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+      }
+    },
+    "instalado": {
+      "fase": "instalado",
+      "utc": "2026-11-29T00:35:34.202416Z",
+      "arquivos": {
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7-zip.chm": {
+          "sha256": "EAD6F6A6B36C7BC39563D9EEC1EA76F08C03C3E654E41C5E8804CBDA35253B95",
+          "bytes": 127444,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7-zip.dll": {
+          "sha256": "F3DD6E1385ADECE5E32F0E7D085092EF721DCCE9625BB0B75804DCBDE541E4DE",
+          "bytes": 101888,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7-zip32.dll": {
+          "sha256": "ED9DB7E7D529D4B6159A5053DC510AF49BF33E6EB73AB6281DBB10422EB86CFF",
+          "bytes": 67584,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7z.dll": {
+          "sha256": "500DB9EB17F3C21B729BA41DD02ECFE1823DA05028C7E4BA129084CC74CC364E",
+          "bytes": 1897984,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7z.exe": {
+          "sha256": "DC0493429FE28136FCB177A0E77C9875CBB3B0BFF5F2F8EEBA4DF302E98CEF76",
+          "bytes": 574464,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7z.sfx": {
+          "sha256": "73AF2700392AA92BC9342AE63844DFEED157D8D68BD356326A9BDDB5E9E312D7",
+          "bytes": 214016,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zCon.sfx": {
+          "sha256": "0AEE2FC9478CA520068FC758D6B21854FD9993034A045364A8991E068080706C",
+          "bytes": 193024,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zFM.exe": {
+          "sha256": "A12710799D5CB9B3076B86DD0F92D4A503B7062BC3EFAC62B7F4CB8A74E05931",
+          "bytes": 1001472,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zG.exe": {
+          "sha256": "5EB5D21003927BE4D53401B9B6BBE8A787CAABB38EAAFAF0D429A136D7031621",
+          "bytes": 722432,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\descript.ion": {
+          "sha256": "1DA513F5A4E8018B9AE143884EB3EAF72454B606FD51F2401B7CFD9BE4DBBF4F",
+          "bytes": 366,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\History.txt": {
+          "sha256": "37F9447D63A244A7350578A12D067B6DB71EC27C136609D66E1DFDA8138FFBAD",
+          "bytes": 12451,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\License.txt": {
+          "sha256": "519AC0A4BDED9C18EA02E0AFB71F663D8C47373BD9FACD3AC96A79F51D77765D",
+          "bytes": 6031,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\readme.txt": {
+          "sha256": "DE4A45E9DCDABFD21E5E0E31E29079998F216DB15079217B6160E92B1C151E40",
+          "bytes": 1711,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Uninstall.exe": {
+          "sha256": "0BBF3825D0F870BC0BDFB38C00DC2A7823638332A187F5D690E0155DEF71CEA8",
+          "bytes": 17408,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\af.txt": {
+          "sha256": "9CF684EA88EA5A479F510750E4089AEE60BBB2452AA85285312BAFCC02C10A34",
+          "bytes": 4621,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\an.txt": {
+          "sha256": "3AB9F7AACD38C4CDE814F86BC37EEC2B9DF8D0DDDB95FC1D09A5F5BCB11F0EEB",
+          "bytes": 7372,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ar.txt": {
+          "sha256": "9B4459407E87310D5673040E5E9A364E49B430EA94037A63F30F0D9E5A34A342",
+          "bytes": 13661,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ast.txt": {
+          "sha256": "F5F2174DAF36E65790C7F0E9A4496B12E14816DAD2EE5B1D48A52307076BE35F",
+          "bytes": 4967,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\az.txt": {
+          "sha256": "1DA941116E20E69F61A4A68481797E302C11FCF462CA7203A565588B26011615",
+          "bytes": 10289,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ba.txt": {
+          "sha256": "8A85C3FCB5F81157490971EE4F5E6B9E4F80BE69A802EBED04E6724CE859713F",
+          "bytes": 10837,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\be.txt": {
+          "sha256": "32071222AF04465A3D98BB30E253579AA4BECEAEB6B21AC7C15B25F46620BF30",
+          "bytes": 11457,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\bg.txt": {
+          "sha256": "62C6F410D011A109ABECB79CAA24D8AEB98B0046D329D611A4D07E66460EEF3F",
+          "bytes": 17574,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\bn.txt": {
+          "sha256": "3F55B2EC5033C39C159593C6F5ECE667B92F32938B38FCAF58B4B2A98176C1FC",
+          "bytes": 14633,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\br.txt": {
+          "sha256": "432BDB3EAA9953B084EE14EEE8FE0ABBC1B384CBDD984CCF35F0415D45AABBA8",
+          "bytes": 4953,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ca.txt": {
+          "sha256": "DA4DF6490C7BC8AFD804509F696F9AFA6F709B7A327044E2781FA6C95770B239",
+          "bytes": 9747,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\co.txt": {
+          "sha256": "DCFB95B47A4435EB7504B804DA47302D8A62BBE450DADF1A34BAEA51C7F60C77",
+          "bytes": 11444,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\cs.txt": {
+          "sha256": "DA788D30AA74B3F8B3D920E98C535E4544756E9E4E235ED0221654F3177D3D2A",
+          "bytes": 9720,
+          "atributos": 8224
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\cy.txt": {
+          "sha256": "470EAF5E67F5EAD5B8C3ECC1B5B21B29D16C73591EB0047B681660346E25B3FB",
+          "bytes": 4812,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\da.txt": {
+          "sha256": "5CCD481367F7D8C544DE6177187AFF53F1143AE451AE755CE9ED9B52C5F5D478",
+          "bytes": 7870,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\de.txt": {
+          "sha256": "895F76BFA4B1165E4C5A11BDAB70A774E7D05D4BBDAEC0230F29DCC85D5D3563",
+          "bytes": 10040,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\el.txt": {
+          "sha256": "2DD2130F94D31262B12680C080C96B38AD55C1007F9E610EC8473D4BB13D2908",
+          "bytes": 18214,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\en.ttt": {
+          "sha256": "C218145BB039E1FD042FB1F5425B634A4BDC1F40B13801E33ED36CFDBDA063ED",
+          "bytes": 7881,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\eo.txt": {
+          "sha256": "A6EF5A5A1E28D406FD78079D9CACF819B047A296ADC7083D34F2BFB3D071E5AF",
+          "bytes": 4848,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\es.txt": {
+          "sha256": "7199B362F43E9DCA2049C0EEB8B1BB443488CA87E12D7DDA0F717B2ADBDB7F95",
+          "bytes": 10597,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\et.txt": {
+          "sha256": "6B2718882BB47E905F1FDD7B75ECE5CC233904203C1407C6F0DCDC5E08E276DA",
+          "bytes": 6667,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\eu.txt": {
+          "sha256": "A1C9D46B0639878951538F531BBA69AEDDD61E6AD5229E3BF9C458196851C7D8",
+          "bytes": 8399,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ext.txt": {
+          "sha256": "8075FD31B4EBB54603F69ABB59D383DCEF2F5B66A9F63BB9554027FD2949671C",
+          "bytes": 7317,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\fa.txt": {
+          "sha256": "657F2ACEB60D557F907603568B0096F9D94143FF5A624262BBFEB019D45D06D7",
+          "bytes": 13282,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\fi.txt": {
+          "sha256": "12CC4A2CEF76045E07DAFC7AEC7CF6F16A646C0BB80873EC89A5AE0B4844443B",
+          "bytes": 8517,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\fr.txt": {
+          "sha256": "C8611FA3A8C7DF28B686E13932E6BF3A29C00B5E24B2AD1F0DF0591D020570CA",
+          "bytes": 10866,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\fur.txt": {
+          "sha256": "6BA88938C468E7217BD300B607D7A730530E63D1F97562604EC0BB00D66A06C9",
+          "bytes": 7113,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\fy.txt": {
+          "sha256": "C1C050ED6FE2F8FBC048FD7D82944B8ADA784415B6E62316D590C3C7AA45E112",
+          "bytes": 6029,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ga.txt": {
+          "sha256": "B18730124208D26E5E88B76BB99985BF61938D7A994B626B2DE5230557D2D8DD",
+          "bytes": 7906,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\gl.txt": {
+          "sha256": "9280AB90261B0C8F206EEF7196D7531E4E4932C9174AB899CEE4F8ED97CC87C6",
+          "bytes": 9099,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\gu.txt": {
+          "sha256": "C6E54E2A93B821BC974209CD7E2D10E9FBC4FF07D238AE84F552E4ADE271702C",
+          "bytes": 17365,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\he.txt": {
+          "sha256": "03B4EA89CCE3AA4193A7E3E1E6180DAB8359388DF3B574379935EA39D7B8D723",
+          "bytes": 10909,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\hi.txt": {
+          "sha256": "5F79AE167A917860F95F73E5ED007FE250F30AF794BCFCE17941F9EF87D22A05",
+          "bytes": 17467,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\hr.txt": {
+          "sha256": "210AF273246D30CFDE87295CD5F4FF135B0BDFB04FE7173BB60F935E685B8E10",
+          "bytes": 8122,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\hu.txt": {
+          "sha256": "4D394B35057AA084B007043D716F05B9447C6AC104EDF44062A62A3EF5BF10A4",
+          "bytes": 10401,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\hy.txt": {
+          "sha256": "91AAC9368BD116AB11FDA0B70EE4D75911A65713A272A3BA55D1435C33250F5A",
+          "bytes": 13636,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\id.txt": {
+          "sha256": "90308689870AD079E1206A877157F7389BC4351A6B104FFA2BD9311409D6D92D",
+          "bytes": 8739,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\io.txt": {
+          "sha256": "B87A4FCA8A0024A915AE86E36951CB7CEA442948D9982D4247E49492445BA664",
+          "bytes": 4604,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\is.txt": {
+          "sha256": "DC61090369E1269A68C75E472D863AAF42207F702B3D3E12CA48D2852E1478E3",
+          "bytes": 8251,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\it.txt": {
+          "sha256": "EFB1AED5C52AF731A733C720B6F5479898C9DE28367A5DE4C80F697FB745546A",
+          "bytes": 9906,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ja.txt": {
+          "sha256": "5B53DCFE5B7914B64F561CDD6F40B7F070F7A9DBA0E3B7DDE52BA88DE9C36711",
+          "bytes": 12890,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ka.txt": {
+          "sha256": "8DD6073B585DD2E9D8CDD8E0FCE7DFEAF2F5A2D8BFC3059F67EAA3D8B5EB2D9E",
+          "bytes": 17799,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\kaa.txt": {
+          "sha256": "24F7325271DD7AD2B63E977841D2F06ED0194BD9257F0DB460DF32BAEEEC4746",
+          "bytes": 7698,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\kab.txt": {
+          "sha256": "F249930089C374EAB59078CF16B8652D443CF2A47485D737AE5A9FCA2957D6B9",
+          "bytes": 8094,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\kk.txt": {
+          "sha256": "F813EAC0B284EDCE156DD1E6B7EA75B027F4342E04D8B8DB1131894A227A4562",
+          "bytes": 10328,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ko.txt": {
+          "sha256": "2AB187162D49BFD4F8F0F38B5BBB8A96E19D753AAB15DEA1FF7B125678EC4F22",
+          "bytes": 10489,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ku-ckb.txt": {
+          "sha256": "B8B7DB8C139B19D414CEF35AE96D854D5A8364C32B0C3FDC4CAC331B5AF44C16",
+          "bytes": 11933,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ku.txt": {
+          "sha256": "57AE544F3F9E8BF5D96CE1F9CFE5648EB6C1E2F5604DA6EB0C80AE24BC1A40D7",
+          "bytes": 5370,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ky.txt": {
+          "sha256": "9A9E4DDACC494EAAA386F1220837020F332A49E7FFF7F0BF8C38C847390DAB18",
+          "bytes": 12052,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\lij.txt": {
+          "sha256": "D9BB6BFC127938C47B43290241378887085314AD1326095934A362CD9836B560",
+          "bytes": 7471,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\lt.txt": {
+          "sha256": "8D2CB8F3972EF7CEF87CE277AE8DFBB6740B2ED0943F0D5EE5F4CE792DD648AD",
+          "bytes": 10016,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\lv.txt": {
+          "sha256": "533F9FF016E7BB36216665CCA1065139A35D8DA71651678814415FF457A9BE7D",
+          "bytes": 5016,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\mk.txt": {
+          "sha256": "90EFCA5F6B8E37B963F7E42F700938440171942E0DE0AB8BAEB08912C0952957",
+          "bytes": 8352,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\mn.txt": {
+          "sha256": "C6A6CC400EE7420BFB680D71B43A9BE1FBC75D7B98AE2B6FFE98229D5EEFADCA",
+          "bytes": 8069,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\mng.txt": {
+          "sha256": "2E488EF05895B93ACA2B5F72EA08DA887722215D1B4CB85B12942EA32641DA2B",
+          "bytes": 19786,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\mng2.txt": {
+          "sha256": "5A85CC532F802DA683374C3F4C98E3F37425CF304D6772BA554D2C49BAC7BE0B",
+          "bytes": 21169,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\mr.txt": {
+          "sha256": "F6D67CE2EAE4C125BBF54C04AC783005BDDC07007398CABD3B9603020AF67BFD",
+          "bytes": 10395,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ms.txt": {
+          "sha256": "C88BC7EA0C20769847A0403E188E273A0897D1C77DD72CC4B45471FC67E0D5E1",
+          "bytes": 4785,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\nb.txt": {
+          "sha256": "F349529EA4584EBA51CD519B8A1D535D2DAEC762CD7369673B237FA03A526CC7",
+          "bytes": 5649,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ne.txt": {
+          "sha256": "E016E8872F2DE7CBC1F4FC786C747CC26B2E250E6C1B8F1C46040B72C523D90F",
+          "bytes": 13050,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\nl.txt": {
+          "sha256": "4CB5F08449B5E22ED15F8A8CC038D021CDBCF56548587023D1AB31AB6CFC232D",
+          "bytes": 9608,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\nn.txt": {
+          "sha256": "DB540E1A6B8FFFF2497F9C1A63F85CB5F345F8CBA767F05377C0365ABAF7B7D4",
+          "bytes": 5525,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\pa-in.txt": {
+          "sha256": "E542C19640D39F3C56BF11A9EAADB554D7E74D8EC525D41A321E97C5AE5191C5",
+          "bytes": 14259,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\pl.txt": {
+          "sha256": "B4B96FDAA023A3988D514C1CB1E2914817CD538D3BB7F062778360338B73BA67",
+          "bytes": 9911,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ps.txt": {
+          "sha256": "FA12CA0BE49F4921D06268FAD673838C3A4644A70DC374A931997178F588E8F4",
+          "bytes": 8236,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\pt-br.txt": {
+          "sha256": "6B21924CAEA51B395EFA0B8FA5D7E2492CE6A6B86DCC08565A5A4DEE5C182167",
+          "bytes": 10094,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\pt.txt": {
+          "sha256": "3C76D190EA88CC339392FDB46E005E72E16658CF07FA83487E1A77250E027F41",
+          "bytes": 10167,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ro.txt": {
+          "sha256": "4FD993DBAE9606C062DC3511292274631335956A016B74B3061BAB55F7D9C736",
+          "bytes": 10040,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ru.txt": {
+          "sha256": "3E76BC88DB5CB108CF8750B01BDABBB3772DBF2BF14592C6AB18B7339817D6EE",
+          "bytes": 15936,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sa.txt": {
+          "sha256": "02CC9032C117A7818865AF3DCADBDD3C7B348BE3507681CD0032DD9BD15B76FC",
+          "bytes": 18834,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\si.txt": {
+          "sha256": "5405E5B04E670FF7A5B5242A3872803725053324FFDC31F71511EA6B2573F6E0",
+          "bytes": 18706,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sk.txt": {
+          "sha256": "CFC0303B683E59C66EB0FF3B2CC3DFFF7E68CA8EC4E3330E86C157875FA7C26A",
+          "bytes": 10209,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sl.txt": {
+          "sha256": "6B53FB390DA88BD79D76487FF30466AE972976D2EED030ADE6D9B93991B99CBC",
+          "bytes": 8407,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sq.txt": {
+          "sha256": "B6EE3C8A14230AA7D1A17C5493E0A410C5C5C638BA7A9D81681FFED4A8DE6884",
+          "bytes": 5579,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sr-spc.txt": {
+          "sha256": "817D7A33F2ADB19F47F45F78C314F6AE6DF4CA4DA133C1F7A82703E0CDEE7E20",
+          "bytes": 11589,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sr-spl.txt": {
+          "sha256": "D8C5223FE423129145C5B55A756E499D4680B1DF0A7115D72736F09E51C89C1F",
+          "bytes": 6765,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sv.txt": {
+          "sha256": "233596E0D29DAD356CD31C302EB1EB3A263736F166F5A7628A753BD808668EBB",
+          "bytes": 8711,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sw.txt": {
+          "sha256": "9FED3C0B4E67673BC1D8BBD67D1F6651FADE030F98D12173C3564F2C492A67F8",
+          "bytes": 8039,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ta.txt": {
+          "sha256": "AE1A795105574BF2674A5DE98A4F06CADD9C79DEBDE9FC288F64B3D607FA329D",
+          "bytes": 12057,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\tg.txt": {
+          "sha256": "E029F34DDEA8B1358E1F519526EF643D79BE37CFCE55BB5EA21B4BD0D026F9D3",
+          "bytes": 14632,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\th.txt": {
+          "sha256": "A1967002746961CDC4F3AD4F5F081BBA6DB231660CDFD5F2AB4A572EB11DD67C",
+          "bytes": 15450,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\tk.txt": {
+          "sha256": "A0F485755CBC6356CFA4BEF5CB6134653DC6743F4BFCA89CED92D43EC31C5649",
+          "bytes": 8736,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\tr.txt": {
+          "sha256": "21B5158A8DEBFBC7F018CAD1AC3FE2D61713B8482B7172C172204F9FB74DC6C3",
+          "bytes": 9754,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\tt.txt": {
+          "sha256": "813B5264F3F2D2B632B346E800E738E04DC098C7B3A1A2AF64BCF3A6ACBCA037",
+          "bytes": 13706,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ug.txt": {
+          "sha256": "7FD494130F9B96DFCA492D495EF3FD7B4EAACF59F075172898ECE5AEBD1F6FCE",
+          "bytes": 10982,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\uk.txt": {
+          "sha256": "CA1557C69453B1354279682CF1D3E9D65A0FDE56189939EC3DC359AD18BE5FE7",
+          "bytes": 16419,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\uz-cyrl.txt": {
+          "sha256": "DD414D39F8DA2FBD5CAA0C7A7A9155C5F802B4D45F2E8828A79C7B4B63BD1179",
+          "bytes": 14672,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\uz.txt": {
+          "sha256": "D62F8D3E7AA1F2636A1AD1B2AEDE0DA9FD725941A5F81D24A9B0B7599CAF0F50",
+          "bytes": 8888,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\va.txt": {
+          "sha256": "C0D985DEA02778276BA3D3DF96B50B33F7BA0C1EC7C62761F0DCD67A05B62270",
+          "bytes": 9508,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\vi.txt": {
+          "sha256": "C73634402C3EFFDB2750AB5CF6F1083ABD8771529BFF6F7E513D646E0FCDAE23",
+          "bytes": 8111,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\yo.txt": {
+          "sha256": "DE2497946932D806F822082C3CF9F2F26A18752D9973F9D09E0889A94CE4C28A",
+          "bytes": 10469,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\zh-cn.txt": {
+          "sha256": "D04E5BD3BF1E3F3754C3603889AA1B659D1DAC518C5C6B5C1C49ECF16DCA1C01",
+          "bytes": 8236,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\zh-tw.txt": {
+          "sha256": "76A17B0A97925E5D6DEB1EBE8AE14F83BD49957C492C3733A0EA178E28B0D74B",
+          "bytes": 8383,
+          "atributos": 32
+        },
+        "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk": {
+          "sha256": "EB882BF959BC5E9B560BB231BAEF28D458CD54D76628C20F5C36E67BC778D12E",
+          "bytes": 1524,
+          "atributos": 8224
+        },
+        "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk": {
+          "sha256": "82A11D59BAE40646EB7A056CBF30330D1BFE6F1D70C53FA016C8B19346C7716F",
+          "bytes": 1529,
+          "atributos": 8224
+        }
+      },
+      "pastas": {
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip": true,
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang": true,
+        "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip": true,
+        "C:\\Users\\Administrator\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip": false
+      },
+      "registro": {
+        "HKLM64\\Software\\7-Zip|Path64": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKLM64\\Software\\7-Zip|Path": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKCU64\\Software\\7-Zip|Path64": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKCU64\\Software\\7-Zip|Path": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|DisplayName": {
+          "tipo": "String",
+          "dados": "7-Zip 26.06 (x64)"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|DisplayVersion": {
+          "tipo": "String",
+          "dados": "26.06"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|DisplayIcon": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zFM.exe"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|InstallLocation": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|UninstallString": {
+          "tipo": "String",
+          "dados": "\"C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Uninstall.exe\""
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|QuietUninstallString": {
+          "tipo": "String",
+          "dados": "\"C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Uninstall.exe\" /S"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|NoModify": {
+          "tipo": "DWord",
+          "dados": 1
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|NoRepair": {
+          "tipo": "DWord",
+          "dados": 1
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|EstimatedSize": {
+          "tipo": "DWord",
+          "dados": 5761
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|VersionMajor": {
+          "tipo": "DWord",
+          "dados": 26
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|VersionMinor": {
+          "tipo": "DWord",
+          "dados": 6
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|Publisher": {
+          "tipo": "String",
+          "dados": "Igor Pavlov"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zFM.exe"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+          "tipo": "String",
+          "dados": "7-Zip Shell Extension"
+        },
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7-zip.dll"
+        },
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+          "tipo": "String",
+          "dados": "Apartment"
+        },
+        "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+          "tipo": "String",
+          "dados": "7-Zip Shell Extension"
+        },
+        "HKCU32\\Software\\7-Zip|Path64": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKCU32\\Software\\7-Zip|Path": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zFM.exe"
+        },
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+          "tipo": "String",
+          "dados": "7-Zip Shell Extension"
+        },
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7-zip32.dll"
+        },
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+          "tipo": "String",
+          "dados": "Apartment"
+        },
+        "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+          "tipo": "String",
+          "dados": "7-Zip Shell Extension"
+        }
+      },
+      "chaves": {
+        "HKLM64\\Software\\7-Zip": true,
+        "HKCU64\\Software\\7-Zip": true,
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip": true,
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+        "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+        "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+        "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+        "HKLM32\\Software\\7-Zip": false,
+        "HKCU32\\Software\\7-Zip": true,
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip": false,
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+        "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+        "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+        "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+      }
+    },
+    "antesDeDesfazer": {
+      "fase": "antesDeDesfazer",
+      "utc": "2026-11-29T00:40:18.8736956Z",
+      "arquivos": {
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7-zip.chm": {
+          "sha256": "EAD6F6A6B36C7BC39563D9EEC1EA76F08C03C3E654E41C5E8804CBDA35253B95",
+          "bytes": 127444,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7-zip.dll": {
+          "sha256": "F3DD6E1385ADECE5E32F0E7D085092EF721DCCE9625BB0B75804DCBDE541E4DE",
+          "bytes": 101888,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7-zip32.dll": {
+          "sha256": "ED9DB7E7D529D4B6159A5053DC510AF49BF33E6EB73AB6281DBB10422EB86CFF",
+          "bytes": 67584,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7z.dll": {
+          "sha256": "500DB9EB17F3C21B729BA41DD02ECFE1823DA05028C7E4BA129084CC74CC364E",
+          "bytes": 1897984,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7z.exe": {
+          "sha256": "DC0493429FE28136FCB177A0E77C9875CBB3B0BFF5F2F8EEBA4DF302E98CEF76",
+          "bytes": 574464,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7z.sfx": {
+          "sha256": "73AF2700392AA92BC9342AE63844DFEED157D8D68BD356326A9BDDB5E9E312D7",
+          "bytes": 214016,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zCon.sfx": {
+          "sha256": "0AEE2FC9478CA520068FC758D6B21854FD9993034A045364A8991E068080706C",
+          "bytes": 193024,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zFM.exe": {
+          "sha256": "A12710799D5CB9B3076B86DD0F92D4A503B7062BC3EFAC62B7F4CB8A74E05931",
+          "bytes": 1001472,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zG.exe": {
+          "sha256": "5EB5D21003927BE4D53401B9B6BBE8A787CAABB38EAAFAF0D429A136D7031621",
+          "bytes": 722432,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\descript.ion": {
+          "sha256": "1DA513F5A4E8018B9AE143884EB3EAF72454B606FD51F2401B7CFD9BE4DBBF4F",
+          "bytes": 366,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\History.txt": {
+          "sha256": "04974335580E3D86E48702A6AC33F03611C0118749E2DBAE1718227F0F13B878",
+          "bytes": 12480,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\License.txt": {
+          "sha256": "519AC0A4BDED9C18EA02E0AFB71F663D8C47373BD9FACD3AC96A79F51D77765D",
+          "bytes": 6031,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\readme.txt": {
+          "sha256": "DE4A45E9DCDABFD21E5E0E31E29079998F216DB15079217B6160E92B1C151E40",
+          "bytes": 1711,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Uninstall.exe": {
+          "sha256": "0BBF3825D0F870BC0BDFB38C00DC2A7823638332A187F5D690E0155DEF71CEA8",
+          "bytes": 17408,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\vizinho.txt": {
+          "sha256": "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+          "bytes": 19,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\af.txt": {
+          "sha256": "2C8BF34BB2AE9BC32A0DE2F8149EB1054ED02AC9F0F800BA711848CC6F039868",
+          "bytes": 4650,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\an.txt": {
+          "sha256": "3AB9F7AACD38C4CDE814F86BC37EEC2B9DF8D0DDDB95FC1D09A5F5BCB11F0EEB",
+          "bytes": 7372,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ar.txt": {
+          "sha256": "FF74B2D12C46F1874D22F7415616C251F99E91CFDD14A9234255A218A2562527",
+          "bytes": 13661,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ast.txt": {
+          "sha256": "F5F2174DAF36E65790C7F0E9A4496B12E14816DAD2EE5B1D48A52307076BE35F",
+          "bytes": 4967,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\az.txt": {
+          "sha256": "1DA941116E20E69F61A4A68481797E302C11FCF462CA7203A565588B26011615",
+          "bytes": 10289,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ba.txt": {
+          "sha256": "8A85C3FCB5F81157490971EE4F5E6B9E4F80BE69A802EBED04E6724CE859713F",
+          "bytes": 10837,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\be.txt": {
+          "sha256": "32071222AF04465A3D98BB30E253579AA4BECEAEB6B21AC7C15B25F46620BF30",
+          "bytes": 11457,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\bg.txt": {
+          "sha256": "62C6F410D011A109ABECB79CAA24D8AEB98B0046D329D611A4D07E66460EEF3F",
+          "bytes": 17574,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\bn.txt": {
+          "sha256": "3F55B2EC5033C39C159593C6F5ECE667B92F32938B38FCAF58B4B2A98176C1FC",
+          "bytes": 14633,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\br.txt": {
+          "sha256": "432BDB3EAA9953B084EE14EEE8FE0ABBC1B384CBDD984CCF35F0415D45AABBA8",
+          "bytes": 4953,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ca.txt": {
+          "sha256": "DA4DF6490C7BC8AFD804509F696F9AFA6F709B7A327044E2781FA6C95770B239",
+          "bytes": 9747,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\co.txt": {
+          "sha256": "DCFB95B47A4435EB7504B804DA47302D8A62BBE450DADF1A34BAEA51C7F60C77",
+          "bytes": 11444,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\cs.txt": {
+          "sha256": "DA788D30AA74B3F8B3D920E98C535E4544756E9E4E235ED0221654F3177D3D2A",
+          "bytes": 9720,
+          "atributos": 8224
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\cy.txt": {
+          "sha256": "470EAF5E67F5EAD5B8C3ECC1B5B21B29D16C73591EB0047B681660346E25B3FB",
+          "bytes": 4812,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\da.txt": {
+          "sha256": "5CCD481367F7D8C544DE6177187AFF53F1143AE451AE755CE9ED9B52C5F5D478",
+          "bytes": 7870,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\de.txt": {
+          "sha256": "895F76BFA4B1165E4C5A11BDAB70A774E7D05D4BBDAEC0230F29DCC85D5D3563",
+          "bytes": 10040,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\el.txt": {
+          "sha256": "2DD2130F94D31262B12680C080C96B38AD55C1007F9E610EC8473D4BB13D2908",
+          "bytes": 18214,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\en.ttt": {
+          "sha256": "C218145BB039E1FD042FB1F5425B634A4BDC1F40B13801E33ED36CFDBDA063ED",
+          "bytes": 7881,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\eo.txt": {
+          "sha256": "A6EF5A5A1E28D406FD78079D9CACF819B047A296ADC7083D34F2BFB3D071E5AF",
+          "bytes": 4848,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\es.txt": {
+          "sha256": "7199B362F43E9DCA2049C0EEB8B1BB443488CA87E12D7DDA0F717B2ADBDB7F95",
+          "bytes": 10597,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\et.txt": {
+          "sha256": "6B2718882BB47E905F1FDD7B75ECE5CC233904203C1407C6F0DCDC5E08E276DA",
+          "bytes": 6667,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\eu.txt": {
+          "sha256": "A1C9D46B0639878951538F531BBA69AEDDD61E6AD5229E3BF9C458196851C7D8",
+          "bytes": 8399,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ext.txt": {
+          "sha256": "8075FD31B4EBB54603F69ABB59D383DCEF2F5B66A9F63BB9554027FD2949671C",
+          "bytes": 7317,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\fa.txt": {
+          "sha256": "657F2ACEB60D557F907603568B0096F9D94143FF5A624262BBFEB019D45D06D7",
+          "bytes": 13282,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\fi.txt": {
+          "sha256": "12CC4A2CEF76045E07DAFC7AEC7CF6F16A646C0BB80873EC89A5AE0B4844443B",
+          "bytes": 8517,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\fr.txt": {
+          "sha256": "C8611FA3A8C7DF28B686E13932E6BF3A29C00B5E24B2AD1F0DF0591D020570CA",
+          "bytes": 10866,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\fur.txt": {
+          "sha256": "6BA88938C468E7217BD300B607D7A730530E63D1F97562604EC0BB00D66A06C9",
+          "bytes": 7113,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\fy.txt": {
+          "sha256": "C1C050ED6FE2F8FBC048FD7D82944B8ADA784415B6E62316D590C3C7AA45E112",
+          "bytes": 6029,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ga.txt": {
+          "sha256": "B18730124208D26E5E88B76BB99985BF61938D7A994B626B2DE5230557D2D8DD",
+          "bytes": 7906,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\gl.txt": {
+          "sha256": "9280AB90261B0C8F206EEF7196D7531E4E4932C9174AB899CEE4F8ED97CC87C6",
+          "bytes": 9099,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\gu.txt": {
+          "sha256": "C6E54E2A93B821BC974209CD7E2D10E9FBC4FF07D238AE84F552E4ADE271702C",
+          "bytes": 17365,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\he.txt": {
+          "sha256": "03B4EA89CCE3AA4193A7E3E1E6180DAB8359388DF3B574379935EA39D7B8D723",
+          "bytes": 10909,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\hi.txt": {
+          "sha256": "5F79AE167A917860F95F73E5ED007FE250F30AF794BCFCE17941F9EF87D22A05",
+          "bytes": 17467,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\hr.txt": {
+          "sha256": "210AF273246D30CFDE87295CD5F4FF135B0BDFB04FE7173BB60F935E685B8E10",
+          "bytes": 8122,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\hu.txt": {
+          "sha256": "4D394B35057AA084B007043D716F05B9447C6AC104EDF44062A62A3EF5BF10A4",
+          "bytes": 10401,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\hy.txt": {
+          "sha256": "91AAC9368BD116AB11FDA0B70EE4D75911A65713A272A3BA55D1435C33250F5A",
+          "bytes": 13636,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\id.txt": {
+          "sha256": "90308689870AD079E1206A877157F7389BC4351A6B104FFA2BD9311409D6D92D",
+          "bytes": 8739,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\io.txt": {
+          "sha256": "B87A4FCA8A0024A915AE86E36951CB7CEA442948D9982D4247E49492445BA664",
+          "bytes": 4604,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\is.txt": {
+          "sha256": "DC61090369E1269A68C75E472D863AAF42207F702B3D3E12CA48D2852E1478E3",
+          "bytes": 8251,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\it.txt": {
+          "sha256": "EFB1AED5C52AF731A733C720B6F5479898C9DE28367A5DE4C80F697FB745546A",
+          "bytes": 9906,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ja.txt": {
+          "sha256": "5B53DCFE5B7914B64F561CDD6F40B7F070F7A9DBA0E3B7DDE52BA88DE9C36711",
+          "bytes": 12890,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ka.txt": {
+          "sha256": "8DD6073B585DD2E9D8CDD8E0FCE7DFEAF2F5A2D8BFC3059F67EAA3D8B5EB2D9E",
+          "bytes": 17799,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\kaa.txt": {
+          "sha256": "24F7325271DD7AD2B63E977841D2F06ED0194BD9257F0DB460DF32BAEEEC4746",
+          "bytes": 7698,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\kab.txt": {
+          "sha256": "F249930089C374EAB59078CF16B8652D443CF2A47485D737AE5A9FCA2957D6B9",
+          "bytes": 8094,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\kk.txt": {
+          "sha256": "F813EAC0B284EDCE156DD1E6B7EA75B027F4342E04D8B8DB1131894A227A4562",
+          "bytes": 10328,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ko.txt": {
+          "sha256": "2AB187162D49BFD4F8F0F38B5BBB8A96E19D753AAB15DEA1FF7B125678EC4F22",
+          "bytes": 10489,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ku-ckb.txt": {
+          "sha256": "B8B7DB8C139B19D414CEF35AE96D854D5A8364C32B0C3FDC4CAC331B5AF44C16",
+          "bytes": 11933,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ku.txt": {
+          "sha256": "57AE544F3F9E8BF5D96CE1F9CFE5648EB6C1E2F5604DA6EB0C80AE24BC1A40D7",
+          "bytes": 5370,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ky.txt": {
+          "sha256": "9A9E4DDACC494EAAA386F1220837020F332A49E7FFF7F0BF8C38C847390DAB18",
+          "bytes": 12052,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\lij.txt": {
+          "sha256": "D9BB6BFC127938C47B43290241378887085314AD1326095934A362CD9836B560",
+          "bytes": 7471,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\lt.txt": {
+          "sha256": "8D2CB8F3972EF7CEF87CE277AE8DFBB6740B2ED0943F0D5EE5F4CE792DD648AD",
+          "bytes": 10016,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\lv.txt": {
+          "sha256": "533F9FF016E7BB36216665CCA1065139A35D8DA71651678814415FF457A9BE7D",
+          "bytes": 5016,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\mk.txt": {
+          "sha256": "90EFCA5F6B8E37B963F7E42F700938440171942E0DE0AB8BAEB08912C0952957",
+          "bytes": 8352,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\mn.txt": {
+          "sha256": "C6A6CC400EE7420BFB680D71B43A9BE1FBC75D7B98AE2B6FFE98229D5EEFADCA",
+          "bytes": 8069,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\mng.txt": {
+          "sha256": "2E488EF05895B93ACA2B5F72EA08DA887722215D1B4CB85B12942EA32641DA2B",
+          "bytes": 19786,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\mng2.txt": {
+          "sha256": "5A85CC532F802DA683374C3F4C98E3F37425CF304D6772BA554D2C49BAC7BE0B",
+          "bytes": 21169,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\mr.txt": {
+          "sha256": "F6D67CE2EAE4C125BBF54C04AC783005BDDC07007398CABD3B9603020AF67BFD",
+          "bytes": 10395,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ms.txt": {
+          "sha256": "C88BC7EA0C20769847A0403E188E273A0897D1C77DD72CC4B45471FC67E0D5E1",
+          "bytes": 4785,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\nb.txt": {
+          "sha256": "F349529EA4584EBA51CD519B8A1D535D2DAEC762CD7369673B237FA03A526CC7",
+          "bytes": 5649,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ne.txt": {
+          "sha256": "E016E8872F2DE7CBC1F4FC786C747CC26B2E250E6C1B8F1C46040B72C523D90F",
+          "bytes": 13050,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\nl.txt": {
+          "sha256": "4CB5F08449B5E22ED15F8A8CC038D021CDBCF56548587023D1AB31AB6CFC232D",
+          "bytes": 9608,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\nn.txt": {
+          "sha256": "DB540E1A6B8FFFF2497F9C1A63F85CB5F345F8CBA767F05377C0365ABAF7B7D4",
+          "bytes": 5525,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\pa-in.txt": {
+          "sha256": "E542C19640D39F3C56BF11A9EAADB554D7E74D8EC525D41A321E97C5AE5191C5",
+          "bytes": 14259,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\pl.txt": {
+          "sha256": "B4B96FDAA023A3988D514C1CB1E2914817CD538D3BB7F062778360338B73BA67",
+          "bytes": 9911,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ps.txt": {
+          "sha256": "FA12CA0BE49F4921D06268FAD673838C3A4644A70DC374A931997178F588E8F4",
+          "bytes": 8236,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\pt-br.txt": {
+          "sha256": "6B21924CAEA51B395EFA0B8FA5D7E2492CE6A6B86DCC08565A5A4DEE5C182167",
+          "bytes": 10094,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\pt.txt": {
+          "sha256": "3C76D190EA88CC339392FDB46E005E72E16658CF07FA83487E1A77250E027F41",
+          "bytes": 10167,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ro.txt": {
+          "sha256": "4FD993DBAE9606C062DC3511292274631335956A016B74B3061BAB55F7D9C736",
+          "bytes": 10040,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ru.txt": {
+          "sha256": "3E76BC88DB5CB108CF8750B01BDABBB3772DBF2BF14592C6AB18B7339817D6EE",
+          "bytes": 15936,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sa.txt": {
+          "sha256": "02CC9032C117A7818865AF3DCADBDD3C7B348BE3507681CD0032DD9BD15B76FC",
+          "bytes": 18834,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\si.txt": {
+          "sha256": "5405E5B04E670FF7A5B5242A3872803725053324FFDC31F71511EA6B2573F6E0",
+          "bytes": 18706,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sk.txt": {
+          "sha256": "CFC0303B683E59C66EB0FF3B2CC3DFFF7E68CA8EC4E3330E86C157875FA7C26A",
+          "bytes": 10209,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sl.txt": {
+          "sha256": "6B53FB390DA88BD79D76487FF30466AE972976D2EED030ADE6D9B93991B99CBC",
+          "bytes": 8407,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sq.txt": {
+          "sha256": "B6EE3C8A14230AA7D1A17C5493E0A410C5C5C638BA7A9D81681FFED4A8DE6884",
+          "bytes": 5579,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sr-spc.txt": {
+          "sha256": "817D7A33F2ADB19F47F45F78C314F6AE6DF4CA4DA133C1F7A82703E0CDEE7E20",
+          "bytes": 11589,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sr-spl.txt": {
+          "sha256": "D8C5223FE423129145C5B55A756E499D4680B1DF0A7115D72736F09E51C89C1F",
+          "bytes": 6765,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sv.txt": {
+          "sha256": "233596E0D29DAD356CD31C302EB1EB3A263736F166F5A7628A753BD808668EBB",
+          "bytes": 8711,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sw.txt": {
+          "sha256": "9FED3C0B4E67673BC1D8BBD67D1F6651FADE030F98D12173C3564F2C492A67F8",
+          "bytes": 8039,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ta.txt": {
+          "sha256": "AE1A795105574BF2674A5DE98A4F06CADD9C79DEBDE9FC288F64B3D607FA329D",
+          "bytes": 12057,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\tg.txt": {
+          "sha256": "E029F34DDEA8B1358E1F519526EF643D79BE37CFCE55BB5EA21B4BD0D026F9D3",
+          "bytes": 14632,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\th.txt": {
+          "sha256": "A1967002746961CDC4F3AD4F5F081BBA6DB231660CDFD5F2AB4A572EB11DD67C",
+          "bytes": 15450,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\tk.txt": {
+          "sha256": "A0F485755CBC6356CFA4BEF5CB6134653DC6743F4BFCA89CED92D43EC31C5649",
+          "bytes": 8736,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\tr.txt": {
+          "sha256": "21B5158A8DEBFBC7F018CAD1AC3FE2D61713B8482B7172C172204F9FB74DC6C3",
+          "bytes": 9754,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\tt.txt": {
+          "sha256": "813B5264F3F2D2B632B346E800E738E04DC098C7B3A1A2AF64BCF3A6ACBCA037",
+          "bytes": 13706,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ug.txt": {
+          "sha256": "7FD494130F9B96DFCA492D495EF3FD7B4EAACF59F075172898ECE5AEBD1F6FCE",
+          "bytes": 10982,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\uk.txt": {
+          "sha256": "CA1557C69453B1354279682CF1D3E9D65A0FDE56189939EC3DC359AD18BE5FE7",
+          "bytes": 16419,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\uz-cyrl.txt": {
+          "sha256": "DD414D39F8DA2FBD5CAA0C7A7A9155C5F802B4D45F2E8828A79C7B4B63BD1179",
+          "bytes": 14672,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\uz.txt": {
+          "sha256": "D62F8D3E7AA1F2636A1AD1B2AEDE0DA9FD725941A5F81D24A9B0B7599CAF0F50",
+          "bytes": 8888,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\va.txt": {
+          "sha256": "C0D985DEA02778276BA3D3DF96B50B33F7BA0C1EC7C62761F0DCD67A05B62270",
+          "bytes": 9508,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\vi.txt": {
+          "sha256": "C73634402C3EFFDB2750AB5CF6F1083ABD8771529BFF6F7E513D646E0FCDAE23",
+          "bytes": 8111,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\yo.txt": {
+          "sha256": "DE2497946932D806F822082C3CF9F2F26A18752D9973F9D09E0889A94CE4C28A",
+          "bytes": 10469,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\zh-cn.txt": {
+          "sha256": "D04E5BD3BF1E3F3754C3603889AA1B659D1DAC518C5C6B5C1C49ECF16DCA1C01",
+          "bytes": 8236,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\zh-tw.txt": {
+          "sha256": "76A17B0A97925E5D6DEB1EBE8AE14F83BD49957C492C3733A0EA178E28B0D74B",
+          "bytes": 8383,
+          "atributos": 32
+        },
+        "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk": {
+          "sha256": "EB882BF959BC5E9B560BB231BAEF28D458CD54D76628C20F5C36E67BC778D12E",
+          "bytes": 1524,
+          "atributos": 8224
+        },
+        "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk": {
+          "sha256": "82A11D59BAE40646EB7A056CBF30330D1BFE6F1D70C53FA016C8B19346C7716F",
+          "bytes": 1529,
+          "atributos": 8224
+        }
+      },
+      "pastas": {
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip": true,
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang": true,
+        "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip": true,
+        "C:\\Users\\Administrator\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip": false
+      },
+      "registro": {
+        "HKLM64\\Software\\7-Zip|Path64": {
+          "tipo": "String",
+          "dados": "C:\\Edicao-de-terceiro\\"
+        },
+        "HKLM64\\Software\\7-Zip|Path": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKCU64\\Software\\7-Zip|Path64": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKCU64\\Software\\7-Zip|Path": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|DisplayName": {
+          "tipo": "String",
+          "dados": "7-Zip 26.06 (x64)"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|DisplayVersion": {
+          "tipo": "String",
+          "dados": "26.06"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|DisplayIcon": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zFM.exe"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|InstallLocation": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|UninstallString": {
+          "tipo": "String",
+          "dados": "\"C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Uninstall.exe\""
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|QuietUninstallString": {
+          "tipo": "String",
+          "dados": "\"C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Uninstall.exe\" /S"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|NoModify": {
+          "tipo": "DWord",
+          "dados": 1
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|NoRepair": {
+          "tipo": "DWord",
+          "dados": 1
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|EstimatedSize": {
+          "tipo": "DWord",
+          "dados": 5761
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|VersionMajor": {
+          "tipo": "DWord",
+          "dados": 26
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|VersionMinor": {
+          "tipo": "DWord",
+          "dados": 6
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|Publisher": {
+          "tipo": "String",
+          "dados": "Editor definido por terceiro"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|DatFrag-QA-Vizinho": {
+          "tipo": "String",
+          "dados": "Valor independente"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zFM.exe"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+          "tipo": "String",
+          "dados": "7-Zip Shell Extension"
+        },
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7-zip.dll"
+        },
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+          "tipo": "String",
+          "dados": "Apartment"
+        },
+        "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+          "tipo": "String",
+          "dados": "7-Zip Shell Extension"
+        },
+        "HKCU32\\Software\\7-Zip|Path64": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKCU32\\Software\\7-Zip|Path": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zFM.exe"
+        },
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|Path": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\"
+        },
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+          "tipo": "String",
+          "dados": "7-Zip Shell Extension"
+        },
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7-zip32.dll"
+        },
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+          "tipo": "String",
+          "dados": "Apartment"
+        },
+        "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+          "tipo": "String",
+          "dados": "7-Zip Shell Extension"
+        }
+      },
+      "chaves": {
+        "HKLM64\\Software\\7-Zip": true,
+        "HKCU64\\Software\\7-Zip": true,
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip": true,
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+        "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+        "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+        "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+        "HKLM32\\Software\\7-Zip": false,
+        "HKCU32\\Software\\7-Zip": true,
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip": false,
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+        "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+        "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+        "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+      }
+    },
+    "aposDesfazer": {
+      "fase": "aposDesfazer",
+      "utc": "2026-11-29T00:41:24.8099692Z",
+      "arquivos": {
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\History.txt": {
+          "sha256": "04974335580E3D86E48702A6AC33F03611C0118749E2DBAE1718227F0F13B878",
+          "bytes": 12480,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\vizinho.txt": {
+          "sha256": "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+          "bytes": 19,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\af.txt": {
+          "sha256": "2C8BF34BB2AE9BC32A0DE2F8149EB1054ED02AC9F0F800BA711848CC6F039868",
+          "bytes": 4650,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\an.txt": {
+          "sha256": "3AB9F7AACD38C4CDE814F86BC37EEC2B9DF8D0DDDB95FC1D09A5F5BCB11F0EEB",
+          "bytes": 7372,
+          "atributos": 32
+        },
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ar.txt": {
+          "sha256": "FF74B2D12C46F1874D22F7415616C251F99E91CFDD14A9234255A218A2562527",
+          "bytes": 13661,
+          "atributos": 32
+        },
+        "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk": {
+          "sha256": "EB882BF959BC5E9B560BB231BAEF28D458CD54D76628C20F5C36E67BC778D12E",
+          "bytes": 1524,
+          "atributos": 8224
+        },
+        "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk": {
+          "sha256": "82A11D59BAE40646EB7A056CBF30330D1BFE6F1D70C53FA016C8B19346C7716F",
+          "bytes": 1529,
+          "atributos": 8224
+        }
+      },
+      "pastas": {
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip": true,
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang": true,
+        "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip": true,
+        "C:\\Users\\Administrator\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip": false
+      },
+      "registro": {
+        "HKLM64\\Software\\7-Zip|Path64": {
+          "tipo": "String",
+          "dados": "C:\\Edicao-de-terceiro\\"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|Publisher": {
+          "tipo": "String",
+          "dados": "Editor definido por terceiro"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip|DatFrag-QA-Vizinho": {
+          "tipo": "String",
+          "dados": "Valor independente"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zFM.exe"
+        },
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+          "tipo": "String",
+          "dados": "7-Zip Shell Extension"
+        },
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7-zip.dll"
+        },
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+          "tipo": "String",
+          "dados": "Apartment"
+        },
+        "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+          "tipo": "String",
+          "dados": "7-Zip Shell Extension"
+        },
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe|": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zFM.exe"
+        },
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}|": {
+          "tipo": "String",
+          "dados": "7-Zip Shell Extension"
+        },
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|": {
+          "tipo": "String",
+          "dados": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7-zip32.dll"
+        },
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32|ThreadingModel": {
+          "tipo": "String",
+          "dados": "Apartment"
+        },
+        "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip|": {
+          "tipo": "String",
+          "dados": "{23170F69-40C1-278A-1000-000100020000}"
+        },
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved|{23170F69-40C1-278A-1000-000100020000}": {
+          "tipo": "String",
+          "dados": "7-Zip Shell Extension"
+        }
+      },
+      "chaves": {
+        "HKLM64\\Software\\7-Zip": true,
+        "HKCU64\\Software\\7-Zip": false,
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip": true,
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+        "HKLM64\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+        "HKLM64\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM64\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM64\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM64\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+        "HKLM64\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+        "HKLM64\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+        "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true,
+        "HKLM32\\Software\\7-Zip": false,
+        "HKCU32\\Software\\7-Zip": false,
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip": false,
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe": true,
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}": true,
+        "HKLM32\\Software\\Classes\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\InprocServer32": true,
+        "HKLM32\\Software\\Classes\\*\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM32\\Software\\Classes\\Directory\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM32\\Software\\Classes\\Folder\\shellex\\ContextMenuHandlers\\7-Zip": true,
+        "HKLM32\\Software\\Classes\\Directory\\shellex\\DragDropHandlers\\7-Zip": true,
+        "HKLM32\\Software\\Classes\\Drive\\shellex\\DragDropHandlers\\7-Zip": true,
+        "HKLM32\\Software\\Classes\\Directory\\Background\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Classes\\Drive\\shellex\\ContextMenuHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Classes\\Folder\\shellex\\DragDropHandlers\\7-Zip": false,
+        "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved": true
+      }
+    }
+  },
+  "decisaoPorItem": [
+    {
+      "id": "8CA8F2417AA3CBAD14C542BE49720C192A8F367AB0A5E43178E94DC41D6B2279",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\uz.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "EA511DACD2D8C47069FBCD85596183B0227ACD54BF8A66287D51A1E80F3E0E05",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7-zip32.dll",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "C6114027C4294139D9E98EB067748A97F36A92D67E3C36ACF1981FE38C6FB0D5",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zFM.exe",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "0E5177B1BEF22520AD3D5129856B2563FCDF6DF6D2328416443716E91E358EA5",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ga.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "B5D77646626D3C58EAA160B9A9F06DFCEDF8C431F6DD5CA4C3A6B6F0562386E8",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sw.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "FBBD7316E0414A624D28212D7749B54C460A910D6F438FEE8BACC4BF93B902BC",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\th.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "F63B1AE0CEBD65C793123C28574CE553BE8A0C04BC9A3FEBCB46E0DAC9C2F1A7",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ps.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "14B53769A50DE471D5327C4CDD8926E857DE9A9B82DBCDA5CB919807276E38CE",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\he.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "5A34F177BBB69D72EC93A177CC83BF78270EEBDAF5BF23D7D884213895ACECBF",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\fa.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "055C2675840B22901215B178BCF7F3188F9175916A51B397166FFA676A29CD1F",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\fur.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "357C0D0A6DE8882B0BF5A16DC29059DE288C9A2BFAAD433FCEAE65D86D9BAFCE",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\va.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "04FBAE86B4266A76B74E6955AA412149B6D8A0ADDB885F0281EC5181C298BC5B",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\pt.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "052B4E3B375D80B81C588F30343FA4BD83D3511BCE67122E12886BEAE4DEB023",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7z.dll",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "D3F224491D7B80F629ACE81E5366767FB654D579A36A93629C068AD8676ED1AA",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\bn.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "B8382A659BFD8F63E190D3831EA8FC46AD9B2F730C4DC50EEE5504A08230EC8D",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zCon.sfx",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "4ED41F3C089DBCCAB2FC5FEA78A8E7716D9A4C39C2A5DF91182039E716841A3E",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\si.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "349D20A4D4334223FC334B169468896867BA7308DEB46A59C88784FEE5F0981A",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\uz-cyrl.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "56DB0563B957817DAFF184E902E783990D11DDB386B82F03ADD24F403EA3BA4E",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\fy.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "C0DA97FCA7BAC30100C1F18847C887AF1499576391AE2AA723BA35D457D8B142",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\el.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "E762AF6D820C205BC97C903FC3E384B1EDE6214601D08A38C20AAB2F4135CF64",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\az.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "3F4A9E7EF0AB08BEA2D2CB68783F137727FCBC5569BBC982978B4A439004561D",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\lt.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "CD5648A499ECF5E0464EA0C398260A11AD9F50F860B2E72250168AF4E5DF63C9",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\gu.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "FBE61D275D90F3958A49C8148860C7AE3E0A59EA3360966A1376C4598AEF00C7",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\mng2.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "75EEB7F0190C286CED0B3984B56D9954D94A18E0150E6487DFFEECC47E9CAAF1",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ast.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "4F05BBD0B29206F88649B345B4CABAE7DC087A5623CAE98FB19B2BD45CD98BFE",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\zh-cn.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "812A99D2F1FBC8AF2F0506136A6D862D6C2A74CEE18B784A792220512FC9794D",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\kab.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "E76CE5404B53250C3531C3D64DB791B727BA58C233BB99164F2F8DCBB4D24FDD",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\zh-tw.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "A06165120A5B60B79FD3085C475655BBE71725488C70EA41AEC234722C35B2D5",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\fi.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "54E98918D3D7A3EFDC8BDDD11936069D96AA127E9EA5F19F762338BD985113B1",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\uk.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "72DDEA00DBB8A395EA03CE9D2AA366D013F61F6B3588039DA9D7A9BA668708C0",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\id.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "0739024B0990B2F0C519FDD5D422014E7531F076451C87161E0ACDEC8B5CB933",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\descript.ion",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "2671D74DCDA42EC2DA66C3329004035BABFE72FF1566825EF52B3A7ECFBD45CA",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ca.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "59BD96D5C5CCF1DD489260011D8BF3808C2430B3782BA961E6B5D503BC347A42",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\eo.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "48AFB2F1B51EC817FA716995812743B2AC8BDCB007E64D1039B6407DCB5BCEA0",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sl.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "58E664E82DE921874F0DECEA0EFC67C158D4EA0B728879CE3A4674EC9B779F64",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\pa-in.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "1E278C85044BFD765A7F874C4F8E84FCDD52FACB03334BDF39D6C9756122447D",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\nl.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "5E322959E608396E66DFCAC2570F996CCF0440D514C9E1A850BACFCF83A7B4DA",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\tk.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "9D34024A0CEAE78248BF8A9BAE4366309F1E8781F36417630959C7CB7E02F64D",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\da.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "78950157711B9896226EF990FA574EC697A427CC16CB341AAD90B9E1BEED8255",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\vi.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "A9EAB473F16956D6A3E8E77B498BD039195C9896AAA61C5D28C38B02BC92DBBD",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\yo.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "67F5515A4E0AB9E7FA46468E983BB00ED97F68CB748406A06EE3AF96B70ECE98",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\mn.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "BE6584FA55CD94D61AB32101B2B95C1452A6C8A82E56438C5C3A07DE4C6625EF",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\kaa.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "19256E28DB76BC27B609CAD8FCAE1BFA0A715CDC32BA085F716A6D6CE135A5C0",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\hi.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "A2D61BCDD51326948268F3421D4C1517F2C54152C6CBBABEB05502915128951C",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ku-ckb.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "2D6F900E453DB28A347F9459A0C408311E9E367B5FD62901C68F1A751D0BFAE6",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ro.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "197E538D57B6225054533D0629B7321F41BC0E90C415FF22E8B19744A39A2E66",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ky.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "A55DF591472AD4B62FB8D699AC46EE3772C6D810A27CE610D5E6AA22DC61A3D8",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7-zip.chm",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "FF65202561A93BA613D7E74CBDC82F09B46B8DF5EA993542777D305056962010",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ms.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "55E2F9C272D054BD0531908F2D87E57C216E398CE3718E860D2A73FBC52882EA",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ext.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "68505EC4EE6C94F2AC19B92C89DE32FC39B8DD737962DF1119773C3A43E1799A",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ru.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "096EEFA83F95582A28A1A6808A7F42E755A35F0ABD26698E9DDF467CD0AD4F76",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\tr.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "C04BC7D8A53C24EA2AD73BA5D8153DA754153C1E323868A4AF2806C414BBE4CC",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\License.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "BD98B38C12829358C3C4C2C272E64265969AE050FF1AC89BD970B6D39EC53C59",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\nn.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "EEE9306E86003C7F578BF84F1B88A41F50D77A8982F2C5E9703E4827A092A90D",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Uninstall.exe",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "D594546DE5B88D9AEE3B5A48B28A3178F04FD68DCC5FC00B1143A8810BE8B455",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\cy.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "4E391DA1725AE54E025BBF0927DF7171B78FA50017E999285002F9972A7CE3F8",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sr-spl.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "E83BA47A67A5D5278ABD44F7FE4C05C3B323B8F041C44583546CEF55F2094C95",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\cs.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "E139F655C85DBD53C1C7FFBAA136B0B51534FC562796BF891563350A58F9D0A8",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ug.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "94C4FCC0BC067868CF2B3144F510E1515991DAA4D53063343A063D27C2B9FA6C",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\hy.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "FCF8708B86D6296E8F4BB2A4CFAD1B158499D33C54A74A6897E9362344BA49D7",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\br.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "960D661805C25C590DB9967FBAB8CCA396DAC9724E5F55A440CA03657480F0BB",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\fr.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "FC3859B628E42EB43E1B0546DEEA08CD636EF27EAF3A367D0D4C80E3CABE22FA",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\co.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "A480FB674B8E486B47A09CBA422E35490A6B4F04E4581B1F4DC91525F4EEFC70",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\hr.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "7E64EB2175D298F0A0F7EC615180AF5393604A1B421485BF3DBA6098EE595439",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sa.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "039BD43E9EE3D4CBC1E867CF5DD47BE6356DA361AFBC20B2BC2FC128294937E9",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\nb.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "A48F71B095C1D847AE76A3FEB95B622BDCF2D47C14013F26D4AAC35849E9C137",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\kk.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "2456FEE9B2C9D661E78F769A3921892904ECD3A8DF39FEF42EE93557037361D3",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ku.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "0B2CFFFAC45AD537ED0C2ADD5367DD6C3DEC75CD16ADA6B2DFBE95BA7BDC09C9",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\hu.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "35D37589EB5A287429CDF9D719B3F1421736961117DCBBC35917AB6F98B2A552",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\mk.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "099ADD392B8DDF736A8C0BDFF22935B0DB13D0245DB1AD58CE3685387BA8812F",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\lv.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "45CBA616ECF62BF0AFF1805042E5B0B77C60293EAE9F9713849833CEFEBC9EBC",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7-zip.dll",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "0A0A5EA9158259271863BC5A16A983555EF4F9D4527F997BBF0084F18D611BB5",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\mng.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "7B5CA1B882E265C096214E717FD2FC987CA55B47119E9BA292E30518695C6D9B",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\en.ttt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "56C6CD811DD582B4215227B28E4BB3CFDC01FE32AC292DFE35422B35215A3218",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\tg.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "24CF007435D5E1EF1C20AC8E020B5418415D2EB1339EC0431E5ACF99B263DF30",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sk.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "5C535911D4C04EF431F2AA0C5530786CFE0C50114208BD2DF96E9FBBC988D24C",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sq.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "620F982B1E459A23915E3AB6965859E5AE525C5E4D7BF4993B8D385D95B159EC",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7z.exe",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "16BA3B39994B14D21F275CD433316059B3B1392DBF2D2510C5F24C5E5E14DBBB",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7zG.exe",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "A84D5FC97B2D03B67E53815EBE9E04E6081D9C848084281235846D65AFDCBD88",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\is.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "D5E813D5EEB8EBA7CB5D1F013E87C678A37868D275338C565890A850FEF78DAC",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\readme.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "3D2901DE7DA9C666B0D8AC849FC56D3F0B4C3F3272F90A4CAB06EAD6451B6442",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sv.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "5340D78BD0F94982B9D399ACCF87DB8B59F0E8A272F37C3ED3B4E0136A19FC5B",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\pt-br.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "A2B100A86DAC8EE15D9945096C6FECDAB4DCF1FCF64F9E8EF418BB4F5F25E038",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\de.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "5EA95AF2981C5E2D882A09B84D53901902AD4DCAD5685908945423E8B17D9D73",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\be.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "E4CC6406A98DA921640DFC15D99798148D4DD2077F5A78DDFCFF551FC86750B5",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\pl.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "AC641366E9952A962465141575ABFBF1055404CB2BBA2124545857A37CE2DFA4",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ne.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "CD770BCC6973669EB156B5AA124B8A15FEC4EDCB17F25F8F7D558675284C86AB",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ba.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "C26014CF6B7FE7711C6EB1AAFFC7FDB031ED2944C31B4C13058B82344DF1F326",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\gl.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "81B2F6900EEFEFE9E9D7D4752C249D357655B4861BF2781373C987ED85FD38B9",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\sr-spc.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "B71CFAAFAF3C5D9D90927E1CC0F8F49B7E7A86FB1BD5D2A48CD393C93281C2B6",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\mr.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "69F180162119A998FBD9619A5AB3BD18F32923DE7D1CF94E1077932D6C1FB95D",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\History.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Blocked · O objeto atual difere do estado pós-instalação."
+    },
+    {
+      "id": "4C5EA4FB6E12294E8059EDA25FFB6B0485FB06DCC5EEB3F4D3772A0B4E268A7D",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ta.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "DBAF07A0DA3549FE536944061F5530E43FCCDEC0CD4BB8886C2AA77240778371",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\et.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "334F27CF6DD2B8264FCDA2D68FE021CB96F6B3A1B05B1C61AE2ECBD78CFAF12C",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\it.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "DDFB0B6236DD7B9C5557DBA278F03447E639EB889EC68307196BD11D642628FC",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\7z.sfx",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "B6BA8E79E9A7F617C6F24A4181D2673B8FF20A76D4D24D509F98E59364DBEC67",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\lij.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "727F31567BE835AF82D441BE3A9E98B845512738832F13167A1A41110069EDE0",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\bg.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "329FB9F3B6C62F54B0535B3FBFEE4965FBB48C088C8BD1917C4131BA90749945",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ko.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "D8B06C8FF242B3AB0CDCCA5B11F52C243D7D5A1B81C39EFFDFA10F0896688C46",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\es.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "6D269E51A391CE4A6CE651025E1320BD2FD1024A61F9851F5D229F387B003F42",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\tt.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "F1CB10A06E5C5C42EF00471CA27D2E087AA2B24107C739F36E50E3E0646A01E4",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\io.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "9A9A1214B7E243C35B6ADDFFBE46FF957CEEC1A50BBCCE9A5E21455129DC1CA2",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ka.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "2381181130D41508D1233312C9F406E59FA46B0235069AECB3F8CB813A34B67C",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ja.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "9F0948A5C61963F4869D126C94374C8912D3A2603F6A60152547BF28AF011813",
+      "tipo": "File",
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\eu.txt",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "541C0C706F595A7F27150422E280457223863F4BE9775D4CB8A2A05A1AF477AE",
+      "tipo": "RegistryValue",
+      "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+      "nome": "DisplayName",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "D92F6F8D2A9C7FDC0C190537123597BCD0E62F4E95BFD6D47B8BBEDCDDB4D743",
+      "tipo": "RegistryValue",
+      "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+      "nome": "NoModify",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "B6A7415D1B4DAFA8F4ACEF5EEEED29AC6F4BCE8B7C15CA44D808876C62260383",
+      "tipo": "RegistryValue",
+      "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+      "nome": "UninstallString",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "8DD48F2A6C1A217EBCA8DCCF4A0E825764840A3146C500D1E60ADC49FABD3B2F",
+      "tipo": "RegistryValue",
+      "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+      "nome": "NoRepair",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "C5948276371A0F8164418E942F9E725979F55FBFC154D58169D0B51987504B06",
+      "tipo": "RegistryValue",
+      "caminho": "HKCU64\\Software\\7-Zip",
+      "nome": "Path64",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "FBAAC544DAE14B34C9D478CC644968B60167146A36D46B95B19C525314DBBE0D",
+      "tipo": "RegistryValue",
+      "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+      "nome": "DisplayVersion",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "CEE8F0FC8F3F547D90C0F88C7D0A12E9DA7864FFE8D496589842650F0F5FB62A",
+      "tipo": "RegistryValue",
+      "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+      "nome": "VersionMinor",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "891845A2FB2AEF6643E332B8CB5E1872B9D343C1474CC8496706020A8AEC4F43",
+      "tipo": "RegistryValue",
+      "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+      "nome": "DisplayIcon",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "769A124CB41143B49EFBD7C64D083F52C4286C18BB1A849D0565996598365C65",
+      "tipo": "RegistryValue",
+      "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+      "nome": "Path",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "AEE925AF7AD5E831D7784A8FDD7CCDE28748061E99DFF1E2A7A96D98BE0A9C5E",
+      "tipo": "RegistryValue",
+      "caminho": "HKLM64\\Software\\7-Zip",
+      "nome": "Path",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "CC5864C670CE6C87B92DA120C87B2462C004D80ACDD8B2D9E3CE1DA80F7C0F6D",
+      "tipo": "RegistryValue",
+      "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+      "nome": "QuietUninstallString",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "454107C5DB1E0CCC4F10F1177FBB1EEF71D02CC29163C4E91F0CFC9F6F977A0D",
+      "tipo": "RegistryValue",
+      "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+      "nome": "VersionMajor",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "3745A7C0A9FBB7AB8DF47C1475FF0D1C168DDABAAD19333760D7AEAE9FCB0A5C",
+      "tipo": "RegistryValue",
+      "caminho": "HKCU64\\Software\\7-Zip",
+      "nome": "Path",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "4AF9C7CF4DD2C3BE316B67A900C4CFBE68635E60A8D51B2F24B39073EB4BDFF9",
+      "tipo": "RegistryValue",
+      "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+      "nome": "InstallLocation",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "6B457A944953C09291C8DDBC87A7EBF1AF6E7AC5249F5789D8346F95CB09A718",
+      "tipo": "RegistryValue",
+      "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+      "nome": "EstimatedSize",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "CE6506DD4C4DBD0C8398008857FF484B6AD9BBA8D07A5CBAAB4389C3747EB0EF",
+      "tipo": "RegistryValue",
+      "caminho": "HKLM64\\Software\\7-Zip",
+      "nome": "Path64",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Blocked · O valor atual diverge do estado pós-instalação."
+    },
+    {
+      "id": "59294D5CFA3341A677D008E5BF9BA096BEAE7929086773BEDAE625164BD8BC34",
+      "tipo": "RegistryKey",
+      "caminho": "HKCU64\\Software\\7-Zip",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Applied · Alteração revertida."
+    },
+    {
+      "id": "14885BB4B626AB97A98BD1261ADDD07E7AF88D7C6054671AFC902A83DCB2982D",
+      "tipo": "RegistryKey",
+      "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Blocked · Esta chave contém dados ou suas permissões mudaram."
+    },
+    {
+      "id": "3DF3392907BB0CB2CB831A667F654276FB740F2B425AFE90ACCF0C298744AA58",
+      "tipo": "RegistryKey",
+      "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Blocked · Esta chave contém dados ou suas permissões mudaram."
+    },
+    {
+      "id": "57CEB0991264837A86EBCF0BD136B2758A8A62E20939F7158B9DB0449C42FCD4",
+      "tipo": "RegistryKey",
+      "caminho": "HKLM64\\Software\\7-Zip",
+      "nome": "",
+      "acao": "Created",
+      "selecionado": true,
+      "motivo": "",
+      "resultado": "Blocked · Esta chave contém dados ou suas permissões mudaram."
+    }
+  ],
+  "evidenciaDeEscritaExterna": [
+    {
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\af.txt",
+      "terceiros": [
+        "powershell.exe (6568)",
+        "System (4)"
+      ],
+      "conflito": true,
+      "motivo": "Outro processo modificou o objeto ou um ancestral durante a sessão."
+    },
+    {
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\an.txt",
+      "terceiros": [
+        "powershell.exe (6568)",
+        "System (4)"
+      ],
+      "conflito": true,
+      "motivo": "Outro processo modificou o objeto ou um ancestral durante a sessão."
+    },
+    {
+      "caminho": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Conjunto-387751dac1b6491b8f51f4fca5ba644f\\7-Zip\\Lang\\ar.txt",
+      "terceiros": [
+        "powershell.exe (6568)",
+        "System (4)"
+      ],
+      "conflito": true,
+      "motivo": "Outro processo modificou o objeto ou um ancestral durante a sessão."
+    },
+    {
+      "caminho": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip\\Publisher",
+      "terceiros": [
+        "powershell.exe (6568)"
+      ],
+      "conflito": true,
+      "motivo": "Outro processo modificou o objeto ou um ancestral durante a sessão."
+    }
+  ]
+}

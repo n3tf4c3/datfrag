@@ -1,0 +1,327 @@
+{
+  "ambiente": "VMware Workstation, Windows Server 2025 Evaluation x64",
+  "modo": "Automatico",
+  "instaladorSHA256": "9B697F65ECC2D9B0152F5EE96D72DDE522A7827690349D9307935DACF40F42EC",
+  "sessao": "216d9476a2dc4b1f94cef93c91ac116c",
+  "capturaIntegra": true,
+  "saidaInstalador": 0,
+  "pidCapturador": 6244,
+  "arvore": [
+    {
+      "pid": 7240,
+      "imagem": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Approved-6d84e3a0fd274728a3af499ed046cf66\\7z2606-x64.exe"
+    }
+  ],
+  "pidRegravacao": 4432,
+  "pidRevisao": 1496,
+  "aposInstalar": [
+    {
+      "Id": "F7C46F87035C9B56CAB4BD8B36CC42DAC4872E739513043437B6E8E8A30DA7AB",
+      "Path": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+      "Name": "{23170F69-40C1-278A-1000-000100020000}",
+      "Eligible": true,
+      "Reason": ""
+    },
+    {
+      "Id": "560683C1F0F8B4362D2219D6AD8F659A52030723C10E37D714BCB7E9B99C9B5C",
+      "Path": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+      "Name": "{23170F69-40C1-278A-1000-000100020000}",
+      "Eligible": true,
+      "Reason": ""
+    }
+  ],
+  "aoReabrir": [
+    {
+      "Id": "F7C46F87035C9B56CAB4BD8B36CC42DAC4872E739513043437B6E8E8A30DA7AB",
+      "Path": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+      "Name": "{23170F69-40C1-278A-1000-000100020000}",
+      "Eligible": false,
+      "Reason": "Gravação posterior à captura em Approved (PID 4432, 2026-11-29 02:41:43Z)."
+    },
+    {
+      "Id": "560683C1F0F8B4362D2219D6AD8F659A52030723C10E37D714BCB7E9B99C9B5C",
+      "Path": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+      "Name": "{23170F69-40C1-278A-1000-000100020000}",
+      "Eligible": true,
+      "Reason": ""
+    }
+  ],
+  "selecao": [
+    {
+      "id": "F7C46F87035C9B56CAB4BD8B36CC42DAC4872E739513043437B6E8E8A30DA7AB",
+      "estado": "Bloqueado",
+      "selecionado": false
+    },
+    {
+      "id": "560683C1F0F8B4362D2219D6AD8F659A52030723C10E37D714BCB7E9B99C9B5C",
+      "estado": "Reversível",
+      "selecionado": true
+    }
+  ],
+  "confirmacoes": 1,
+  "mensagens": [
+    "Resultado: Revertido: 1"
+  ],
+  "diario": {
+    "560683C1F0F8B4362D2219D6AD8F659A52030723C10E37D714BCB7E9B99C9B5C": "Applied · Alteração revertida."
+  },
+  "tentativaNoValorRegravado": [
+    {
+      "Id": "F7C46F87035C9B56CAB4BD8B36CC42DAC4872E739513043437B6E8E8A30DA7AB",
+      "Status": "Blocked",
+      "Message": "Gravação posterior à captura em Approved (PID 4432, 2026-11-29 02:41:43Z)."
+    }
+  ],
+  "estados": [
+    {
+      "vista": "32",
+      "presenteAntes": false,
+      "instalado": "7-Zip Shell Extension",
+      "antesDeDesfazer": "7-Zip Shell Extension",
+      "tipo": "String",
+      "aposDesfazer": true
+    },
+    {
+      "vista": "64",
+      "presenteAntes": false,
+      "instalado": "7-Zip Shell Extension",
+      "antesDeDesfazer": "7-Zip Shell Extension",
+      "tipo": "String",
+      "aposDesfazer": false
+    }
+  ],
+  "releituraNativa": [
+    {
+      "vista": "32",
+      "codigoWin32": 0,
+      "presente": true,
+      "bytes": 44,
+      "tipo": 1,
+      "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+      "bytesInstalados": 44,
+      "sha256Instalado": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085"
+    },
+    {
+      "vista": "64",
+      "codigoWin32": 2,
+      "presente": false,
+      "bytes": 0,
+      "tipo": 0,
+      "sha256": null,
+      "bytesInstalados": 44,
+      "sha256Instalado": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085"
+    }
+  ],
+  "telaJaAberta": {
+    "sessao": "1527ab63316b42eda62d2f827f8b2f75",
+    "escopos": [
+      "HKLM32\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+      "HKLM64\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved"
+    ],
+    "integra": true,
+    "pidReabertura": 3136,
+    "pidRegravacao": 1432,
+    "antesDaEscrita": [
+      {
+        "Id": "470B78252B02198083B23A6E2A2A1D7F8ED870BBD756902330109177DA8C6C47",
+        "Path": "HKLM64\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+        "Name": "{23170F69-40C1-278A-1000-000100020000}",
+        "Eligible": true,
+        "Reason": ""
+      }
+    ],
+    "aoClicar": [
+      "Resultado: Bloqueado: 1"
+    ],
+    "tentativaPelaAPI": [
+      {
+        "Id": "470B78252B02198083B23A6E2A2A1D7F8ED870BBD756902330109177DA8C6C47",
+        "Status": "Blocked",
+        "Message": "Gravação posterior à captura em Approved (PID 1432, 2026-11-29 02:46:06Z)."
+      }
+    ],
+    "depoisDoClique": {
+      "utc": "2026-11-29T02:46:09.4570161Z",
+      "32": {
+        "texto": "7-Zip Shell Extension",
+        "tipo": "String",
+        "bytes": "NwAtAFoAaQBwACAAUwBoAGUAbABsACAARQB4AHQAZQBuAHMAaQBvAG4AAAA="
+      },
+      "64": {
+        "texto": "7-Zip Shell Extension",
+        "tipo": "String",
+        "bytes": "NwAtAFoAaQBwACAAUwBoAGUAbABsACAARQB4AHQAZQBuAHMAaQBvAG4AAAA="
+      }
+    },
+    "reversoesAplicadas": 0,
+    "inversaTransacionalComPreviaAntiga": {
+      "resultado": "Blocked",
+      "pidDaGravacao": 1432,
+      "sha256Depois": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+      "sha256Esperado": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085"
+    }
+  },
+  "coletaInterrompida": {
+    "procedimento": "Encerrar o ETW, iniciar nova coleta e consultar o marcador original",
+    "resultado": "Bloqueado por falta de cobertura contínua"
+  },
+  "repeticaoComLeituraBinaria": {
+    "rodada": "818e48fa51ac47b0bd2dc0b8eefe7dfd",
+    "captura": {
+      "modo": "Automatico",
+      "escopos": [],
+      "sessao": "207a48e3546c418a8d3de60262a40a35",
+      "capturador": 7144,
+      "arvore": [
+        {
+          "pid": 7912,
+          "imagem": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Approved-818e48fa51ac47b0bd2dc0b8eefe7dfd\\7z2606-x64.exe"
+        }
+      ],
+      "integra": true,
+      "saida": 0,
+      "instalador": "9B697F65ECC2D9B0152F5EE96D72DDE522A7827690349D9307935DACF40F42EC",
+      "fim": "2026-11-28T22:41:35.0941846-04:00",
+      "mudancas": [
+        {
+          "Id": "3B58B72CFFBD9EBDF5CD89D3D79CEACEDCF5B17E61B19237159DC8CD94FCC57E",
+          "Path": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "Name": "{23170F69-40C1-278A-1000-000100020000}",
+          "Eligible": true,
+          "Reason": ""
+        },
+        {
+          "Id": "F1C5A3535BA79D7024F2CC0428AEA14A94537A62BE4CA88715776005DA5CB317",
+          "Path": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "Name": "{23170F69-40C1-278A-1000-000100020000}",
+          "Eligible": true,
+          "Reason": ""
+        }
+      ]
+    },
+    "revisao": {
+      "processo": 4216,
+      "sessao": "207a48e3546c418a8d3de60262a40a35",
+      "linhas": [
+        {
+          "id": "3B58B72CFFBD9EBDF5CD89D3D79CEACEDCF5B17E61B19237159DC8CD94FCC57E",
+          "estado": "Reversível",
+          "selecionado": true
+        },
+        {
+          "id": "F1C5A3535BA79D7024F2CC0428AEA14A94537A62BE4CA88715776005DA5CB317",
+          "estado": "Bloqueado",
+          "selecionado": false
+        }
+      ],
+      "itens": [
+        {
+          "Id": "3B58B72CFFBD9EBDF5CD89D3D79CEACEDCF5B17E61B19237159DC8CD94FCC57E",
+          "Path": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "Name": "{23170F69-40C1-278A-1000-000100020000}",
+          "Eligible": true,
+          "Reason": ""
+        },
+        {
+          "Id": "F1C5A3535BA79D7024F2CC0428AEA14A94537A62BE4CA88715776005DA5CB317",
+          "Path": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+          "Name": "{23170F69-40C1-278A-1000-000100020000}",
+          "Eligible": false,
+          "Reason": "Gravação posterior à captura em Approved (PID 7408, 2026-11-29 02:41:35Z)."
+        }
+      ],
+      "avisosInterface": [
+        "Resultado: Revertido: 1"
+      ],
+      "confirmacoes": 1,
+      "pedidoAPI": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+      "resultadoAPI": [
+        {
+          "Id": "F1C5A3535BA79D7024F2CC0428AEA14A94537A62BE4CA88715776005DA5CB317",
+          "Status": "Blocked",
+          "Message": "Gravação posterior à captura em Approved (PID 7408, 2026-11-29 02:41:35Z)."
+        }
+      ],
+      "diarioAposInterface": {
+        "3B58B72CFFBD9EBDF5CD89D3D79CEACEDCF5B17E61B19237159DC8CD94FCC57E": "Applied · Alteração revertida."
+      }
+    },
+    "antes": {
+      "utc": "2026-11-29T02:39:58.973277Z",
+      "32": {
+        "presente": false,
+        "win32": 2,
+        "tipo": 0,
+        "bytes": 0,
+        "sha256": null,
+        "texto": null
+      },
+      "64": {
+        "presente": false,
+        "win32": 2,
+        "tipo": 0,
+        "bytes": 0,
+        "sha256": null,
+        "texto": null
+      }
+    },
+    "instalado": {
+      "utc": "2026-11-29T02:41:35.7611537Z",
+      "32": {
+        "presente": true,
+        "win32": 0,
+        "tipo": 1,
+        "bytes": 44,
+        "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+        "texto": "7-Zip Shell Extension"
+      },
+      "64": {
+        "presente": true,
+        "win32": 0,
+        "tipo": 1,
+        "bytes": 44,
+        "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+        "texto": "7-Zip Shell Extension"
+      }
+    },
+    "regravado": {
+      "utc": "2026-11-29T02:41:35.8781821Z",
+      "32": {
+        "presente": true,
+        "win32": 0,
+        "tipo": 1,
+        "bytes": 44,
+        "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+        "texto": "7-Zip Shell Extension"
+      },
+      "64": {
+        "presente": true,
+        "win32": 0,
+        "tipo": 1,
+        "bytes": 44,
+        "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+        "texto": "7-Zip Shell Extension"
+      }
+    },
+    "pidExterno": 7408,
+    "aposDesfazer": {
+      "utc": "2026-11-29T02:41:45.1186377Z",
+      "32": {
+        "presente": true,
+        "win32": 0,
+        "tipo": 1,
+        "bytes": 44,
+        "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+        "texto": "7-Zip Shell Extension"
+      },
+      "64": {
+        "presente": false,
+        "win32": 2,
+        "tipo": 0,
+        "bytes": 0,
+        "sha256": null,
+        "texto": null
+      }
+    }
+  }
+}

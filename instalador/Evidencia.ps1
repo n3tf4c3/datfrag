@@ -22,6 +22,7 @@ function Get-EstratoEvidencia {
             integra = $resultado.integra; avisos = $resultado.avisos.ToArray()
             processos = $resultado.processos.ToArray(); modulos = $resultado.modulos.ToArray()
             itens = $resultado.itens.ToArray(); mapa = $resultado.mapa; congelados=$resultado.congelados
+            candidatosPacote=$resultado.candidatosPacote
         }
     } finally { $usuario.Dispose() }
 }
@@ -33,6 +34,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
@@ -52,6 +54,7 @@ namespace Estrato.Captura {
         public string[] processos, terceiros, operacoes;
         public long tamanhoDescarga=-1;
         public string observacao;
+        public string ioSistema;
         internal Item NoFechamento(long length) {
             var copy=(Item)MemberwiseClone();
             copy.conflito=false;copy.motivo=null;copy.terceiros=new string[0];copy.tamanhoDescarga=length;
@@ -71,16 +74,54 @@ namespace Estrato.Captura {
         public readonly List<Item> itens = new List<Item>();
         public readonly System.Collections.Hashtable mapa = new System.Collections.Hashtable(StringComparer.OrdinalIgnoreCase);
         public readonly System.Collections.Hashtable congelados = new System.Collections.Hashtable(StringComparer.OrdinalIgnoreCase);
+        // Candidatos sem autoridade até o confronto com um pacote de conteúdo conhecido.
+        public readonly System.Collections.Hashtable candidatosPacote = new System.Collections.Hashtable(StringComparer.OrdinalIgnoreCase);
     }
 
     internal sealed class Entrada {
         public Item item;
+        public EscritaDoPacote escrita;
         public bool proprio, outro;
         public bool terceiroForaDaDescarga;
         public long fimArquivo=-1;
+        // Contagens por operação do PID 4, antes e depois da sonda do inventário.
+        public SortedDictionary<string,int[]> ioSistema;
         public readonly SortedSet<string> autores = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
         public readonly SortedSet<string> outrosAutores = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
         public readonly List<string> operacoes = new List<string>();
+    }
+
+    internal sealed class EscritaDoPacote {
+        public long bytes, fimInformado=-1, maiorOffset=-1, maiorFim;
+        public bool bloqueada, paginacao;
+        static long NumeroIO(string detalhe,string nome) {
+            long n;
+            return Int64.TryParse(LeitorXml.Parametro(detalhe,nome),NumberStyles.AllowThousands,
+                CultureInfo.InvariantCulture,out n) && n>=0 ? n : -1;
+        }
+        public void Registrar(bool proprio,string op,string detalhe,bool paging,bool aposSonda) {
+            if(bloqueada)return;
+            if(proprio && !aposSonda && op=="SetBasicInformationFile")return;
+            if(op=="WriteFile" && (proprio && !aposSonda && !LeitorXml.Paginacao(detalhe) || !proprio && paging)) {
+                long inicio=NumeroIO(detalhe,"Offset"), tamanho=NumeroIO(detalhe,"Length");
+                if(inicio>=0 && tamanho>0 && inicio<=Int64.MaxValue-tamanho) {
+                    if(proprio && inicio==bytes) {bytes+=tamanho;return;}
+                    if(!proprio) {
+                        maiorOffset=Math.Max(maiorOffset,inicio);maiorFim=Math.Max(maiorFim,inicio+tamanho);
+                        paginacao=true;return;
+                    }
+                }
+            } else if(op=="SetEndOfFileInformationFile" && !proprio) {
+                long valor=NumeroIO(detalhe,"EndOfFile");
+                if(valor>=0 && (fimInformado<0 || fimInformado==valor)){fimInformado=valor;return;}
+            }
+            bloqueada=true;
+        }
+        public bool Completa {
+            get {return !bloqueada && paginacao && bytes>0 && maiorOffset<bytes &&
+                bytes<=Int64.MaxValue-4095 && maiorFim<=((bytes+4095)/4096)*4096 &&
+                (fimInformado<0 || fimInformado==bytes);}
+        }
     }
 
     public sealed class LeitorXml {
@@ -301,9 +342,33 @@ namespace Estrato.Captura {
                 return;
             }
             if(doc["Result"]==null)throw new InvalidDataException("Exportação sem a coluna Result.");
-            if(!Mesmo(status,"SUCCESS"))return;
-            if(op=="CreateFileMapping" && Regex.IsMatch(detalhe,@"\b(PAGE_READWRITE|PAGE_EXECUTE_READWRITE)\b",RegexOptions.IgnoreCase)) {
+            Entrada aberta=null;
+            if(!p.selecionado && (op=="CreateFileMapping" || op=="CreateFile")) {
+                string nome=path.StartsWith(@"\??\",StringComparison.Ordinal) || path.StartsWith(@"\\?\",StringComparison.Ordinal)?path.Substring(4):path;
+                objetos.TryGetValue("F|"+nome,out aberta);
+            }
+            bool secao=op=="CreateFileMapping" && (Mesmo(status,"SUCCESS") ||
+                Mesmo(status,"FILE LOCKED WITH WRITERS") || Mesmo(status,"FILE LOCKED WITH ONLY READERS"));
+            if(secao && Regex.IsMatch(detalhe,@"\b(PAGE_READWRITE|PAGE_EXECUTE_READWRITE)\b",RegexOptions.IgnoreCase)) {
                 RegistrarArquivo(p,path,"indefinido","Seção de arquivo com permissão de escrita mapeada.",null,null);return;
+            }
+            if(secao && aberta!=null && aberta.escrita!=null) {
+                // Uma seção compartilhada gravável pode sujar páginas sem outro WriteFile.
+                string protecao=Parametro(detalhe,"PageProtection");
+                // SyncTypeOther apenas sincroniza a seção existente; o Windows exige proteção zero.
+                bool sincronizacao=Mesmo(Parametro(detalhe,"SyncType"),"SyncTypeOther") &&
+                    (protecao==null || Mesmo(protecao,"0"));
+                if(!sincronizacao && !Mesmo(protecao,"PAGE_READONLY") && !Mesmo(protecao,"PAGE_EXECUTE_READ"))
+                    aberta.escrita.bloqueada=true;
+            }
+            if(!Mesmo(status,"SUCCESS"))return;
+            if(p.selecionado && op=="RegSetValue" && ValorDeExecucaoBam(p,path)) {
+                // O nome deste valor é o caminho NT completo da imagem. O Windows também
+                // o atualiza na saída, depois do Process Exit. Nunca oferecer uma inversa.
+                var registro=new Item{alvo="Registro",kind="value",caminho=path,acao="alterado",chaveEstado=""};
+                Acumular("bam|"+path,p,registro,"Registro de execução do Windows (BAM), preservado.",
+                    registroDeSaidaBam:p.iniciou && p.encerrou && p.fimFileTime>0);
+                return;
             }
             if(op=="CreateFile" || op=="WriteFile" || op.StartsWith("Set",StringComparison.Ordinal)) {
                 var action="";
@@ -315,10 +380,17 @@ namespace Estrato.Captura {
                     else if(Mesmo(desfecho,"Overwritten") || Mesmo(desfecho,"Superseded"))action="alterado";
                     else if(detalhe.IndexOf("Delete On Close",StringComparison.OrdinalIgnoreCase)>=0) {
                         action="removido";motivo="A exclusão só se efetiva no fechamento do último identificador.";
-                    } else if(Mesmo(desfecho,"Opened") || Regex.IsMatch(detalhe,@"\bDisposition:\s*Open(?:,|$)",RegexOptions.IgnoreCase))return;
+                    } else if(Mesmo(desfecho,"Opened") || Regex.IsMatch(detalhe,@"\bDisposition:\s*Open(?:,|$)",RegexOptions.IgnoreCase)){
+                        if(aberta!=null && aberta.escrita!=null) {
+                            string acesso=Parametro(detalhe,"Desired Access");
+                            if(String.IsNullOrEmpty(acesso) || !acesso.Split(',').All(f=>AcessoDeLeitura.Contains(f.Trim())))
+                                aberta.escrita.bloqueada=true;
+                        }
+                        return;
+                    }
                     else { action="indefinido";motivo="CreateFile sem desfecho inequívoco."; }
                 } else if(op=="SetBasicInformationFile") {
-                    RegistrarArquivo(p,path,"metadados","",null,null);return;
+                    RegistrarArquivo(p,path,"metadados","",null,null,io:op);return;
                 } else if(op=="WriteFile" || op=="SetEndOfFileInformationFile" || op=="SetAllocationInformationFile") {
                     action="alterado";
                 } else if(op.StartsWith("SetDispositionInformation",StringComparison.Ordinal)) {
@@ -339,14 +411,23 @@ namespace Estrato.Captura {
                 bool flush=false;long eof=-1;
                 bool sistema=p.pid==4 && Mesmo(p.nome,"System");
                 bool vss=Mesmo(p.imagem,Path.Combine(Environment.SystemDirectory,"vssvc.exe"));
+                bool paging=false;
+                if(!p.selecionado && (sistema||vss) && op=="WriteFile") {
+                    paging=Paginacao(detalhe);
+                }
                 if(inventarioFechado && !p.selecionado && (sistema||vss)) {
-                    if(op=="WriteFile" && Regex.IsMatch(detalhe,@"(?:^|,\s*|:\s*)(?:Synchronous )?Paging I/O(?:,|$)",RegexOptions.IgnoreCase))flush=true;
+                    flush=paging;
                     if(sistema && op=="SetEndOfFileInformationFile") {
                         long n;
                         if(long.TryParse(Parametro(detalhe,"EndOfFile"),NumberStyles.AllowThousands,CultureInfo.InvariantCulture,out n) && n>=0){eof=n;flush=true;}
                     }
                 }
-                RegistrarArquivo(p,path,action,motivo,null,null,flush,eof);return;
+                string operacao=null;
+                if(sistema){
+                    if(op=="WriteFile")operacao=paging?"WriteFile com Paging I/O":"WriteFile sem indicação de Paging I/O";
+                    else if(op=="SetEndOfFileInformationFile" || op=="SetAllocationInformationFile" || op=="CreateFile")operacao=op;
+                }
+                RegistrarArquivo(p,path,action,motivo,null,null,flush,eof,operacao,io:op,detalhe:detalhe,paging:sistema && paging);return;
             }
             if(op.StartsWith("Reg",StringComparison.Ordinal)) {
                 // KeySetHandleTagsInformation marca o handle aberto, não substitui chave/valor persistente.
@@ -374,13 +455,38 @@ namespace Estrato.Captura {
                 RegistrarArquivo(p,path,"indefinido","Controle de sistema de arquivos fora do modelo de dados.",null,null);
         }
 
-        static string Parametro(string detalhe,string nome) {
+        [DllImport("kernel32.dll",CharSet=CharSet.Unicode)]
+        static extern uint QueryDosDevice(string drive,StringBuilder target,int capacity);
+
+        bool ValorDeExecucaoBam(Processo p,string path) {
+            string prefixo=@"HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\"+sid+@"\";
+            if(!path.StartsWith(prefixo,StringComparison.OrdinalIgnoreCase) || String.IsNullOrEmpty(p.imagem) ||
+               !(Mesmo(p.usuario,usuario) || Mesmo(p.usuario,sid)))return false;
+            string imagem=p.imagem;
+            if(Regex.IsMatch(imagem,@"^[A-Za-z]:\\")) {
+                var volume=new StringBuilder(1024);
+                if(QueryDosDevice(imagem.Substring(0,2),volume,volume.Capacity)==0)return false;
+                imagem=volume.ToString()+imagem.Substring(2);
+            }
+            if(!Regex.IsMatch(imagem,@"^\\Device\\HarddiskVolume[0-9]+\\",RegexOptions.IgnoreCase))return false;
+            string nome=path.Substring(prefixo.Length);
+            return Mesmo(nome,imagem) || Mesmo(nome,imagem.Substring(1));
+        }
+
+        static readonly HashSet<string> AcessoDeLeitura=new HashSet<string>(new[]{"Generic Read","Read Data/List Directory",
+            "Read Data","Read Attributes","Read EA","Read Control","Synchronize","Execute/Traverse","Execute"},StringComparer.OrdinalIgnoreCase);
+        internal static bool Paginacao(string detalhe) {
+            string flags=Parametro(detalhe,"I/O Flags");
+            return flags!=null && flags.Split(',').Any(f=>Mesmo(f.Trim(),"Paging I/O") || Mesmo(f.Trim(),"Synchronous Paging I/O"));
+        }
+        internal static string Parametro(string detalhe,string nome) {
             // Contadores podem conter separadores de milhar; o próximo campo termina o valor.
             var m=Regex.Match(detalhe,@"(?:^|,\s+)"+Regex.Escape(nome)+@":\s*(.*?)(?=,\s+[A-Za-z][^,:]*:|$)",RegexOptions.IgnoreCase);
             return m.Success?m.Groups[1].Value:null;
         }
 
-        void RegistrarArquivo(Processo p,string bruto,string acao,string motivo,string anterior,string destino,bool flush=false,long eof=-1) {
+        void RegistrarArquivo(Processo p,string bruto,string acao,string motivo,string anterior,string destino,bool flush=false,long eof=-1,string operacao=null,
+            string io=null,string detalhe="",bool paging=false) {
             if(bruto.Length==0) {Invalidar("Mutação de arquivo sem caminho.");return;}
             string path=bruto;
             if(path.StartsWith(@"\??\",StringComparison.Ordinal))path=path.Substring(4);
@@ -405,8 +511,24 @@ namespace Estrato.Captura {
             }
             string normal=Path.GetFullPath(path);
             string id="F|"+normal;
+            Entrada previa;
+            objetos.TryGetValue(id,out previa);
             var item=new Item{kind="file",alvo="Arquivo",caminho=normal,chaveEstado=id,acao=acao,anterior=anterior,destino=destino};
             Acumular(id,p,item,motivo,flush,eof);
+            if(previa==null && p.selecionado && !inventarioFechado && io=="CreateFile" && acao=="criado")
+                objetos[id].escrita=new EscritaDoPacote();
+            else if(previa!=null && previa.escrita!=null) {
+                if(!p.selecionado && !(p.pid==4 && Mesmo(p.nome,"System")))previa.escrita.bloqueada=true;
+                previa.escrita.Registrar(p.selecionado,io,detalhe,paging,inventarioFechado);
+            }
+            if(!p.selecionado && p.pid==4 && Mesmo(p.nome,"System")) {
+                var entrada=objetos[id];
+                if(entrada.ioSistema==null)entrada.ioSistema=new SortedDictionary<string,int[]>(StringComparer.Ordinal);
+                string nome=operacao??acao;
+                int[] contagens;
+                if(!entrada.ioSistema.TryGetValue(nome,out contagens))entrada.ioSistema[nome]=contagens=new int[2];
+                contagens[inventarioFechado?1:0]++;
+            }
             if(!p.selecionado && (acao=="removido" || acao=="renomeado" || acao=="indefinido")) arvoresExternas.Add(id);
         }
 
@@ -430,7 +552,12 @@ namespace Estrato.Captura {
                 return;
             }
             if(!(path.StartsWith(@"HKCU\",StringComparison.OrdinalIgnoreCase) || path.StartsWith(@"HKLM\",StringComparison.OrdinalIgnoreCase))) {
-                if(indireta!=null && !path.StartsWith(@"HKU\",StringComparison.OrdinalIgnoreCase))destinoRegistroIncerto=true;
+                // RegLoadAppKey mounts under the private application-hive namespace.
+                // A mount there cannot replace a key in the MACHINE or USER hives.
+                bool hiveDeAplicativo=(indireta=="RegLoadKey" || indireta=="RegUnloadKey") &&
+                    (Mesmo(path,@"\REGISTRY\A") || path.StartsWith(@"\REGISTRY\A\",StringComparison.OrdinalIgnoreCase));
+                if(indireta!=null && !hiveDeAplicativo && !path.StartsWith(@"HKU\",StringComparison.OrdinalIgnoreCase))
+                    destinoRegistroIncerto=true;
                 if(p.selecionado) {
                     var fora=new Item{kind=kind,alvo="Registro",caminho=bruto,acao=acao,chaveEstado=""};
                     Acumular("fora|"+kind+"|"+bruto,p,fora,"Hive sem correspondência comprovada nos escopos de restauração.");
@@ -492,7 +619,7 @@ namespace Estrato.Captura {
             }
         }
 
-        void Acumular(string id,Processo p,Item item,string motivo,bool flush=false,long eof=-1) {
+        void Acumular(string id,Processo p,Item item,string motivo,bool flush=false,long eof=-1,bool registroDeSaidaBam=false) {
             Entrada entrada;
             if(!objetos.TryGetValue(id,out entrada)) {
                 Exigir(objetos.Count<MaxObjetos,"Limite de caminhos modificados por sessão excedido.");
@@ -500,7 +627,7 @@ namespace Estrato.Captura {
             }
             if(p.selecionado) {
                 if(inventarioFechado)entrada.terceiroForaDaDescarga=true;
-                if(!p.iniciou || p.encerrou)Invalidar("Mutação da árvore fora da vida de processo observada.");
+                if((!p.iniciou || p.encerrou) && !registroDeSaidaBam)Invalidar("Mutação da árvore fora da vida de processo observada.");
                 if(!entrada.proprio) { string anterior=entrada.item.motivo;entrada.item=item;entrada.item.motivo=anterior; }
                 entrada.proprio=true;
                 if(entrada.autores.Count<96)entrada.autores.Add(p.nome+" ("+p.pid+")");
@@ -546,6 +673,8 @@ namespace Estrato.Captura {
                     e.item.kind=="file" && e.operacoes.FirstOrDefault()=="criado" &&
                     e.operacoes.All(op=>op=="criado" || op=="alterado" || op=="metadados") &&
                     string.IsNullOrEmpty(e.item.motivo) && !AncestralExterno(e.item);
+                bool pacote=resultado.integra && inventarioFechado && e.escrita!=null && e.escrita.Completa &&
+                    String.IsNullOrEmpty(e.item.motivo) && !AncestralExterno(e.item);
                 if(RegistroAfetado(e.item))e.item.motivo="Uma operação de montagem, substituição ou renomeação afetou a cobertura desta chave.";
                 if(e.outro || AncestralExterno(e.item))e.item.motivo="Outro processo modificou o objeto ou um ancestral durante a sessão.";
                 if(string.IsNullOrEmpty(e.item.motivo) && e.item.acao=="metadados")
@@ -555,9 +684,18 @@ namespace Estrato.Captura {
                 e.item.processos=e.autores.ToArray();
                 e.item.terceiros=e.outrosAutores.ToArray();
                 e.item.operacoes=e.operacoes.ToArray();
+                if(e.ioSistema!=null) {
+                    var linhas=new List<string>();
+                    foreach(var op in e.ioSistema) {
+                        if(op.Value[0]>0)linhas.Add(op.Key+" × "+op.Value[0]+(inventarioFechado?" antes da sonda":" (sonda não observada)"));
+                        if(op.Value[1]>0)linhas.Add(op.Key+" × "+op.Value[1]+" após a sonda");
+                    }
+                    e.item.ioSistema=String.Join("; ",linhas);
+                }
                 if(e.operacoes.Contains("removido") && e.operacoes.Contains("criado")) e.item.acao="múltiplas";
                 resultado.itens.Add(e.item);
                 if(frozen)resultado.congelados[par.Key]=e.item.NoFechamento(e.fimArquivo);
+                if(pacote)resultado.candidatosPacote[par.Key]=e.item.NoFechamento(e.escrita.bytes);
                 if(e.item.chaveEstado!="")resultado.mapa[par.Key]=new Autoria{Owned=resultado.integra && !e.item.conflito,Foreign=e.outro || e.item.conflito};
             }
         }
@@ -569,23 +707,19 @@ namespace Estrato.Captura {
         Add-Type -TypeDefinition $codigo -Language CSharp -ErrorAction Stop
         return
     }
-    $baseCompilacao = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
-    $pastaCompilacao = Join-Path $baseCompilacao ('estrato-evidencia-csc-' + [guid]::NewGuid().ToString('N'))
-    [IO.Directory]::CreateDirectory($pastaCompilacao) | Out-Null
-    $tempAnterior = $env:TEMP
-    $tmpAnterior = $env:TMP
+    $pastaCompilacao = [IO.Directory]::CreateDirectory((Join-Path ([IO.Path]::GetTempPath()) ('estrato-evidencia-csc-' + [guid]::NewGuid().ToString('N'))))
+    $compilador = [CodeDom.Compiler.CompilerParameters]::new()
+    $compilador.GenerateInMemory = $true
+    $compilador.TempFiles = [CodeDom.Compiler.TempFileCollection]::new($pastaCompilacao.FullName,$false)
     try {
-        $env:TEMP = $pastaCompilacao
-        $env:TMP = $pastaCompilacao
-        Add-Type -TypeDefinition $codigo -Language CSharp -ReferencedAssemblies 'System.Xml.dll','System.Core.dll','System.dll' -ErrorAction Stop
+        $compilador.ReferencedAssemblies.AddRange([string[]]@('System.Xml.dll','System.Core.dll','System.dll'))
+        Add-Type -TypeDefinition $codigo -CompilerParameters $compilador -ErrorAction Stop
     } finally {
-        $env:TEMP = $tempAnterior
-        $env:TMP = $tmpAnterior
-        $real = [IO.Path]::GetFullPath($pastaCompilacao)
-        if ([IO.Path]::GetDirectoryName($real) -eq $baseCompilacao -and
-            [IO.Path]::GetFileName($real) -match '^estrato-evidencia-csc-[a-f0-9]{32}$') {
-            foreach ($arquivoCompilador in [IO.Directory]::EnumerateFiles($real)) { [IO.File]::Delete($arquivoCompilador) }
-            [IO.Directory]::Delete($real, $false)
+        $compilador.TempFiles.Delete()
+        if(!$pastaCompilacao.GetFileSystemInfos().Count){
+            $pastaCompilacao.Delete($false)
+        }else{
+            Write-Warning ('Arquivos remanescentes da compilação em '+$pastaCompilacao.FullName)
         }
     }
 }

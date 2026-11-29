@@ -134,7 +134,10 @@ namespace Estrato.Reversao {
         static Item FileItem(SafeFileHandle h,string path,bool keep,string frozenNtName=null,uint? originalVolume=null,bool automatic=false){
             if(frozenNtName==null)CheckPath(h,path);else CheckFrozenName(h,frozenNtName);
             ByHandle s;Check(GetFileInformationByHandle(h,out s));bool dir=(s.attrs&16)!=0;
-            if((s.attrs&~(uint)(0x80|0x20|0x10))!=0)throw new IOException("Atributos de arquivo não cobertos.");
+            var supported = FileAttributes.Normal | FileAttributes.Archive | FileAttributes.Directory;
+            if(!dir) supported |= FileAttributes.NotContentIndexed;
+            var unsupported = (FileAttributes)s.attrs & ~supported;
+            if(unsupported!=0)throw new IOException(String.Format("Atributos de arquivo não cobertos: {0} (0x{1:X8}).",unsupported,(uint)unsupported));
             if(!dir && s.links!=1)throw new IOException("Arquivo com hard links.");
             if(dir)CheckCase(h);
             Extra(h,dir);
@@ -170,12 +173,12 @@ namespace Estrato.Reversao {
                 return FileItem(h,path,keep,null,null,automatic);
             }
         }
-        public static void UndoFile(string path,string expected,Item before,bool directory){
+        // False means an object created by this session was already absent.
+        public static bool UndoFile(string path,string expected,Item before,bool directory){
             path=CleanPath(path);
             if(before==null){
                 if(String.IsNullOrEmpty(expected))throw new IOException("O estado anterior não foi capturado.");
-                RemoveCreated(path,expected,directory);
-                return;
+                return RemoveCreated(path,expected,directory);
             }
             using(var parents=new Parents(path))
             using(var tx=Transaction()){
@@ -202,15 +205,23 @@ namespace Estrato.Reversao {
                 }
                 if(!directory)Check(SetFileAttributesTransactedW(path,(uint)before.Attributes,tx));
                 Check(CommitTransaction(tx));
+                return true;
             }
         }
         // Removing a created object is one atomic disposition on the very handle
         // that supplied its identity and SHA-256. This also works on NTFS layers
         // that decline TxF. No path-based delete, overwriting or recursion occurs.
-        static void RemoveCreated(string path,string expected,bool directory){
-            using(var parents=new Parents(path))
+        static bool RemoveCreated(string path,string expected,bool directory){
+            Parents parents;
+            try{parents=new Parents(path);}
+            catch(Win32Exception e){if(e.NativeErrorCode==ErrorFileNotFound||e.NativeErrorCode==ErrorPathNotFound)return false;throw;}
+            using(parents)
             using(var h=CreateFileW(path,GenericRead|Delete,0,IntPtr.Zero,OpenExisting,BackupSemantics|OpenReparse,IntPtr.Zero)){
-                if(h.IsInvalid)throw new Win32Exception(Marshal.GetLastWin32Error());
+                if(h.IsInvalid){
+                    int error=Marshal.GetLastWin32Error();
+                    if(error==ErrorFileNotFound||error==ErrorPathNotFound)return false;
+                    throw new Win32Exception(error);
+                }
                 Item live=FileItem(h,path,false);
                 if(!Matches(live,expected) || (live.Kind=="Directory")!=directory)
                     throw new IOException("O objeto atual difere do estado pós-instalação.");
@@ -218,6 +229,7 @@ namespace Estrato.Reversao {
                 // rejects the operation when an unselected child still exists.
                 int remove=1;
                 Check(SetFileInformationByHandle(h,4,ref remove,4));
+                return true;
             }
         }
         static string[] RegParts(string path){
@@ -238,6 +250,8 @@ namespace Estrato.Reversao {
                 bool wow=root=="HKLM32" && sub.StartsWith(@"SOFTWARE\",StringComparison.OrdinalIgnoreCase)
                     && String.Equals(name,prefix+@"SOFTWARE\WOW6432Node\"+sub.Substring(9),StringComparison.OrdinalIgnoreCase);
                 if(root=="HKLM32" && String.Equals(sub,"SOFTWARE",StringComparison.OrdinalIgnoreCase))wow=String.Equals(name,prefix+@"SOFTWARE\WOW6432Node",StringComparison.OrdinalIgnoreCase);
+                if(Environment.Is64BitOperatingSystem && root=="HKLM32" && String.Equals(sub,ApprovedExtensions,StringComparison.OrdinalIgnoreCase) && !wow)
+                    throw new IOException("A lista de extensões de 32 bits não tem uma identidade física separada.");
                 bool systemAlias=sid=="S-1-5-18" &&
                     String.Equals(name,@"\REGISTRY\USER\.DEFAULT\"+sub,StringComparison.OrdinalIgnoreCase);
                 if(!wow && !systemAlias && !String.Equals(name,expected,StringComparison.OrdinalIgnoreCase))throw new IOException("Chave de Registro redirecionada.");
@@ -274,8 +288,39 @@ namespace Estrato.Reversao {
                 children=key.GetSubKeyNames();return result.ToArray();
             }
         }
-        public static void UndoRegistry(string path,string name,string expected,Item before,bool keyOnly){
+        public static bool UndoRegistry(string path,string name,string expected,Item before,bool keyOnly){
+            if(IsApprovedExtensionList(path))throw new IOException("Approved exige a conferência do rastreamento da sessão.");
+            return UndoRegistryCore(path,name,expected,before,keyOnly,null,null);
+        }
+        internal static long ApprovedKeyTime(string path){
+            if(!IsApprovedExtensionList(path))throw new ArgumentException("Vista inválida.");
+            string[] parts=RegParts(path);
+            using(var root=Root(parts[0]))using(var key=root.OpenSubKey(parts[1])){
+                if(key==null)throw new IOException("A chave Approved está ausente.");
+                RegPhysical(key.Handle,parts[0],parts[1]);
+                IntPtr time=Marshal.AllocHGlobal(8);
+                try{
+                    uint length=0;
+                    RegistryCheck(RegQueryInfoKeyW(key.Handle,null,ref length,IntPtr.Zero,IntPtr.Zero,IntPtr.Zero,IntPtr.Zero,
+                        IntPtr.Zero,IntPtr.Zero,IntPtr.Zero,IntPtr.Zero,time));
+                    return Marshal.ReadInt64(time);
+                }finally{Marshal.FreeHGlobal(time);}
+            }
+        }
+        public static bool UndoApproved(string path,string name,string expected,string marker,string dir){
+            if(!IsApprovedExtensionList(path) || String.IsNullOrEmpty(expected))throw new IOException("Valor de Approved sem pós-imagem.");
+            return UndoRegistryCore(path,name,expected,null,false,marker,dir);
+        }
+        static bool UndoRegistryCore(string path,string name,string expected,Item before,bool keyOnly,string marker,string dir){
             string[] p=RegParts(path);
+            string beforeDelete=null;
+            if(IsApprovedExtensionList(path)){
+                Dictionary<string,string> prior;
+                marker=ApprovedTrace.Bridge(marker,new[]{path},new[]{name},out prior);
+                string reason;
+                if(prior.TryGetValue(path+"|"+name,out reason))throw new IOException(reason);
+                beforeDelete=ApprovedTrace.Checkpoint();
+            }
             using(var tx=Transaction())using(var root=Root(p[0])){
                 SafeRegistryHandle h;int view=p[0].EndsWith("64")?0x100:0x200;
                 if(keyOnly && before!=null && String.IsNullOrEmpty(expected)){
@@ -294,10 +339,14 @@ namespace Estrato.Reversao {
                             }
                         }
                     }
-                    Check(CommitTransaction(tx));return;
+                    Check(CommitTransaction(tx));return true;
                 }
                 int rc=RegOpenKeyTransactedW(root.Handle.DangerousGetHandle(),p[1],0,0x20019|2|view,out h,tx,IntPtr.Zero);
-                if(rc!=0){if(h!=null)h.Dispose();RegistryCheck(rc);}
+                if(rc!=0){
+                    if(h!=null)h.Dispose();
+                    if(before==null && !String.IsNullOrEmpty(expected) && (rc==ErrorFileNotFound||rc==ErrorPathNotFound))return false;
+                    RegistryCheck(rc);
+                }
                 using(h){RegPhysical(h,p[0],p[1]);
                     if(keyOnly){
                         if(before!=null)throw new IOException("A recriação de chaves excluídas exige metadados adicionais.");
@@ -306,6 +355,7 @@ namespace Estrato.Reversao {
                         }
                     }else{
                         Item live=RegItem(h,path,name,false);
+                        if(live==null && before==null && !String.IsNullOrEmpty(expected))return false;
                         if((live==null?String.Empty:live.Fingerprint)!=(expected??String.Empty))throw new IOException("O valor atual diverge do estado pós-instalação.");
                         if(before==null){RegistryCheck(RegDeleteValueW(h,name));}
                         else{if(before.Data==null)throw new IOException("Pré-imagem de Registro indisponível.");
@@ -314,7 +364,15 @@ namespace Estrato.Reversao {
                     }
                 }
                 if(keyOnly)RegistryCheck(RegDeleteKeyTransactedW(root.Handle.DangerousGetHandle(),p[1],view,0,tx,IntPtr.Zero));
+                if(IsApprovedExtensionList(path)){
+                    // Check after staging the delete: a competing writer cannot slip
+                    // between verification and commit of this transacted value.
+                    var conflicts=ApprovedTrace.Review(marker,new[]{path},new[]{name},dir,beforeDelete);
+                    string reason;
+                    if(conflicts.TryGetValue(path+"|"+name,out reason))throw new IOException(reason);
+                }
                 Check(CommitTransaction(tx));
+                return true;
             }
         }
     }

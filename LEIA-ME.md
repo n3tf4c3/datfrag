@@ -29,9 +29,12 @@ Abra **Instalacao monitorada.cmd**, ou escolha **Instalar ou desfazer um program
 3. Use o instalador normalmente e adie pedidos de reinicialização até terminar a captura. Se ele abrir o aplicativo recém-instalado, feche-o para encerrar a sessão. O DatFrag aguarda o último processo filho e então abre a revisão.
 4. Em **Antes e depois**, cada linha mostra o caminho, o que mudou e se a mudança pode ser desfeita. Arquivos têm tamanho e SHA-256. Valores do Registro mostram tipo e conteúdo ou hash. **Operações observadas** identifica os responsáveis, e **Processos e memória** mostra as imagens carregadas e o consumo de memória observado.
 
-## Voltar ao estado anterior
+## Desinstalar um programa ou limpar uma tentativa de instalação
 
-Abra a sessão. **Desfazer selecionados** aplica os itens marcados. **Desfazer instalação** tenta todos os itens elegíveis e mostra o resultado de cada um. Uma execução interrompida fica identificada no histórico. A reversão é feita por item e pode ter resultado parcial.
+Na aba **Revisar e desfazer**, escolha a sessão e clique em **Abrir sessão**. Confira o nome do instalador, a data, o código de saída e a integridade da captura. Se o instalador terminou com erro, uma captura concluída ainda permite revisar o que ele e seus processos filhos gravaram antes de falhar.
+
+- **Desinstalar pelo Windows…** abre a lista de aplicativos instalados, inclusive quando você ainda não tem uma sessão do DatFrag. Escolha o programa e siga o desinstalador do fabricante. Se houver uma sessão, abra-a depois para conferir o que sobrou.
+- **Limpar pelo histórico** tenta desfazer todas as mudanças elegíveis daquela instalação, inclusive quando a tentativa falhou antes de registrar um desinstalador. **Desfazer selecionados** limita a operação aos itens marcados. Confira a seleção e confirme. O assistente mostra o resultado por item.
 
 No modo automático, a autorização corresponde a um arquivo, pasta, chave ou valor específico do catálogo. O DatFrag confere de novo o estado atual antes de aplicar cada item. Edições posteriores e gravações compartilhadas com outro processo podem bloquear a reversão. Diretórios e chaves criados pelo instalador só são removidos quando vazios.
 
@@ -43,8 +46,16 @@ A caixa **Também criar um ponto de Restauração do Sistema** é opcional e com
 
 ## Cofre e privacidade
 
-O cofre fica em `OneDrive\Projetos\PulsoDisco\backups`. Antes de abrir o instalador, o modo automático grava um marcador cifrado da sessão. Depois de encerrar a árvore e verificar a captura, guarda as pré-imagens necessárias ao desfazer, o estado final usado na conferência e os resultados da atribuição. Uma interrupção anterior à conclusão do catálogo deixa a sessão disponível para diagnóstico. As sessões antigas de escopo manual continuam abrindo no assistente.
+O histórico de cada conta fica em `dados-locais\<SID>\instalacoes` dentro da pasta do DatFrag. O assistente cifra os dados com a proteção da conta do Windows (DPAPI) e confere a gravação por decifragem. Ele guarda um registro antes de abrir o instalador. Quando o instalador e seus filhos terminam, o DatFrag salva os estados anteriores recuperáveis, o que ficou depois e os processos responsáveis. Se o Windows recusar a abertura, reabra a tentativa em **Revisar e desfazer** para ver o nome do instalador e o motivo informado pelo Windows. Uma sessão incompleta fica disponível para diagnóstico.
 
-O DatFrag decifra uma cópia de conferência e compara o SHA-256 antes de gravar o catálogo cifrado com age no OneDrive. A chave privada fica protegida pelo Windows para a conta local que executou a instalação. Abrir o backup requer essa conta, o perfil de proteção e o índice de sessões da máquina. O trace usado para detectar outros gravadores fica na área temporária privada durante a análise. As cópias VSS são liberadas ao fechar os processos auxiliares.
+Para extensões do Explorador criadas em `Shell Extensions\Approved`, o histórico confere separadamente as vistas de 32 e 64 bits. Uma regravação com bytes idênticos pode bloquear a reversão. O DatFrag verifica novamente a evidência dentro da transação que exclui o valor.
+
+Uma captura com auditoria persistente pode ser revisada após reinícios normais enquanto o Windows conservar a evidência desde a captura. O DatFrag habilita a auditoria de sucesso do Registro e de mudanças de política e acrescenta regras de auditoria nas duas chaves `Approved` e na chave de sondas `HKLM\SOFTWARE\DatFrag\ApprovedAudit`. Também registra a tarefa `DatFrag-Approved-Recorder`, que inicia a coleta ETW em cada boot. Essas configurações persistem no Windows.
+
+O DatFrag confere cada desligamento e inicialização nos logs do Sistema e de Segurança. Quando há uma trilha ETW validada para o intervalo de escrita, ele usa a vista física e o nome do valor para identificar o conflito. Um acesso de escrita sem cobertura ETW suficiente pode bloquear os valores acompanhados na mesma vista. O diretório restrito `%SystemRoot%\System32\LogFiles\WMI\DatFrag-Approved` guarda até quatro arquivos ETW iniciados na captura e oito da coleta de inicialização, com limite de 64 MiB por arquivo.
+
+Se a captura só conseguiu iniciar a coleta em memória, o histórico informa essa limitação. Um desligamento inesperado ou uma lacuna na evidência bloqueia a exclusão. Sessões anteriores à auditoria persistente continuam dependendo da coleta do boot original.
+
+Para guardar uma cópia no OneDrive, abra a sessão e clique em **Exportar backup…**. O DatFrag cifra com age, decifra uma cópia de conferência e compara o SHA-256 antes de publicar em `OneDrive\Projetos\DatFrag\backups`. Abrir o histórico e desfazer uma mudança usam a sessão local mesmo quando o Windows bloqueia a ferramenta de exportação. Sessões antigas gravadas exclusivamente em age ainda precisam de age para a leitura. Preserve o perfil da conta e o índice de sessões da máquina. O trace de processos fica em uma pasta temporária privada durante a análise.
 
 O relatório **qa-7zip.html** documenta a instalação de referência no Windows Sandbox.

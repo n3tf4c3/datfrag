@@ -12,6 +12,12 @@ namespace Estrato.Reversao {
     using Microsoft.Win32.SafeHandles;
 
     public static partial class Native {
+        const string ApprovedExtensions = @"Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Approved";
+        public static bool IsApprovedExtensionList(string path) {
+            return String.Equals(path,@"HKLM64\"+ApprovedExtensions,StringComparison.OrdinalIgnoreCase) ||
+                String.Equals(path,@"HKLM32\"+ApprovedExtensions,StringComparison.OrdinalIgnoreCase) ||
+                String.Equals(path,@"HKLM64\Software\Wow6432Node\"+ApprovedExtensions.Substring(9),StringComparison.OrdinalIgnoreCase);
+        }
         [DllImport("advapi32", CharSet=CharSet.Unicode)]
         static extern int RegOpenKeyExW(SafeRegistryHandle parent, string name, int options, int access, out SafeRegistryHandle handle);
 
@@ -24,6 +30,10 @@ namespace Estrato.Reversao {
             const string Software = "Software";
             const string Uninstall = @"Software\Microsoft\Windows\CurrentVersion\Uninstall";
             const string AppPaths = @"Software\Microsoft\Windows\CurrentVersion\App Paths";
+            static bool ExtensionId(string name) {
+                Guid id;
+                return name!=null && Guid.TryParseExact(name,"B",out id);
+            }
             static readonly Regex PrivateName = new Regex(
                 @"password|passwd|credential|secret|token|api[ _-]?key|private[ _-]?key|passphrase|cookie|authenticat|serialnumber|licensekey|masterkey|connectionstring|productkey",
                 RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
@@ -65,7 +75,8 @@ namespace Estrato.Reversao {
                 if (parts.Skip(1).Any(p=>PrivateName.IsMatch(p) || SkipSegments.Contains(p))) return false;
                 if (SkipRoots.Contains(parts[1])) return false;
                 if (!Comparer.Equals(parts[1],"Microsoft")) return true;
-                return Under(sub,Uninstall) || Under(sub,AppPaths) || (structural && (Under(Uninstall,sub) || Under(AppPaths,sub)));
+                return Under(sub,Uninstall) || Under(sub,AppPaths) || Comparer.Equals(sub,ApprovedExtensions) ||
+                    (structural && (Under(Uninstall,sub) || Under(AppPaths,sub) || Under(ApprovedExtensions,sub)));
             }
             static bool ReadableName(string name) {
                 return name != null && name.IndexOfAny(new[]{'|','\\'}) < 0 &&
@@ -101,6 +112,8 @@ namespace Estrato.Reversao {
             void Visit(string path, Queue<string> work) {
                 visited++;
                 string[] parts=RegParts(path);
+                bool extensionList=Comparer.Equals(parts[1],ApprovedExtensions);
+                if(extensionList && !parts[0].StartsWith("HKLM",StringComparison.Ordinal))return;
                 bool collect=Area(parts[1],false);
                 string[] children,names;
                 using(var root=Root(parts[0])) {
@@ -128,7 +141,7 @@ namespace Estrato.Reversao {
                                 if(names.Length>MaxMembers)throw new IOException("Quantidade de valores excede o limite.");
                                 valueNames.Add(path,names);
                                 foreach(string name in names) {
-                                    if(!ReadableName(name))continue;
+                                    if(!ReadableName(name) || (extensionList && !ExtensionId(name)))continue;
                                     inspected++;
                                     string token=path+"|"+name;
                                     if(stored>=MaxStored || inspected>MaxValues) {
@@ -157,6 +170,9 @@ namespace Estrato.Reversao {
                 string[] p;
                 try { p=RegParts(path); } catch(ArgumentException){return "Nome de chave sem correspondência física.";}
                 if(!Area(p[1],false) || (isValue && !ReadableName(name)))return "Área fora das configurações de aplicativos cobertas pelo DatFrag.";
+                if(Comparer.Equals(p[1],ApprovedExtensions) &&
+                    (!p[0].StartsWith("HKLM",StringComparison.Ordinal) || !isValue || !ExtensionId(name)))
+                    return "A cobertura da lista de extensões exige um valor individual identificado por CLSID.";
                 if(Environment.Is64BitOperatingSystem && p[0]=="HKCU32")return "A chave HKCU compartilhada exige a identidade canônica de 64 bits.";
                 if(p[0]=="HKLM32" && Under(p[1],AppPaths))return "App Paths é uma área compartilhada entre as vistas do Registro.";
                 string problem;

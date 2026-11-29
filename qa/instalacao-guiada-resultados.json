@@ -1,0 +1,170 @@
+{
+  "data": "2026-11-28",
+  "ambiente": "Desktop interativo elevado do Windows Sandbox",
+  "instalador": {
+    "nome": "7z2606-x64.exe",
+    "sha256": "9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec"
+  },
+  "procmon": {
+    "versao": "4.13 x64",
+    "assinaturaMicrosoftValida": true,
+    "sha256": "aa0b10e936feea464348695f8a85a2dcafd2cb3dabd1d47d8a57e7594783b27b"
+  },
+  "guiadaSemRede": {
+    "clicouMonitorarEmUtc": "12:17:46",
+    "selecionouNoDialogoAbrir": true,
+    "conferiuCaminhoNoDatFrag": true,
+    "aceitouLicenca": true,
+    "chegouAoInstalador": false,
+    "aviso": "Uma política de Controle de Aplicativo bloqueou este arquivo",
+    "eventos3077": ["VssEstrato.exe", "age-keygen.exe"]
+  },
+  "guiadaComRedePadrao": {
+    "clicouMonitorarEmUtc": "12:19:21",
+    "selecionouNoDialogoAbrir": true,
+    "conferiuCaminhoNoDatFrag": true,
+    "aceitouLicenca": true,
+    "chegouAoInstalador": false,
+    "httpHeadCheckappexecMicrosoftCom": 502,
+    "avisoAposCorrecaoDeDiagnostico": "Preparando e verificando o cofre anterior à instalação.\r\nO instalador não foi aberto.\r\nFalha ao iniciar age-keygen.exe. Uma política de Controle de Aplicativo bloqueou este arquivo (Win32 4551)",
+    "eventos3077": ["VssEstrato.exe", "age-keygen.exe"]
+  },
+  "controleIndependenteDoFabricante": {
+    "solicitouAberturaEmUtc": "12:22:08",
+    "incluiuDatFragOuProcmon": false,
+    "rede": "Padrão",
+    "httpHeadCheckappexecMicrosoftCom": 502,
+    "janelaDoInstaladorAberta": false,
+    "eventos3077": ["7z2606-x64.exe"],
+    "executavelInstaladoPresenteAoEncerrar": false,
+    "entradaDeDesinstalacaoPresenteAoEncerrar": false
+  },
+  "painelDoWindowsSemSessao": {
+    "abriuEmUtc": "12:23:38",
+    "titulo": "Programas e Recursos",
+    "processo": "explorer.exe",
+    "botaoDeLimpezaDesabilitado": true,
+    "botaoDeDesfazerSelecionadosDesabilitado": true,
+    "aprovado": true
+  },
+  "politicaNosEventos3077": "VerifiedAndReputableDesktop",
+  "ntstatusNosEventos3077": "0xc0e90002",
+  "fluxoCompletoDo7ZipAprovado": false,
+  "retesteDoDiagnosticoNaRevisao": {
+    "sessao": "beadb247498240afa3570c4d0634bb78",
+    "monitorarEInstalarEmUtc": "23:24:40",
+    "reabriuEmNovaInstanciaEmUtc": "23:24:48",
+    "rede": "Padrão do Windows Sandbox",
+    "politica": "VerifiedAndReputableDesktop",
+    "eventoParaOInstalador": 3077,
+    "textoDaRevisao": "Falha na abertura de 7z2606-x64.exe. Uma política de Controle de Aplicativo bloqueou este arquivo (Win32 4551)\r\ncaptura incompleta · limpeza bloqueada · 0 diferenças confirmadas · 0 itens observados",
+    "motivoVisivelNaRevisao": true,
+    "limparPeloHistoricoHabilitado": false,
+    "desfazerSelecionadosHabilitado": false,
+    "executavelInstaladoAoEncerrar": false,
+    "entradaDeDesinstalacaoAoEncerrar": false,
+    "fluxoCompletoAprovado": false
+  },
+  "reteste7ZipComCofreNativo": {
+    "sessao": "3670dd98eb564c49875480b911dfdd5c",
+    "fusoEtapas": "UTC",
+    "etapas": [
+      "13:25:53 Desktop interativo do convidado",
+      "13:25:58 DatFrag aberto; escolha pelo seletor nativo",
+      "13:26:01 Monitorar e instalar acionado",
+      "13:26:08 Sessão reaberta em uma nova instância do DatFrag"
+    ],
+    "rede": "Padrão do Windows Sandbox",
+    "marcadorGravadoEReaberto": true,
+    "recusaPreservadaNoHistorico": true,
+    "aviso": "Abrindo o instalador 7z2606-x64.exe.\r\nO Windows recebeu a solicitação de abrir o instalador. O início do processo não foi confirmado.\r\nUma política de Controle de Aplicativo bloqueou este arquivo (Win32 4551)",
+    "revisao": "Para desinstalar, escolha o programa na lista do Windows. A limpeza exige uma sessão íntegra. 7z2606-x64.exe · Resultado do instalador indisponível\r\ncaptura incompleta · limpeza bloqueada · 0 diferenças confirmadas · 0 itens observados",
+    "limpezaBloqueada": true,
+    "executavelInstaladoAoEncerrar": false,
+    "entradaDeDesinstalacaoAoEncerrar": false,
+    "eventos3077": [
+      "7z2606-x64.exe",
+      "VssEstrato.exe"
+    ],
+    "politica": "VerifiedAndReputableDesktop",
+    "fluxoCompletoAprovado": false
+  },
+  "cofreNativoComArquivoDeConfiguracao": {
+    "sessao": "51204bc3400e472a838e8972a639b0ec",
+    "aprovado": true,
+    "codigo": 23,
+    "processos": 6,
+    "diferencasConfirmadas": 11,
+    "coberturaDeArquivos": "Inventario",
+    "acao": "Limpar pelo histórico",
+    "arquivosRevertidos": [
+      {
+        "nome": "pai-marca",
+        "bytes": 0
+      },
+      {
+        "nome": "filho-marca",
+        "bytes": 0
+      },
+      {
+        "nome": "filho-config.txt",
+        "bytes": 32
+      }
+    ],
+    "valoresDoRegistroRevertidos": 6,
+    "reversoesAplicadas": 9,
+    "bloqueiosPorEdicaoPosterior": 1,
+    "itensJaAusentes": 1,
+    "gradeComAntesEDepois": true,
+    "edicoesPosterioresEVizinhosPreservados": true,
+    "quatroMudancasSemPreImagemRecusadas": true,
+    "tiposEDadosDoRegistroConferidos": true,
+    "resultadoPersistido": true,
+    "cofreAdulteradoRecusadoEOriginalReaberto": true
+  },
+  "retesteDaLimpezaComDiagnosticoNaRevisao": {
+    "sessao": "fe8c0d47d89d4ea9b5aa144c64f6bcb1",
+    "aprovado": true,
+    "codigo": 23,
+    "processos": 6,
+    "diferencasConfirmadas": 10,
+    "acao": "Limpar pelo histórico",
+    "arquivosRevertidos": ["filho-marca", "pai-marca"],
+    "valoresDoRegistroRevertidos": 6,
+    "reversoesAplicadas": 8,
+    "bloqueiosPorEdicaoPosterior": 1,
+    "itensJaAusentes": 1,
+    "vssNoVolumeDaProva": false,
+    "vizinhosPreservados": true,
+    "resultadoPersistido": true,
+    "cofreAdulteradoRecusadoEOriginalReaberto": true
+  },
+  "cofreNativoComPaiEFilho": {
+    "caso": "Processo pai, filho e utilitário de cópia do Windows",
+    "sessao": "079feedcefd842559b7c312a71021b4d",
+    "codigo": 23,
+    "processos": 6,
+    "diferencasConfirmadas": 11,
+    "coberturaDeArquivos": "Inventario",
+    "acao": "Desfazer selecionados",
+    "catalogoDecifradoEmNovoAssistente": true,
+    "reversoesAplicadas": 8,
+    "arquivosRevertidos": [
+      "pai-marca",
+      "filho-marca"
+    ],
+    "bytesDosArquivosRevertidos": [
+      0,
+      0
+    ],
+    "valoresDoRegistroRevertidos": 6,
+    "bloqueiosPorEdicaoPosterior": 1,
+    "itensJaAusentes": 1,
+    "confirmouTiposEConteudos": true,
+    "vizinhosPreservados": true,
+    "modificacoesOuExclusoesSemPreImagemRecusadas": 4,
+    "adulteracaoDetectada": true,
+    "originalReaberto": true,
+    "aprovado": true
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "rodada": "b4c0e49749c2484c9d8b573996c941a1",
+  "captura": {
+    "modo": "Automatico",
+    "escopos": [],
+    "sessao": "b6695f1e9e3241ce8e1d7457536b9c03",
+    "capturador": 6140,
+    "arvore": [
+      {
+        "pid": 6128,
+        "imagem": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\DatFrag-Approved-b4c0e49749c2484c9d8b573996c941a1\\7z2606-x64.exe"
+      }
+    ],
+    "integra": true,
+    "saida": 0,
+    "instalador": "9B697F65ECC2D9B0152F5EE96D72DDE522A7827690349D9307935DACF40F42EC",
+    "fim": "2026-11-29T02:41:38.6772429+00:00",
+    "mudancas": [
+      {
+        "Id": "A68B5D61D61A312835312892C5C19ABCDD4C545B2E88D4E89C25E824B26038FE",
+        "Path": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+        "Name": "{23170F69-40C1-278A-1000-000100020000}",
+        "Eligible": true,
+        "Reason": ""
+      },
+      {
+        "Id": "E2DC708AAF58C0C78EA1474C2347FA76360E2AFC7ACB0CE30C5BB0456AEF28A4",
+        "Path": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+        "Name": "{23170F69-40C1-278A-1000-000100020000}",
+        "Eligible": true,
+        "Reason": ""
+      }
+    ]
+  },
+  "antesDoReinicio": {
+    "boot": {
+      "evento": 244,
+      "utc": "2026-11-29T02:37:38.5000000Z"
+    },
+    "antes": {
+      "utc": "2026-11-29T02:39:50.9175616Z",
+      "32": {
+        "presente": false,
+        "win32": 2,
+        "tipo": 0,
+        "bytes": 0,
+        "sha256": null,
+        "texto": null
+      },
+      "64": {
+        "presente": false,
+        "win32": 2,
+        "tipo": 0,
+        "bytes": 0,
+        "sha256": null,
+        "texto": null
+      }
+    },
+    "instalado": {
+      "utc": "2026-11-29T02:41:39.2032536Z",
+      "32": {
+        "presente": true,
+        "win32": 0,
+        "tipo": 1,
+        "bytes": 44,
+        "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+        "texto": "7-Zip Shell Extension"
+      },
+      "64": {
+        "presente": true,
+        "win32": 0,
+        "tipo": 1,
+        "bytes": 44,
+        "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+        "texto": "7-Zip Shell Extension"
+      }
+    },
+    "horarios": {
+      "32": 134403936264778770,
+      "64": 134403936264778770
+    },
+    "tarefaDesabilitada": true
+  },
+  "intermediario": {
+    "boot": {
+      "evento": 537,
+      "utc": "2026-11-29T09:50:43.5000000Z"
+    },
+    "etwAntes": {
+      "boot": 4201,
+      "captura": 4201,
+      "memoria": 4201
+    },
+    "etwDepois": {
+      "boot": 4201,
+      "captura": 4201,
+      "memoria": 4201
+    },
+    "gravador": {
+      "nome": "{23170F69-40C1-278A-1000-000100020000}",
+      "vista": 32,
+      "processo": 6752,
+      "handle": "0xaec",
+      "tipo": 1,
+      "bytes": 44,
+      "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+      "inicioUtc": "2026-11-29T09:52:05.6171102Z",
+      "fimUtc": "2026-11-29T09:52:05.6469881Z",
+      "win32": 0
+    },
+    "etwAntesDeReiniciar": {
+      "boot": 4201,
+      "captura": 4201,
+      "memoria": 4201
+    },
+    "fotoInicio": {
+      "utc": "2026-11-29T09:51:58.5710913Z",
+      "32": {
+        "presente": true,
+        "win32": 0,
+        "tipo": 1,
+        "bytes": 44,
+        "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+        "texto": "7-Zip Shell Extension"
+      },
+      "64": {
+        "presente": true,
+        "win32": 0,
+        "tipo": 1,
+        "bytes": 44,
+        "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+        "texto": "7-Zip Shell Extension"
+      }
+    },
+    "fotoFim": {
+      "utc": "2026-11-29T09:52:05.9968637Z",
+      "32": {
+        "presente": true,
+        "win32": 0,
+        "tipo": 1,
+        "bytes": 44,
+        "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+        "texto": "7-Zip Shell Extension"
+      },
+      "64": {
+        "presente": true,
+        "win32": 0,
+        "tipo": 1,
+        "bytes": 44,
+        "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+        "texto": "7-Zip Shell Extension"
+      }
+    },
+    "horariosInicio": {
+      "32": 134403936264778770,
+      "64": 134403936264778770
+    },
+    "horariosFim": {
+      "32": 134403936264778770,
+      "64": 134403936264778770
+    },
+    "reaberto": false
+  },
+  "bootPosterior": {
+    "evento": 734,
+    "utc": "2026-11-29T09:52:14.5000000Z"
+  },
+  "eventosSistema": [
+    {
+      "tipo": 12,
+      "registro": 244,
+      "utc": "2026-11-29T02:37:39.8469626Z"
+    },
+    {
+      "tipo": 13,
+      "registro": 536,
+      "utc": "2026-11-29T02:41:48.6167523Z"
+    },
+    {
+      "tipo": 12,
+      "registro": 537,
+      "utc": "2026-11-29T09:50:44.2653765Z"
+    },
+    {
+      "tipo": 13,
+      "registro": 733,
+      "utc": "2026-11-29T09:52:10.9272888Z"
+    },
+    {
+      "tipo": 12,
+      "registro": 734,
+      "utc": "2026-11-29T09:52:15.5145134Z"
+    }
+  ],
+  "etwNaAbertura": {
+    "boot": 0,
+    "captura": 4201,
+    "memoria": 4201
+  },
+  "antesDaReabertura": {
+    "utc": "2026-11-29T09:54:12.2163760Z",
+    "32": {
+      "presente": true,
+      "win32": 0,
+      "tipo": 1,
+      "bytes": 44,
+      "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+      "texto": "7-Zip Shell Extension"
+    },
+    "64": {
+      "presente": true,
+      "win32": 0,
+      "tipo": 1,
+      "bytes": 44,
+      "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+      "texto": "7-Zip Shell Extension"
+    }
+  },
+  "horariosNaAbertura": {
+    "32": 134403936264778770,
+    "64": 134403936264778770
+  },
+  "revisao": {
+    "processo": 5192,
+    "sessao": "b6695f1e9e3241ce8e1d7457536b9c03",
+    "linhas": [
+      {
+        "id": "A68B5D61D61A312835312892C5C19ABCDD4C545B2E88D4E89C25E824B26038FE",
+        "estado": "Reversível",
+        "selecionado": false
+      },
+      {
+        "id": "E2DC708AAF58C0C78EA1474C2347FA76360E2AFC7ACB0CE30C5BB0456AEF28A4",
+        "estado": "Bloqueado",
+        "selecionado": true
+      }
+    ],
+    "itens": [
+      {
+        "Id": "A68B5D61D61A312835312892C5C19ABCDD4C545B2E88D4E89C25E824B26038FE",
+        "Path": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+        "Name": "{23170F69-40C1-278A-1000-000100020000}",
+        "Eligible": true,
+        "Reason": ""
+      },
+      {
+        "Id": "E2DC708AAF58C0C78EA1474C2347FA76360E2AFC7ACB0CE30C5BB0456AEF28A4",
+        "Path": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+        "Name": "{23170F69-40C1-278A-1000-000100020000}",
+        "Eligible": false,
+        "Reason": "Acesso de escrita posterior ao reinício na chave Approved (Security 4663, registro 775)."
+      }
+    ],
+    "avisosInterface": [
+      "Selecione as linhas marcadas como Reversível na aba Antes e depois."
+    ],
+    "confirmacoes": 0,
+    "pedidoAPI": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+    "resultadoAPI": [
+      {
+        "Id": "E2DC708AAF58C0C78EA1474C2347FA76360E2AFC7ACB0CE30C5BB0456AEF28A4",
+        "Status": "Blocked",
+        "Message": "Acesso de escrita posterior ao reinício na chave Approved (Security 4663, registro 775)."
+      }
+    ],
+    "diarioAposInterface": {}
+  },
+  "aposPedido": {
+    "utc": "2026-11-29T09:54:25.5611158Z",
+    "32": {
+      "presente": true,
+      "win32": 0,
+      "tipo": 1,
+      "bytes": 44,
+      "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+      "texto": "7-Zip Shell Extension"
+    },
+    "64": {
+      "presente": true,
+      "win32": 0,
+      "tipo": 1,
+      "bytes": 44,
+      "sha256": "64C3D0CCABC6856250B6D23D71B0FD11BB272AFDA010B45DEE65EB1149C46085",
+      "texto": "7-Zip Shell Extension"
+    }
+  },
+  "auditoria": {
+    "boots": [
+      {
+        "tipo": 1100,
+        "registro": 582,
+        "utc": "2026-11-29T02:41:43.4359877Z"
+      },
+      {
+        "tipo": 4608,
+        "registro": 600,
+        "utc": "2026-11-29T09:50:48.0577624Z"
+      },
+      {
+        "tipo": 1100,
+        "registro": 779,
+        "utc": "2026-11-29T09:52:09.7015573Z"
+      },
+      {
+        "tipo": 4608,
+        "registro": 794,
+        "utc": "2026-11-29T09:52:19.7080936Z"
+      }
+    ],
+    "acessos": [
+      {
+        "tipo": 4663,
+        "registro": 775,
+        "utc": "2026-11-29T09:52:05.6272419Z",
+        "chave": "\\REGISTRY\\MACHINE\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+        "valor": null,
+        "acesso": "0x2",
+        "processo": 6752,
+        "executavel": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "handle": "0xaec"
+      }
+    ],
+    "marcadoresIntermediario": [],
+    "marcadoresAtual": [
+      {
+        "registro": 881,
+        "marcador": "Approved-BootReady-9347ad53b1a446c5bb9f9c0f8b71eb57"
+      },
+      {
+        "registro": 882,
+        "marcador": "Approved-BootReady-9347ad53b1a446c5bb9f9c0f8b71eb57"
+      }
+    ]
+  }
+}

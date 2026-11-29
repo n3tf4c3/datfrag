@@ -8,8 +8,9 @@ if (-not ('Estrato.Reversao.Native' -as [type])) {
         $compiler.TempFiles = New-Object CodeDom.Compiler.TempFileCollection($estratoTempCompiler.FullName, $false)
         [void]$compiler.ReferencedAssemblies.Add('System.dll')
         [void]$compiler.ReferencedAssemblies.Add('System.Core.dll')
+        [void]$compiler.ReferencedAssemblies.Add('System.Xml.dll')
         $codigo = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'EstadosNativos.cs'))
-        foreach ($parte in 'RegistroAuto.cs','ArquivosAuto.cs') {
+        foreach ($parte in 'RegistroAuto.cs','ArquivosAuto.cs','ApprovedTrace.cs','ApprovedBoot.cs') {
             $origem = Join-Path $PSScriptRoot $parte
             if ([IO.File]::Exists($origem)) { $codigo += [Environment]::NewLine + [IO.File]::ReadAllText($origem) }
         }
@@ -177,6 +178,7 @@ function Undo-EstratoChange {
             try { $lines = $reader.ReadToEnd().Split([char]10) } finally { $reader.Dispose() }
             $previous = @($lines | Where-Object { $_.Trim() -match ('^' + $id + '\s') } | Select-Object -Last 1)
             if ($previous.Count -and $previous[0] -match ' Applied\s*$') { return [pscustomobject]@{Id=$id;Status='AlreadyApplied';Message='Já revertido.'} }
+            if ($previous.Count -and $previous[0] -match ' AlreadyAbsent\s*$') { return [pscustomobject]@{Id=$id;Status='AlreadyApplied';Message='A ausência deste item já foi confirmada em uma limpeza anterior.'} }
             if ($previous.Count -and $previous[0] -match ' Pending\s*$') { throw 'A tentativa anterior foi interrompida. Confirme o estado antes de tentar novamente.' }
             $stream.Position=$stream.Length
             $writeJournal = {param($status)
@@ -189,9 +191,16 @@ function Undo-EstratoChange {
                 $fp=if($null -ne $Change.After){[string]$Change.After.Fingerprint}else{$null}
                 # Passing null to a .NET string parameter from PowerShell creates an empty string;
                 # the native layer treats both forms as "expected absent".
-                if ($isFile) { [Estrato.Reversao.Native]::UndoFile($Change.Path,$fp,$pre,($Change.Kind -eq 'Directory')) }
-                else { [Estrato.Reversao.Native]::UndoRegistry($Change.Path,$Change.Name,$fp,$pre,($Change.Kind -eq 'RegistryKey')) }
+                $applied=if ($isFile) { [Estrato.Reversao.Native]::UndoFile($Change.Path,$fp,$pre,($Change.Kind -eq 'Directory')) }
+                elseif ([Estrato.Reversao.Native]::IsApprovedExtensionList($Change.Path)) {
+                    if ($Change.Kind -ne 'RegistryValue' -or $Change.Action -ne 'Created') { throw 'A revisão de Approved exige um valor criado pela instalação.' }
+                    [Estrato.Reversao.Native]::UndoApproved($Change.Path,$Change.Name,$fp,$State.ApprovedMarker,[IO.Path]::GetDirectoryName($JournalPath))
+                } else { [Estrato.Reversao.Native]::UndoRegistry($Change.Path,$Change.Name,$fp,$pre,($Change.Kind -eq 'RegistryKey')) }
             } catch { & $writeJournal 'Blocked'; throw }
+            if(!$applied){
+                & $writeJournal 'AlreadyAbsent'
+                return [pscustomobject]@{Id=$id;Status='AlreadyAbsent';Message='O item criado pela instalação já estava ausente na conferência. Nenhuma alteração aplicada.'}
+            }
             & $writeJournal 'Applied'
         } finally {$stream.Dispose()}
         [pscustomobject]@{Id=$id;Status='Applied';Message='Alteração revertida.'}

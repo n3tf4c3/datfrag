@@ -1,8 +1,9 @@
 ﻿#requires -Version 5.1
 [CmdletBinding()]param(
-    [Parameter(Mandatory)][ValidateSet('Fixture','7zip')][string]$Caso,
+    [Parameter(Mandatory)][ValidateSet('Fixture','7zip','Falha')][string]$Caso,
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{32}$')][string]$Sessao,
-    [switch]$VolumeNTFSPara7Zip
+    [switch]$VolumeNTFSPara7Zip,
+    [switch]$AgendarFalha
 )
 $ErrorActionPreference='Stop'
 $enc=[Text.UTF8Encoding]::new($true)
@@ -40,18 +41,36 @@ function Indicadores($s) {
     Confere 'modoAutomatico' ($s.Modo -eq 'Automatico')
 }
 try {
-    if(-not [Security.Principal.WindowsIdentity]::GetCurrent().IsSystem -or
+    $identidade=[Security.Principal.WindowsIdentity]::GetCurrent()
+    if(($Caso -ne 'Falha' -and !$identidade.IsSystem) -or ($Caso -eq 'Falha' -and $PSScriptRoot -ne 'C:\Entradas') -or
        -not (Test-Path -LiteralPath (Join-Path $PSScriptRoot ('sandbox-registro-'+$Sessao))) -or
        -not (Test-Path (Join-Path $PSScriptRoot 'Automatico.Fixture.cs')) -or
        -not (Test-Path 'C:\Saidas') -or
        (Get-CimInstance Win32_ComputerSystem).Model -notmatch 'Virtual') { throw 'Este roteiro só executa no convidado isolado preparado pelo teste.' }
+    if($Caso -eq 'Falha'){
+        if($AgendarFalha){
+            if(!$identidade.IsSystem){throw 'A tarefa interativa precisa do agente do Sandbox.'}
+            $desktop=Get-CimInstance Win32_Process -Filter "Name='explorer.exe'" | Where-Object SessionId -gt 0 | Select-Object -First 1
+            $dono=Invoke-CimMethod -InputObject $desktop -MethodName GetOwner
+            $principal=New-ScheduledTaskPrincipal -UserId ($dono.Domain+'\'+$dono.User) -LogonType Interactive -RunLevel Highest
+            $acao=New-ScheduledTaskAction -Execute (Join-Path $PSHOME 'powershell.exe') -Argument ('-STA -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "'+$PSCommandPath+'" -Caso Falha -Sessao '+$Sessao)
+            $null=Register-ScheduledTask -TaskName ('DatFragFalha-'+$Sessao) -Action $acao -Principal $principal
+            Start-ScheduledTask -TaskName ('DatFragFalha-'+$Sessao)
+            return
+        }
+        if([Diagnostics.Process]::GetCurrentProcess().SessionId -le 0){throw 'O assistente precisa do desktop interativo da VM.'}
+        if(!([Security.Principal.WindowsPrincipal]::new($identidade)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){
+            [IO.File]::WriteAllText('C:\Saidas\desktop-pronto','Elevar a tarefa de teste.')
+            return
+        }
+    }
     $id=[guid]::NewGuid().ToString('N')
     $pasta=Join-Path ([IO.Path]::GetTempPath()) ('estrato-qa-'+$id)
     $null=New-Item -ItemType Directory -Path $pasta
     PrepararDisco $pasta
     $area=Join-Path 'R:\' ('estrato-qa-'+$id)
     $null=New-Item -ItemType Directory -Path $area
-    if($VolumeNTFSPara7Zip -and $Caso -eq '7zip'){
+    if(($VolumeNTFSPara7Zip -and $Caso -eq '7zip') -or $Caso -eq 'Falha'){
         $tmpNTFS=Join-Path $area 'temp'
         $null=New-Item -ItemType Directory -Path $tmpNTFS
         foreach($nomeVar in 'TEMP','TMP','SystemTemp'){[Environment]::SetEnvironmentVariable($nomeVar,$tmpNTFS,'Process')}
@@ -64,9 +83,27 @@ try {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Procmon64.exe') -Destination $pasta
     . (Join-Path $pasta 'instalador\Sessao.ps1')
     $comum=@{Procmon=(Join-Path $pasta 'Procmon64.exe');BackupDirectory=$backup;AcceptProcmonLicense=$true}
-    if($Caso -eq 'Fixture') {
+    if($Caso -in 'Fixture','Falha') {
         $chave='HKLM:\Software\EstratoQa'+$id
         $null=New-Item -Path $chave
+        [IO.File]::WriteAllText((Join-Path $area 'criado-pelo-teste.txt'),$id)
+        if($Caso -eq 'Falha'){
+            & "$PSHOME\powershell.exe" -NoProfile -NonInteractive -File (Join-Path $PSScriptRoot 'Falha.Motor.ps1') -SessaoSandbox $Sessao
+            $result.Motor=Get-Content 'C:\Saidas\Motor.json' -Raw -Encoding UTF8 | ConvertFrom-Json
+            & "$PSHOME\powershell.exe" -NoProfile -NonInteractive -File (Join-Path $PSScriptRoot 'Falha.Instalador.ps1') -Identificador $id -Papel preparar
+            if($LASTEXITCODE -ne 0){throw 'A preparação dos arquivos de teste falhou.'}
+            $brand=New-Item -ItemType Directory -Path (Join-Path $pasta 'docs\branding') -Force
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'datfrag.ico') -Destination $brand.FullName
+            foreach($etapa in 'Capturar','Limpar'){
+                & "$PSHOME\powershell.exe" -NoProfile -NonInteractive -STA -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'Falha.Convidado.ps1') -Etapa $etapa -Identificador $id -SessaoSandbox $Sessao
+                $registro=Get-Content -LiteralPath (Join-Path $pasta ($etapa+'.json')) -Raw -Encoding UTF8 | ConvertFrom-Json
+                $result[$etapa]=$registro
+                if($LASTEXITCODE -ne 0 -or !$registro.aprovado){throw ('Falha na etapa '+$etapa+': '+$registro.erro)}
+            }
+            $result.aprovado=[bool]$result.Motor.aprovado
+            [IO.File]::WriteAllText('C:\Saidas\Falha.json',($result|ConvertTo-Json -Depth 8),$enc)
+            if($result.aprovado){exit 0}else{exit 7}
+        }
         $k=[Microsoft.Win32.Registry]::LocalMachine.OpenSubKey(('Software\EstratoQa'+$id),$true)
         try {
             foreach($p in 'pai','filho') {
@@ -77,7 +114,6 @@ try {
                 $k.SetValue($n,51,[Microsoft.Win32.RegistryValueKind]::DWord)
             }
         }finally{$k.Dispose()}
-        [IO.File]::WriteAllText((Join-Path $area 'criado-pelo-teste.txt'),$id)
         $exe=Join-Path $pasta ('aplicativo-'+$id+'.exe')
         Add-Type -TypeDefinition ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Automatico.Fixture.cs'))) -OutputAssembly $exe -OutputType ConsoleApplication
         & $exe $id preparar
@@ -147,6 +183,7 @@ try {
         Confere 'executavelDescobertoNoDestino' ($observado.Count -eq 1 -and (Test-Path -LiteralPath $exe))
         $arquivos=@($s.Mudancas|Where-Object {$_.Eligible -and $_.Kind -eq 'File' -and $_.Action -eq 'Created' -and $_.Path -like ($alvo+'\*') -and $_.Path -notlike '*\History.txt'} | Sort-Object Path)
         $result.arquivosReversiveisNoDestino=@($s.Mudancas|Where-Object {$_.Eligible -and $_.Kind -eq 'File' -and $_.Path -like ($alvo+'\*')}).Count
+        $result.ioDoSistema=@($s.Atividade|Where-Object {$_.ioSistema -and $_.caminho.StartsWith($alvo+'\',[StringComparison]::OrdinalIgnoreCase)}|Select-Object caminho,ioSistema,conflito,motivo,observacao)
         if($VolumeNTFSPara7Zip){Confere 'arquivoComReversaoNoNTFS' ($arquivos.Count -gt 0)}
         $result.motivo7zExe=[string]$observado[0].motivo
         $result.escritores7zExe=@($observado[0].terceiros)

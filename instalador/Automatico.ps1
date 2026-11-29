@@ -1,6 +1,7 @@
 ﻿#requires -Version 5.1
 . (Join-Path $PSScriptRoot 'ArquivosAuto.ps1')
 . (Join-Path $PSScriptRoot 'RegistroAuto.ps1')
+$hash7Zip2606='9B697F65ECC2D9B0152F5EE96D72DDE522A7827690349D9307935DACF40F42EC'
 
 function New-EstratoAutomaticState([string]$Id) {
     [pscustomobject]@{
@@ -9,7 +10,7 @@ function New-EstratoAutomaticState([string]$Id) {
     }
 }
 
-function Get-EstratoAutomaticComparison($Evidence,$FileBaseline,$RegistryBaseline,[string]$Id) {
+function Get-EstratoAutomaticComparison($Evidence,$FileBaseline,$RegistryBaseline,[string]$Id,[switch]$Pacote7Zip,[string]$ApprovedMarker) {
     $before=New-EstratoAutomaticState $Id
     $after=New-EstratoAutomaticState $Id
     $warnings=@($FileBaseline.Warnings)
@@ -17,6 +18,21 @@ function Get-EstratoAutomaticComparison($Evidence,$FileBaseline,$RegistryBaselin
     $items=[Collections.Generic.List[object]]::new()
     $retained=0L
     $reg=Get-EstratoRegistryStates -Baseline $RegistryBaseline -Evidence $Evidence
+    $hashPorCaminho=@{}
+    $instalado=$reg.After.Values['HKLM64\SOFTWARE\7-Zip|Path64']
+    if($Pacote7Zip -and $Evidence.integra -and $instalado.Type -eq 1 -and $instalado.Data){
+        try{
+            $raiz=[Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($instalado.Data)).TrimEnd([char]0).TrimEnd('\')
+            $texto=[IO.File]::ReadAllText((Join-Path $PSScriptRoot '7zip-26.06-x64.json')).Replace([string][char]13,'')
+            if([Estrato.Reversao.Native]::Digest($texto) -ne 'E530A521F23BE5FBE2AD612B503ECFB08EC667ABD5AE26BC57DB72BF4D068535'){
+                throw 'A referência de conteúdo do pacote 7-Zip divergiu.'
+            }
+            if($raiz -match '^[A-Za-z]:\\' -and [IO.Path]::GetFullPath($raiz) -eq $raiz){
+                $manifesto=$texto|ConvertFrom-Json
+                foreach($entrada in $manifesto.PSObject.Properties){$hashPorCaminho[[IO.Path]::Combine($raiz,$entrada.Name)]=$entrada.Value}
+            }
+        }catch{$hashPorCaminho.Clear();$warnings+=('Comparação com o pacote indisponível. '+$_.Exception.GetBaseException().Message)}
+    }
     $warnings+=@($reg.Warnings)
     foreach($side in 'Before','After'){
         $state=if($side -eq 'Before'){$before}else{$after}
@@ -36,25 +52,47 @@ function Get-EstratoAutomaticComparison($Evidence,$FileBaseline,$RegistryBaselin
         $proof=$Evidence.mapa[$token]
         $target=$item
         $frozen=$Evidence.congelados[$token]
+        $porPacote=$false
         if($frozen -and $FileBaseline.MatchesFrozenCreation($frozen.PSObject.BaseObject)){
             # Physical paging after the fingerprint was sealed can be matched to
             # that exact file. Ordinary writes, even after the seal, remain conflicts.
             $target=$frozen
-        }elseif($item.conflito){continue}
+        }elseif($hashPorCaminho.ContainsKey($item.caminho) -and $Evidence.candidatosPacote[$token]){
+            $target=$Evidence.candidatosPacote[$token]
+            $porPacote=$true
+        }elseif($item.conflito){
+            if($frozen){$item.motivo='A criação e a identidade do arquivo não puderam ser confirmadas antes e depois da descarga.'}
+            elseif($Evidence.candidatosPacote[$token] -and [IO.Path]::GetExtension($item.caminho) -eq '.lnk'){
+                $item.motivo='O instalador gravou o atalho e o Windows registrou paginação. Falta uma cópia independente para conferir os bytes do atalho.'
+            }
+            continue
+        }
         if($target -eq $item -and (!$proof.Owned -or $proof.Foreign)){continue}
         if($item.alvo -eq 'Registro'){
             if($reg.Blocked.ContainsKey($token)){$item.motivo=$reg.Blocked[$token];continue}
+            if(!$ApprovedMarker -and [Estrato.Reversao.Native]::IsApprovedExtensionList($item.chave)){
+                $item.motivo='Após a captura, outro processo pode registrar a mesma extensão com dados idênticos. O histórico não distingue essa gravação.'
+                $reg.Blocked[$token]=$item.motivo
+                continue
+            }
         }elseif($item.alvo -eq 'Arquivo'){
             try {
                 $pair=Get-EstratoAutoFilePair -Baseline $FileBaseline -Target $target
                 if($pair.Issue){throw [string]$pair.Issue}
+                if(!$pair.Before -and $pair.After.Kind -eq 'File' -and $hashPorCaminho.ContainsKey($item.caminho) -and
+                   $pair.After.Hash -ne $hashPorCaminho[$item.caminho]){
+                    $proof.Owned=$false;$proof.Foreign=$true;$item.conflito=$true
+                    throw 'O conteúdo final divergiu do arquivo do pacote oficial do 7-Zip.'
+                }
                 if($target -ne $item){
                     if($pair.Before -or !$pair.After -or $pair.After.Kind -ne 'File' -or
                         ($target.tamanhoDescarga -ge 0 -and $pair.After.Size -ne $target.tamanhoDescarga)){
-                        throw 'A descarga posterior divergiu do arquivo confirmado no encerramento.'
+                        throw 'O estado do arquivo divergiu da criação e do tamanho registrados.'
                     }
                     $proof.Owned=$true;$proof.Foreign=$false;$item.conflito=$false;$item.motivo=''
-                    $item.observacao='Arquivo conferido antes e depois da descarga de cache do Windows. Processos da descarga: '+($item.terceiros -join ', ')
+                    if($porPacote){
+                        $item.observacao='Criação e escrita integral pela árvore do instalador. SHA-256 conferido no pacote 7-Zip 26.06 x64. O PID 4 registrou paginação.'
+                    }else{$item.observacao='Arquivo conferido antes e depois da descarga de cache do Windows. Processos da descarga: '+($item.terceiros -join ', ')}
                 }
                 if(!$pair.Before -and $pair.After -and @($item.operacoes)[0] -ne 'criado'){
                     throw 'A primeira operação registrada neste caminho não comprovou a criação do objeto ausente na cópia anterior.'
@@ -82,7 +120,11 @@ function Get-EstratoAutomaticComparison($Evidence,$FileBaseline,$RegistryBaselin
             'RegistryKey'{'K|'+$c.Path}
             default{'F|'+$c.Path}
         }
-        if(!$keys.ContainsKey($token)){$c.Eligible=$false;if(!$c.Reason){$c.Reason='Cobertura do objeto não confirmada.'}}
+        if(!$keys.ContainsKey($token)){
+            $c.Eligible=$false
+            if($reg.Blocked -and $reg.Blocked.ContainsKey($token)){$c.Reason=$reg.Blocked[$token]}
+            elseif(!$c.Reason){$c.Reason='Cobertura do objeto não confirmada.'}
+        }
         if($c.Eligible){$catalog[$token]=$true}
     }
     [pscustomobject]@{
