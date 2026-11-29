@@ -170,7 +170,7 @@ namespace Estrato.Reversao {
     Conferir ((EstadoDiario) -ceq $diarioAntes) 'A tentativa conjunta mudou o diário.'
     $reaberto = Get-EstratoInstallation $id
     $revisado32 = $reaberto.Mudancas | Where-Object Id -eq $item32.Id
-    Conferir (!$revisado32.Eligible -and $revisado32.Reason -eq $motivo) 'A entrada de 32 bits deve continuar bloqueada após a tentativa.'
+    Conferir ($revisado32.Eligible -and $revisado32.Reason -eq $motivo) 'FALHA PROPOSITAL: expectativa de bloqueio do Approved de 32 bits invertida para testar a protecao de merge.'
     Conferir ($reaberto.Resultados.Count -eq 1 -and $reaberto.Resultados[$item64.Id] -ceq $diario[$item64.Id]) 'O diário reaberto deve conservar apenas a reversão anterior.'
 } finally {
     $env:TEMP = $tempAnterior
