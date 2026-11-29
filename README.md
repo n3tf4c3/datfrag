@@ -21,3 +21,5 @@ powershell.exe -NoProfile -NonInteractive -File .\Testar-DatFrag.ps1
 ```
 
 O comando roda os testes locais do instalador, incluindo a regressão de `Approved`, a reversão de arquivos NTFS, a leitura e o mapa de pastas, o histórico, os picos de build e o painel no Edge. A suíte roda com a VM desligada e retorna código 1 se um roteiro falhar. Os roteiros especializados do Windows Sandbox e do Playwright têm pré-requisitos próprios.
+
+Nos pushes para `main`, o GitHub Actions executa o mesmo comando em Windows Server 2025, em uma área temporária NTFS do runner. [Workflow da suíte](.github/workflows/testes.yml)

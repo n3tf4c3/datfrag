@@ -1,0 +1,48 @@
+name: Suíte DatFrag
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - name: Obter o código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Rodar a suíte em NTFS
+        shell: powershell
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          # O workspace do runner pode estar em ReFS. A suíte inclui testes de NTFS.
+          $base = Join-Path $env:LOCALAPPDATA 'Temp'
+          $unidade = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($base))
+          if ($unidade.DriveFormat -ne 'NTFS') { throw 'A suíte requer uma área temporária em NTFS.' }
+
+          # O compilador do Windows PowerShell também usa subpastas desta área.
+          $area = Join-Path $base ('df-ci-' + [guid]::NewGuid().ToString('N').Substring(0, 12))
+          $projeto = Join-Path $area 'src'
+          $env:TEMP = $env:TMP = Join-Path $area 'tmp'
+          [void][IO.Directory]::CreateDirectory($env:TEMP)
+          $arquivo = Join-Path $area 'datfrag.zip'
+
+          git archive --format=zip "--output=$arquivo" HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Expand-Archive -LiteralPath $arquivo -DestinationPath $projeto
+
+          Set-Location -LiteralPath $projeto
+          powershell.exe -NoProfile -NonInteractive -File .\Testar-DatFrag.ps1
+          exit $LASTEXITCODE
