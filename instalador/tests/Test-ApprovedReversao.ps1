@@ -6,7 +6,9 @@ if ('Estrato.Reversao.Native' -as [type]) {
 }
 $produto = Split-Path -Parent $PSScriptRoot
 $id = [guid]::NewGuid().ToString('N')
-$area = [IO.Directory]::CreateDirectory((Join-Path ([IO.Path]::GetTempPath()) ('datfrag-teste-approved-' + [guid]::NewGuid().ToString('N'))))
+$baseTemp = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
+$nomeDaArea = 'datfrag-teste-approved-' + [guid]::NewGuid().ToString('N')
+$area = [IO.Directory]::CreateDirectory((Join-Path $baseTemp $nomeDaArea))
 $tempAnterior = $env:TEMP
 $tmpAnterior = $env:TMP
 try {
@@ -170,10 +172,29 @@ namespace Estrato.Reversao {
     $revisado32 = $reaberto.Mudancas | Where-Object Id -eq $item32.Id
     Conferir (!$revisado32.Eligible -and $revisado32.Reason -eq $motivo) 'A entrada de 32 bits deve continuar bloqueada após a tentativa.'
     Conferir ($reaberto.Resultados.Count -eq 1 -and $reaberto.Resultados[$item64.Id] -ceq $diario[$item64.Id]) 'O diário reaberto deve conservar apenas a reversão anterior.'
-    'PASS: seleção conjunta de Approved, 32 bits bloqueado, 64 bits ausente e uma única reversão no diário.'
 } finally {
     $env:TEMP = $tempAnterior
     $env:TMP = $tmpAnterior
-    [IO.File]::Delete((Join-Path $area.FullName ($id + '.dpapi')))
-    $area.Delete($false)
+    $real = Get-Item -LiteralPath $area.FullName -Force
+    if ($real.FullName -ne (Join-Path $baseTemp $nomeDaArea) -or !$real.PSIsContainer -or
+        $real.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) {
+        throw 'Área temporária inesperada na limpeza do teste de Approved.'
+    }
+    # Limpa também arquivos auxiliares deixados na área privada do teste.
+    $pastas = [Collections.Generic.List[IO.DirectoryInfo]]::new()
+    $arquivos = [Collections.Generic.List[IO.FileInfo]]::new()
+    $pastas.Add($real)
+    for ($i = 0; $i -lt $pastas.Count; $i++) {
+        foreach ($entrada in $pastas[$i].GetFileSystemInfos()) {
+            if (!$entrada.FullName.StartsWith($real.FullName+'\',[StringComparison]::OrdinalIgnoreCase) -or
+                $entrada.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) {
+                throw 'Entrada inesperada na área temporária do teste de Approved.'
+            }
+            if ($entrada -is [IO.DirectoryInfo]) { $pastas.Add($entrada) }
+            else { $arquivos.Add($entrada) }
+        }
+    }
+    foreach ($arquivo in $arquivos) { $arquivo.Delete() }
+    for ($i = $pastas.Count - 1; $i -ge 0; $i--) { $pastas[$i].Delete($false) }
 }
+'PASS: seleção conjunta de Approved, 32 bits bloqueado, 64 bits ausente e uma única reversão no diário.'
