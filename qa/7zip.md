@@ -37,6 +37,13 @@ Antes e depois das tentativas, o valor regravado de 32 bits manteve o tipo `REG_
 
 A regressão automatizada executa o código de seleção, revisão e reversão com Registro e auditoria simulados e um cofre DPAPI temporário. Ela faz parte da suíte local, que roda com a VM desligada. [Comando da suíte](../README.md#suíte-local-de-testes) · [Teste de regressão](../instalador/tests/Test-ApprovedReversao.ps1)
 
+## Validação da proteção da `main` no GitHub
+
+Em 29 de novembro de 2026, verificamos a exigência de pull request e do check `testes` na `main`. A regra estava ativa e sem exceções de bypass. [Regra da `main`](https://github.com/n3tf4c3/datfrag/rules/28352446)
+
+- **Falha proposital no Approved.** O PR #2 inverteu a asserção final de bloqueio do Approved de 32 bits. A suíte rodou os 11 roteiros no Windows hospedado do GitHub Actions, sem a VM local. Dez passaram e só `Test-ApprovedReversao.ps1` falhou. O check obrigatório `testes` ficou em `FAILURE` e o GitHub marcou o merge como `BLOCKED`. O PR foi fechado sem merge e a branch de teste foi apagada. [PR #2](https://github.com/n3tf4c3/datfrag/pull/2) · [Log da execução](https://github.com/n3tf4c3/datfrag/actions/runs/46309886327)
+- **Push direto por administrador.** A conta administradora `n3tf4c3` tentou enviar um commit vazio em um push atômico preparado para ser cancelado por inteiro. O GitHub recusou a atualização com `GH013` e registrou a exigência de pull request e do check `testes`. A `main` local e remota manteve o commit `5938bcf`. [Registro da recusa no GitHub](https://api.github.com/repos/n3tf4c3/datfrag/rulesets/rule-suites/5442842417)
+
 ## Reversão de Approved sem ETW e sem escrita no boot intermediário
 
 O DatFrag monitorou uma nova instalação do 7-Zip 26.06 na sessão `fa87013dfb55452e86f935eed2d93ee5` da mesma VM Windows Server 2025 Evaluation. Os registros de inicialização do Sistema foram 244, 536 e 731. As três sessões ETW de `Approved` do DatFrag ficaram ausentes no boot intermediário. A tarefa de coleta foi reabilitada para o segundo reinício e o rastreador estava ativo antes da primeira reabertura do histórico.
