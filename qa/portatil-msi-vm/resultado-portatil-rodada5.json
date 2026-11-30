@@ -1,0 +1,57 @@
+{
+    "cenario":  "Portatil",
+    "etapa":  "diagnostico: saiu=False forcado=True filhos=0",
+    "erro":  "The input document has exceeded a limit set by MaxCharactersInDocument.",
+    "linha":  237,
+    "janela":  {
+                   "pid":  2668,
+                   "titulo":  "Autoruns",
+                   "statusInicial":  null,
+                   "statusFinal":  null,
+                   "wmClose":  true,
+                   "saiuAoFechar":  false,
+                   "encerradoAForca":  true,
+                   "filhosRestantes":  [
+
+                                       ]
+               },
+    "posCaptura":  {
+                       "hora":  "14:04:26",
+                       "sobras":  [
+
+                                  ],
+                       "procmonRestante":  [
+
+                                           ],
+                       "trace":  {
+                                     "estrato-sessao-e196334b43e34c66ba68a021da152701\\eventos.pml":  {
+                                                                                                          "maxBytes":  5100273664,
+                                                                                                          "primeiro":  "13:53:30",
+                                                                                                          "ultimo":  "14:04:25"
+                                                                                                      },
+                                     "estrato-sessao-e196334b43e34c66ba68a021da152701\\eventos.xml":  {
+                                                                                                          "maxBytes":  8708115645,
+                                                                                                          "primeiro":  "13:58:48",
+                                                                                                          "ultimo":  "14:04:25"
+                                                                                                      },
+                                     "estrato-sessao-e196334b43e34c66ba68a021da152701\\eventos-1.pml":  {
+                                                                                                            "maxBytes":  5368709120,
+                                                                                                            "primeiro":  "13:55:20",
+                                                                                                            "ultimo":  "14:04:25"
+                                                                                                        },
+                                     "estrato-sessao-e196334b43e34c66ba68a021da152701\\eventos-2.pml":  {
+                                                                                                            "maxBytes":  1610612736,
+                                                                                                            "primeiro":  "13:56:47",
+                                                                                                            "ultimo":  "14:04:25"
+                                                                                                        },
+                                     "procmon 13:53:15":  0,
+                                     "procmon 13:53:30":  1,
+                                     "procmon 13:57:23":  2,
+                                     "procmon 13:57:50":  1,
+                                     "procmon 14:03:55":  0
+                                 },
+                       "avisos":  [
+
+                                  ]
+                   }
+}

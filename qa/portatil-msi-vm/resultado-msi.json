@@ -1,0 +1,302 @@
+{
+    "cenario":  "MSI",
+    "id":  "4f70bed1f4f94786ae5ba6ad5670d725",
+    "instalador":  "7z2606-x64.msi",
+    "sha256":  "6DC822569E777D9A3ECD5FFCBC22B55600AF87E6C5D9810A64E8566CF5A4AF9F",
+    "integra":  true,
+    "saida":  0,
+    "cobertura":  "VSS",
+    "volumesVSS":  [
+                       "C:\\"
+                   ],
+    "avisos":  [
+                   "Ações executadas por um serviço MSI preexistente podem ficar sem vínculo com a árvore iniciada."
+               ],
+    "processos":  [
+                      {
+                          "indice":  311,
+                          "pid":  3556,
+                          "indicePai":  173,
+                          "pidPai":  6576,
+                          "inicioFileTime":  134405348939452213,
+                          "fimFileTime":  134405348980480534,
+                          "nome":  "msiexec.exe",
+                          "imagem":  "C:\\WINDOWS\\System32\\msiexec.exe",
+                          "usuario":  "DF-PORTMSI-QA\\Administrator",
+                          "bits":  "1",
+                          "exitStatus":  "0",
+                          "peakWorkingSet":  "19,603,456",
+                          "peakPrivateBytes":  "6,811,648"
+                      }
+                  ],
+    "pidColetor":  6576,
+    "pidTerceiro":  6124,
+    "janela":  {
+
+               },
+    "antes":  {
+                  "pasta":  false,
+                  "arquivos":  0,
+                  "vizinho":  {
+
+                              },
+                  "codigoProduto":  {
+
+                                    },
+                  "estadoWindowsInstaller":  null,
+                  "desinstalacao":  null,
+                  "software7Zip":  {
+                                       "presente":  false
+                                   },
+                  "clsid":  {
+                                "presente":  false
+                            },
+                  "menuContexto":  {
+                                       "presente":  false
+                                   },
+                  "appPaths":  {
+                                   "presente":  false
+                               },
+                  "approved64":  false,
+                  "approved32":  false,
+                  "atalhos":  [
+
+                              ],
+                  "cacheInstaller":  [
+
+                                     ]
+              },
+    "instalado":  {
+                      "pasta":  true,
+                      "arquivos":  107,
+                      "vizinho":  "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+                      "codigoProduto":  "{23170F69-40C1-2702-2606-000001000000}",
+                      "estadoWindowsInstaller":  5,
+                      "desinstalacao":  {
+                                            "presente":  true,
+                                            "valores":  {
+                                                            "AuthorizedCDFPrefix":  "",
+                                                            "Comments":  "",
+                                                            "Contact":  "",
+                                                            "DisplayName":  "7-Zip 26.06 (x64 edition)",
+                                                            "DisplayVersion":  "26.06.00.0",
+                                                            "EstimatedSize":  "5947",
+                                                            "HelpLink":  "http://www.7-zip.org/support.html",
+                                                            "HelpTelephone":  "",
+                                                            "InstallDate":  "20261130",
+                                                            "InstallLocation":  "",
+                                                            "InstallSource":  "C:\\Users\\Administrator\\AppData\\Local\\Temp\\datfrag-portmsi-3bf8f88b7e3945a2aad91e118dd4e944\\",
+                                                            "Language":  "1033",
+                                                            "ModifyPath":  "MsiExec.exe /I{23170F69-40C1-2702-2606-000001000000}",
+                                                            "Publisher":  "Igor Pavlov",
+                                                            "Readme":  "",
+                                                            "Size":  "",
+                                                            "UninstallString":  "MsiExec.exe /I{23170F69-40C1-2702-2606-000001000000}",
+                                                            "URLInfoAbout":  "http://www.7-zip.org/",
+                                                            "URLUpdateInfo":  "http://www.7-zip.org/download.html",
+                                                            "Version":  "436600832",
+                                                            "VersionMajor":  "26",
+                                                            "VersionMinor":  "6",
+                                                            "WindowsInstaller":  "1"
+                                                        },
+                                            "subchaves":  [
+
+                                                          ]
+                                        },
+                      "software7Zip":  {
+                                           "presente":  true,
+                                           "valores":  {
+                                                           "Path":  "C:\\Program Files\\7-Zip\\",
+                                                           "Path64":  "C:\\Program Files\\7-Zip\\"
+                                                       },
+                                           "subchaves":  [
+
+                                                         ]
+                                       },
+                      "clsid":  {
+                                    "presente":  true,
+                                    "valores":  {
+
+                                                },
+                                    "subchaves":  [
+                                                      "InprocServer32"
+                                                  ]
+                                },
+                      "menuContexto":  {
+                                           "presente":  true,
+                                           "valores":  {
+                                                           "(padrÃ£o)":  "{23170F69-40C1-278A-1000-000100020000}"
+                                                       },
+                                           "subchaves":  [
+
+                                                         ]
+                                       },
+                      "appPaths":  {
+                                       "presente":  true,
+                                       "valores":  {
+                                                       "(padrÃ£o)":  "C:\\Program Files\\7-Zip\\7zFM.exe",
+                                                       "Path":  "C:\\Program Files\\7-Zip\\"
+                                                   },
+                                       "subchaves":  [
+
+                                                     ]
+                                   },
+                      "approved64":  true,
+                      "approved32":  false,
+                      "atalhos":  [
+                                      "7-Zip File Manager.lnk",
+                                      "7-Zip Help.lnk"
+                                  ],
+                      "cacheInstaller":  [
+                                             "4ad27.msi"
+                                         ]
+                  },
+    "resumo":  {
+                   "total":  0,
+                   "elegiveis":  0,
+                   "grupos":  [
+
+                              ],
+                   "motivosDeBloqueio":  [
+
+                                         ],
+                   "itens":  [
+
+                             ]
+               },
+    "codigoReabrir":  0,
+    "historico":  {
+                      "pid":  5576,
+                      "integra":  true,
+                      "erro":  null,
+                      "contagem":  [
+
+                                   ],
+                      "naoBloqueados":  [
+
+                                        ],
+                      "bloqueadosNoClique":  [
+
+                                             ],
+                      "diario":  {
+
+                                 }
+                  },
+    "depois":  {
+                   "pasta":  true,
+                   "arquivos":  107,
+                   "vizinho":  "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+                   "codigoProduto":  "{23170F69-40C1-2702-2606-000001000000}",
+                   "estadoWindowsInstaller":  5,
+                   "desinstalacao":  {
+                                         "presente":  true,
+                                         "valores":  {
+                                                         "AuthorizedCDFPrefix":  "",
+                                                         "Comments":  "",
+                                                         "Contact":  "",
+                                                         "DisplayName":  "7-Zip 26.06 (x64 edition)",
+                                                         "DisplayVersion":  "26.06.00.0",
+                                                         "EstimatedSize":  "5947",
+                                                         "HelpLink":  "http://www.7-zip.org/support.html",
+                                                         "HelpTelephone":  "",
+                                                         "InstallDate":  "20261130",
+                                                         "InstallLocation":  "",
+                                                         "InstallSource":  "C:\\Users\\Administrator\\AppData\\Local\\Temp\\datfrag-portmsi-3bf8f88b7e3945a2aad91e118dd4e944\\",
+                                                         "Language":  "1033",
+                                                         "ModifyPath":  "MsiExec.exe /I{23170F69-40C1-2702-2606-000001000000}",
+                                                         "Publisher":  "Igor Pavlov",
+                                                         "Readme":  "",
+                                                         "Size":  "",
+                                                         "UninstallString":  "MsiExec.exe /I{23170F69-40C1-2702-2606-000001000000}",
+                                                         "URLInfoAbout":  "http://www.7-zip.org/",
+                                                         "URLUpdateInfo":  "http://www.7-zip.org/download.html",
+                                                         "Version":  "436600832",
+                                                         "VersionMajor":  "26",
+                                                         "VersionMinor":  "6",
+                                                         "WindowsInstaller":  "1"
+                                                     },
+                                         "subchaves":  [
+
+                                                       ]
+                                     },
+                   "software7Zip":  {
+                                        "presente":  true,
+                                        "valores":  {
+                                                        "Path":  "C:\\Program Files\\7-Zip\\",
+                                                        "Path64":  "C:\\Program Files\\7-Zip\\"
+                                                    },
+                                        "subchaves":  [
+
+                                                      ]
+                                    },
+                   "clsid":  {
+                                 "presente":  true,
+                                 "valores":  {
+
+                                             },
+                                 "subchaves":  [
+                                                   "InprocServer32"
+                                               ]
+                             },
+                   "menuContexto":  {
+                                        "presente":  true,
+                                        "valores":  {
+                                                        "(padrÃ£o)":  "{23170F69-40C1-278A-1000-000100020000}"
+                                                    },
+                                        "subchaves":  [
+
+                                                      ]
+                                    },
+                   "appPaths":  {
+                                    "presente":  true,
+                                    "valores":  {
+                                                    "(padrÃ£o)":  "C:\\Program Files\\7-Zip\\7zFM.exe",
+                                                    "Path":  "C:\\Program Files\\7-Zip\\"
+                                                },
+                                    "subchaves":  [
+
+                                                  ]
+                                },
+                   "approved64":  true,
+                   "approved32":  false,
+                   "atalhos":  [
+                                   "7-Zip File Manager.lnk",
+                                   "7-Zip Help.lnk"
+                               ],
+                   "cacheInstaller":  [
+                                          "4ad27.msi"
+                                      ]
+               },
+    "vizinhoPreservado":  true,
+    "desinstaladorWindows":  0,
+    "aposDesinstalador":  {
+                              "pasta":  true,
+                              "arquivos":  1,
+                              "vizinho":  "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+                              "codigoProduto":  {
+
+                                                },
+                              "estadoWindowsInstaller":  null,
+                              "desinstalacao":  null,
+                              "software7Zip":  {
+                                                   "presente":  false
+                                               },
+                              "clsid":  {
+                                            "presente":  false
+                                        },
+                              "menuContexto":  {
+                                                   "presente":  false
+                                               },
+                              "appPaths":  {
+                                               "presente":  false
+                                           },
+                              "approved64":  false,
+                              "approved32":  false,
+                              "atalhos":  [
+
+                                          ],
+                              "cacheInstaller":  [
+
+                                                 ]
+                          }
+}
