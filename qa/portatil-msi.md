@@ -55,7 +55,7 @@ O erro original não foi preservado. A causa por tempo esgotado é a leitura mai
 
 ## Autoruns portátil depois da correção da conversão
 
-A correção está na branch `claude/conversao-procmon-limpeza`, ainda sem commit. A rodada usou a correção sobre `8610935`; depois, a branch passou a partir de `4ba39f3`, que inclui o PR #6. Ela faz quatro coisas:
+A correção entra na `main` junto com este relatório. A rodada usou a correção sobre `8610935`; depois, ela foi levada para cima de `4ba39f3`, que inclui o PR #6. Ela faz quatro coisas:
 
 - O conversor é encerrado quando o tempo esgota.
 - O limite da conversão é de 240 segundos mais 1 segundo por MiB do PML, com teto de 2 horas.
