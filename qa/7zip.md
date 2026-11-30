@@ -219,6 +219,29 @@ Na rodada `intacto` da instalação real do 7-Zip, os dois atalhos conservaram o
 
 Em uma chave temporária exclusiva, outro processo regravou um valor com o mesmo tipo e os mesmos dados. Tanto a impressão digital usada pelo DatFrag quanto o horário da última escrita da chave ficaram iguais. Uma escrita posterior só no vizinho mudou o horário da chave e manteve a impressão digital do valor alvo. A reversão da prova foi executada apenas nos arquivos temporários. Para ampliar a cobertura, a captura precisa de uma referência independente que vincule os bytes do atalho à escrita do instalador. No Registro, precisa comprovar a chave física, o nome exato do valor e as gravações posteriores à captura.
 
+### Captura dos atalhos antes da paginação
+
+Em 30 de novembro de 2026, o DatFrag instalou o 7-Zip 26.06 x64 em modo silencioso numa VM nova de Windows Server 2025 Standard Evaluation, no VMware Workstation 26.0.0. A sessão `fd23e6d887c5487b833603b2d5f26c6c` ficou íntegra, com cobertura VSS e saída zero do instalador. Os atalhos do menu Iniciar comum estavam ausentes antes da instalação.
+
+O Process Monitor registrou, para cada atalho, a escrita integral pelo instalador, a sonda do DatFrag e, depois dela, a paginação e o ajuste de fim de arquivo pelo PID 4. A identidade e o SHA-256 lidos antes da paginação coincidiram com o estado final. Outro processo reabriu a sessão salva e selecionou apenas os dois atalhos.
+
+| Atalho | Depois de instalar | Resultado pelo histórico | Depois de desfazer |
+| --- | --- | --- | --- |
+| `7-Zip File Manager.lnk` | 1.581 bytes, SHA-256 iniciado por `775DA9EA` | `Applied` | Ausente |
+| `7-Zip Help.lnk` | 1.586 bytes, SHA-256 iniciado por `7CE34B14` | `Applied` | Ausente |
+
+O diário da sessão reaberta registrou as duas reversões.
+
+Em outra VM limpa, a sessão íntegra `1dc85fb13b644f139a87cb7b93e6473f` registrou uma janela diferente. O DatFrag coletou as duas amostras. O rastreamento deixou ambos fora da seleção por faltar a comprovação de que os bytes foram lidos antes da paginação. Após a captura, outro PowerShell regravou o gerenciador com os mesmos bytes e restaurou `LastWrite`, editou a descrição da ajuda e criou um arquivo vizinho.
+
+| Arquivo | Após a instalação | Após a intervenção | Após reabrir o histórico |
+| --- | --- | --- | --- |
+| `7-Zip File Manager.lnk` | 1.591 bytes, SHA-256 iniciado por `C9C026FE` | Mesmo SHA-256 e `LastWrite`, novo `ChangeTime` | Presente, mesmas medições da intervenção |
+| `7-Zip Help.lnk` | 1.596 bytes, SHA-256 iniciado por `9C14C367` | 1.680 bytes, SHA-256 iniciado por `65C02814` | Presente, mesmas medições da intervenção |
+| `datfrag-qa-vizinho.txt` | Ausente | Criado, SHA-256 iniciado por `9327CD74` | Presente com o mesmo SHA-256 |
+
+A segunda sessão reaberta tinha zero atalhos selecionáveis e zero reversões. Ela verificou a preservação quando falta a amostra antecipada. O bloqueio de um atalho elegível regravado está coberto pela prova controlada acima.
+
 ## Reversão conjunta de arquivos e Registro no Windows Server 2025 Evaluation
 
 No assistente do DatFrag, o teste escolheu o EXE oficial do 7-Zip 26.06 x64 e acionou **Monitorar e instalar**. A pasta de destino era nova. O instalador gráfico saiu com código 0. A sessão íntegra `0d94cddbae884284b0cc56eabc879517` registrou 264 itens observados e 124 diferenças confirmadas. Depois de fechar o assistente inicial, outro processo reabriu o histórico. Uma única confirmação de **Desfazer selecionados** aplicou o lote de 104 arquivos, 16 valores e quatro chaves. O diário registrou **119 reversões e cinco bloqueios**.
