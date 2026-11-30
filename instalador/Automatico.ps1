@@ -10,7 +10,7 @@ function New-EstratoAutomaticState([string]$Id) {
     }
 }
 
-function Get-EstratoAutomaticComparison($Evidence,$FileBaseline,$RegistryBaseline,[string]$Id,[switch]$Pacote7Zip,[string]$ApprovedMarker) {
+function Get-EstratoAutomaticComparison($Evidence,$FileBaseline,$RegistryBaseline,[string]$Id,[switch]$Pacote7Zip,[string]$ApprovedMarker,$Atalhos) {
     $before=New-EstratoAutomaticState $Id
     $after=New-EstratoAutomaticState $Id
     $warnings=@($FileBaseline.Warnings)
@@ -52,18 +52,23 @@ function Get-EstratoAutomaticComparison($Evidence,$FileBaseline,$RegistryBaselin
         $proof=$Evidence.mapa[$token]
         $target=$item
         $frozen=$Evidence.congelados[$token]
+        $candidato=$Evidence.candidatosPacote[$token]
         $porPacote=$false
+        $porAtalho=$false
         if($frozen -and $FileBaseline.MatchesFrozenCreation($frozen.PSObject.BaseObject)){
             # Physical paging after the fingerprint was sealed can be matched to
             # that exact file. Ordinary writes, even after the seal, remain conflicts.
             $target=$frozen
-        }elseif($hashPorCaminho.ContainsKey($item.caminho) -and $Evidence.candidatosPacote[$token]){
-            $target=$Evidence.candidatosPacote[$token]
+        }elseif($hashPorCaminho.ContainsKey($item.caminho) -and $candidato){
+            $target=$candidato
             $porPacote=$true
+        }elseif($Pacote7Zip -and $Atalhos -and $candidato -and $candidato.amostraAntesDaPaginacao){
+            $target=$candidato
+            $porAtalho=$true
         }elseif($item.conflito){
             if($frozen){$item.motivo='A criação e a identidade do arquivo não puderam ser confirmadas antes e depois da descarga.'}
-            elseif($Evidence.candidatosPacote[$token] -and [IO.Path]::GetExtension($item.caminho) -eq '.lnk'){
-                $item.motivo='O instalador gravou o atalho e o Windows registrou paginação. Falta uma cópia independente para conferir os bytes do atalho.'
+            elseif($candidato -and [IO.Path]::GetExtension($item.caminho) -eq '.lnk'){
+                $item.motivo='O instalador gravou o atalho e o Windows registrou paginação. Falta uma amostra independente dos bytes antes da paginação.'
             }
             continue
         }
@@ -89,9 +94,14 @@ function Get-EstratoAutomaticComparison($Evidence,$FileBaseline,$RegistryBaselin
                         ($target.tamanhoDescarga -ge 0 -and $pair.After.Size -ne $target.tamanhoDescarga)){
                         throw 'O estado do arquivo divergiu da criação e do tamanho registrados.'
                     }
+                    if($porAtalho -and !$Atalhos.Matches($pair.After)){
+                        throw 'A identidade ou os bytes do atalho divergem da amostra anterior à paginação.'
+                    }
                     $proof.Owned=$true;$proof.Foreign=$false;$item.conflito=$false;$item.motivo=''
                     if($porPacote){
                         $item.observacao='Criação e escrita integral pela árvore do instalador. SHA-256 conferido no pacote 7-Zip 26.06 x64. O PID 4 registrou paginação.'
+                    }elseif($porAtalho){
+                        $item.observacao='Criação e escrita integral pela árvore do instalador. Identidade e SHA-256 conferidos com a amostra anterior à paginação do PID 4.'
                     }else{$item.observacao='Arquivo conferido antes e depois da descarga de cache do Windows. Processos da descarga: '+($item.terceiros -join ', ')}
                 }
                 if(!$pair.Before -and $pair.After -and @($item.operacoes)[0] -ne 'criado'){

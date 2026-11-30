@@ -131,7 +131,7 @@ namespace Estrato.Reversao {
             }
             public void Dispose(){foreach(var h in handles)h.Dispose();}
         }
-        static Item FileItem(SafeFileHandle h,string path,bool keep,string frozenNtName=null,uint? originalVolume=null,bool automatic=false){
+        static Item FileItem(SafeFileHandle h,string path,bool keep,string frozenNtName=null,uint? originalVolume=null,bool automatic=false,long maxSize=Int64.MaxValue){
             if(frozenNtName==null)CheckPath(h,path);else CheckFrozenName(h,frozenNtName);
             ByHandle s;Check(GetFileInformationByHandle(h,out s));bool dir=(s.attrs&16)!=0;
             var supported = FileAttributes.Normal | FileAttributes.Archive | FileAttributes.Directory;
@@ -142,6 +142,7 @@ namespace Estrato.Reversao {
             if(dir)CheckCase(h);
             Extra(h,dir);
             long length=((long)s.sizeHigh<<32)|s.sizeLow;
+            if(length>maxSize)throw new IOException("Arquivo excede o limite desta leitura.");
             if(!dir && keep && length>LimitFile)throw new IOException("A pré-imagem do arquivo excede 64 MiB.");
             if(!dir && !keep && length>8L*1024*1024*1024)throw new IOException("Arquivo excede o limite de 8 GiB da verificação por hash.");
             string acl=FileSecurity(h);
@@ -162,7 +163,7 @@ namespace Estrato.Reversao {
             return item;
         }
         public static Item ReadFile(string path,bool keep){return ReadLocalFile(path,keep,false);}
-        static Item ReadLocalFile(string path,bool keep,bool automatic){
+        static Item ReadLocalFile(string path,bool keep,bool automatic,long maxSize=Int64.MaxValue){
             path=CleanPath(path);
             Parents parents;
             try{parents=new Parents(path);}
@@ -170,7 +171,7 @@ namespace Estrato.Reversao {
             using(parents)
             using(var h=CreateFileW(path,GenericRead,ShareRead,IntPtr.Zero,OpenExisting,OpenReparse|BackupSemantics,IntPtr.Zero)){
                 if(h.IsInvalid){int e=Marshal.GetLastWin32Error();if(e==ErrorFileNotFound||e==ErrorPathNotFound)return null;throw new Win32Exception(e);}
-                return FileItem(h,path,keep,null,null,automatic);
+                return FileItem(h,path,keep,null,null,automatic,maxSize);
             }
         }
         // False means an object created by this session was already absent.

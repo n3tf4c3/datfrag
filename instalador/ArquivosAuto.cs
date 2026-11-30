@@ -9,6 +9,7 @@ namespace Estrato.Reversao {
     using System.Security.Cryptography;
     using System.Text;
     using System.Text.RegularExpressions;
+    using System.Threading;
     using Microsoft.Win32;
     using Microsoft.Win32.SafeHandles;
 
@@ -144,6 +145,72 @@ namespace Estrato.Reversao {
                 }
             }
         }
+        public sealed class SevenZipShortcuts : IDisposable {
+            readonly string[] paths;
+            readonly string directory;
+            readonly Dictionary<string,Item> snapshots=new Dictionary<string,Item>(FileNames);
+            readonly System.Collections.Hashtable markers=new System.Collections.Hashtable(FileNames);
+            readonly ManualResetEvent stop=new ManualResetEvent(false);
+            readonly Thread worker;
+
+            public SevenZipShortcuts(string directory) {
+                this.directory=directory;
+                string programs=Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms);
+                if(String.IsNullOrEmpty(programs))throw new IOException("Menu Iniciar comum indisponível.");
+                string menu=Path.Combine(CleanPath(programs),"7-Zip");
+                paths=new[]{"7-Zip File Manager.lnk","7-Zip Help.lnk"}
+                    .Select(name=>Path.Combine(menu,name)).Where(path=>!File.Exists(path)).ToArray();
+                worker=new Thread(Watch){IsBackground=true};
+                worker.Start();
+            }
+
+            void Watch() {
+                do { CaptureAvailable(); }
+                while(snapshots.Count<paths.Length && !stop.WaitOne(5));
+            }
+
+            void CaptureAvailable() {
+                for(int i=0;i<paths.Length;i++) {
+                    string path=paths[i];
+                    if(snapshots.ContainsKey(path) || !File.Exists(path))continue;
+                    try {
+                        Item seen=ReadLocalFile(path,false,true,64*1024);
+                        if(seen==null || seen.Kind!="File" || seen.Size<76)continue;
+                        // Procmon must see this write after the installer wrote all bytes
+                        // and before the first paging I/O on this exact shortcut.
+                        string marker=Path.Combine(directory,"atalho-"+i+".probe");
+                        File.WriteAllText(marker,"atalho",Encoding.ASCII);
+                        markers.Add(marker,path);
+                        snapshots.Add(path,seen);
+                    } catch(IOException) { }
+                      catch(Win32Exception) { }
+                      catch(UnauthorizedAccessException) { }
+                }
+            }
+
+            public System.Collections.Hashtable Finish() {
+                stop.Set();
+                worker.Join();
+                CaptureAvailable();
+                return markers;
+            }
+
+            public bool Matches(Item after) {
+                Item early;
+                return after!=null && after.Kind=="File" && after.Changed>0 &&
+                    snapshots.TryGetValue(after.Path,out early) &&
+                    early.Identity==after.Identity && early.Created==after.Created &&
+                    early.Security==after.Security && early.Attributes==after.Attributes &&
+                    early.Size==after.Size && early.Hash==after.Hash;
+            }
+
+            public void Dispose() {
+                stop.Set();
+                worker.Join();
+                stop.Dispose();
+            }
+        }
+
         public sealed class FilePair { public Item Before,After; public string Issue=""; }
         public sealed class InstallFileBaseline : IDisposable {
             const string HelperHash="4EE2BFCFFE20D1FF46B47B13C22CBB09FE99D2FAF26AF203BFE98634E2D84E86";

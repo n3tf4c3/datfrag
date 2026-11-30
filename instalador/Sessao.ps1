@@ -195,7 +195,7 @@ function New-EstratoInstallation {
     if(Get-Process -Name Procmon,Procmon64,Procmon64a -ErrorAction SilentlyContinue){throw 'Há uma captura do Process Monitor aberta. Finalize-a antes de iniciar uma sessão do Estrato.'}
     $guard=[Threading.Mutex]::new($false,'Global\Estrato.Instalacao.Captura.v1')
     $locked=$false;$temp=$null;$started=$false;$capture=$null;$tree=$null
-    $files=$null;$registry=$null;$fence=$null;$pacote=$null
+    $files=$null;$registry=$null;$fence=$null;$pacote=$null;$atalhos=$null;$sondasAtalhos=$null
     $id=[guid]::NewGuid().ToString('N')
     try{
         try{$locked=$guard.WaitOne(0)}catch [Threading.AbandonedMutexException]{$locked=$true}
@@ -253,6 +253,10 @@ function New-EstratoInstallation {
         }
         InformarEtapa 'Protegendo o histórico local anterior à instalação com a conta do Windows.'
         Save-EstratoBundle $initial $backup $temp -Initial
+        if($pacote){
+            try{$atalhos=[Estrato.Reversao.Native+SevenZipShortcuts]::new($temp)}
+            catch{Write-Verbose $_.Exception.GetBaseException().Message}
+        }
         if($ext -eq '.msi'){$launcher=Join-Path $env:SystemRoot 'System32\msiexec.exe';$argsLine='/i "'+$setup+'" '+$Arguments}else{$launcher=$setup;$argsLine=$Arguments}
         InformarEtapa ('Abrindo o instalador '+[IO.Path]::GetFileName($setup)+'.') 'Solicitado'
         try{
@@ -271,6 +275,7 @@ function New-EstratoInstallation {
         InformarEtapa 'Instalador e processos filhos em acompanhamento. Feche os programas que ele abriu para concluir a sessão.' 'Aberto'
         $rootPid=$tree.Pid;$rootTime=$tree.Inicio
         $tree.Aguardar()
+        if($atalhos){$sondasAtalhos=$atalhos.Finish()}
         $code=$tree.Saida;$samples=$tree.Amostras;$peak=$tree.PicoResidente;$priv=$tree.MaxPrivado
         # Preserve the root's exit code even if the post-install capture fails.
         $key=Get-EstratoVaultKey $id
@@ -299,13 +304,13 @@ function New-EstratoInstallation {
         InformarEtapa 'Conferindo autoria e comparando os itens observados.'
         Invoke-EstratoProcmon $exe ('/Quiet /OpenLog "'+$pml+'" /SaveAs "'+$xml+'"') 240
         $complete=Test-EstratoProbes $xml $temp $id
-        $e=Get-EstratoEvidencia -Xml $xml -RaizPid $rootPid -RaizNome ([IO.Path]::GetFileName($launcher)) -RaizInicio $rootTime -CapturaIntegral:$complete -FimInventario $fence
+        $e=Get-EstratoEvidencia -Xml $xml -RaizPid $rootPid -RaizNome ([IO.Path]::GetFileName($launcher)) -RaizInicio $rootTime -CapturaIntegral:$complete -FimInventario $fence -SondasAtalhos $sondasAtalhos
         if(@($e.processos | Where-Object {$_.fimFileTime -gt $finalStarted}).Count){
             $e.integra=$false
             $e.avisos+=@('Um processo atribuído ainda estava em execução quando a fotografia final começou.')
         }
         if($automatic){
-            $comparison=Get-EstratoAutomaticComparison $e $files $registry $id -Pacote7Zip:($null -ne $pacote -and $code -eq 0) -ApprovedMarker $approvedMarker
+            $comparison=Get-EstratoAutomaticComparison $e $files $registry $id -Pacote7Zip:($null -ne $pacote -and $code -eq 0) -Atalhos $atalhos -ApprovedMarker $approvedMarker
             $changes=$comparison.Changes;$authority=$comparison.Authority;$activity=$comparison.Items
             $warnings=@($e.avisos)+@($comparison.Warnings)
         }else{
@@ -349,6 +354,7 @@ function New-EstratoInstallation {
         Update-EstratoApprovedView $bundle $temp
         return $bundle
     }finally{
+        if($atalhos){$atalhos.Dispose()}
         if($pacote){$pacote.Dispose()}
         if($started -and $capture -and -not $capture.HasExited){try{Invoke-EstratoProcmon $exe '/Terminate /Quiet' 30}catch{Write-Warning $_.Exception.Message}}
         if($registry){Close-EstratoRegistryBaseline -Baseline $registry}

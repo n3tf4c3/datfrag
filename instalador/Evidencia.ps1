@@ -8,7 +8,8 @@ function Get-EstratoEvidencia {
         [Parameter(Mandatory)][string]$RaizNome,
         [datetime]$RaizInicio,
         [switch]$CapturaIntegral,
-        [string]$FimInventario
+        [string]$FimInventario,
+        [Collections.IDictionary]$SondasAtalhos
     )
     if (-not ('Estrato.Captura.LeitorXml' -as [type])) {
         Initialize-EstratoLeitorXml
@@ -17,7 +18,7 @@ function Get-EstratoEvidencia {
     $inicio = if ($PSBoundParameters.ContainsKey('RaizInicio')) { $RaizInicio.ToUniversalTime().ToFileTimeUtc() } else { 0L }
     $usuario = [Security.Principal.WindowsIdentity]::GetCurrent()
     try {
-        $resultado = [Estrato.Captura.LeitorXml]::Analisar($arquivo, $RaizPid, $RaizNome, $inicio, [bool]$CapturaIntegral, $usuario.Name, $usuario.User.Value,$FimInventario,$PID)
+        $resultado = [Estrato.Captura.LeitorXml]::Analisar($arquivo, $RaizPid, $RaizNome, $inicio, [bool]$CapturaIntegral, $usuario.Name, $usuario.User.Value,$FimInventario,$PID,$SondasAtalhos)
         return [pscustomobject]@{
             integra = $resultado.integra; avisos = $resultado.avisos.ToArray()
             processos = $resultado.processos.ToArray(); modulos = $resultado.modulos.ToArray()
@@ -53,6 +54,7 @@ namespace Estrato.Captura {
         public bool conflito, metadados;
         public string[] processos, terceiros, operacoes;
         public long tamanhoDescarga=-1;
+        public bool amostraAntesDaPaginacao;
         public string observacao;
         public string ioSistema;
         internal Item NoFechamento(long length) {
@@ -94,6 +96,15 @@ namespace Estrato.Captura {
     internal sealed class EscritaDoPacote {
         public long bytes, fimInformado=-1, maiorOffset=-1, maiorFim;
         public bool bloqueada, paginacao;
+        long bytesSondados=-1;
+        bool sondaVista;
+        public bool AmostraAntesDaPaginacao {
+            get {return bytesSondados>0 && bytesSondados==bytes;}
+        }
+        public void SelarAtalho() {
+            bytesSondados=!sondaVista && !bloqueada && !paginacao && fimInformado<0 ? bytes : -1;
+            sondaVista=true;
+        }
         static long NumeroIO(string detalhe,string nome) {
             long n;
             return Int64.TryParse(LeitorXml.Parametro(detalhe,nome),NumberStyles.AllowThousands,
@@ -149,15 +160,18 @@ namespace Estrato.Captura {
         string fimInventario;
         int coletor;
         bool inventarioFechado;
+        System.Collections.IDictionary sondasAtalhos;
 
         LeitorXml(int pid, string nome, long inicio, bool integral, string usuario, string sid) {
             this.raizPid=pid; this.nomeRaiz=Path.GetFileName(nome);
             this.inicioRaiz=inicio; this.integral=integral; this.usuario=usuario; this.sid=sid;
         }
 
-        public static Resultado Analisar(string arquivo,int pid,string nome,long inicio,bool integral,string usuario,string sid,string fim,int coletor) {
+        public static Resultado Analisar(string arquivo,int pid,string nome,long inicio,bool integral,string usuario,string sid,string fim,int coletor,
+            System.Collections.IDictionary sondasAtalhos) {
             var analise=new LeitorXml(pid,nome,inicio,integral,usuario,sid);
             analise.fimInventario=fim;analise.coletor=coletor;
+            analise.sondasAtalhos=sondasAtalhos;
             try { analise.Ler(arquivo); }
             catch (Exception e) {
                 // A análise parcial só serve para diagnóstico. A autorização é derivada ao final.
@@ -329,6 +343,12 @@ namespace Estrato.Captura {
                 "Nome/PID de evento divergente da lista de processos.");
             if(!string.IsNullOrEmpty(fimInventario) && p.pid==coletor && !p.selecionado &&
                 Mesmo(path,fimInventario) && op=="WriteFile" && Mesmo(status,"SUCCESS"))inventarioFechado=true;
+            if(sondasAtalhos!=null && p.pid==coletor && !p.selecionado && !inventarioFechado &&
+                op=="WriteFile" && Mesmo(status,"SUCCESS") && sondasAtalhos.Contains(path)) {
+                Entrada atalho;
+                if(objetos.TryGetValue("F|"+(string)sondasAtalhos[path],out atalho) && atalho.escrita!=null)
+                    atalho.escrita.SelarAtalho();
+            }
             if(p.selecionado && Mesmo(op,"Process Start")) {
                 if(p.iniciou || p.encerrou || !Mesmo(status,"SUCCESS"))Invalidar("Evento de criação de processo inconsistente.");
                 p.iniciou=true;return;
@@ -695,7 +715,11 @@ namespace Estrato.Captura {
                 if(e.operacoes.Contains("removido") && e.operacoes.Contains("criado")) e.item.acao="múltiplas";
                 resultado.itens.Add(e.item);
                 if(frozen)resultado.congelados[par.Key]=e.item.NoFechamento(e.fimArquivo);
-                if(pacote)resultado.candidatosPacote[par.Key]=e.item.NoFechamento(e.escrita.bytes);
+                if(pacote) {
+                    var candidato=e.item.NoFechamento(e.escrita.bytes);
+                    candidato.amostraAntesDaPaginacao=e.escrita.AmostraAntesDaPaginacao;
+                    resultado.candidatosPacote[par.Key]=candidato;
+                }
                 if(e.item.chaveEstado!="")resultado.mapa[par.Key]=new Autoria{Owned=resultado.integra && !e.item.conflito,Foreign=e.outro || e.item.conflito};
             }
         }
