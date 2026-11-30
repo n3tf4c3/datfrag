@@ -80,9 +80,20 @@ function Invoke-EstratoProcmon([string]$Exe,[string]$ArgsLine,[int]$TimeoutSec) 
     $pi.UseShellExecute=$false
     $p=[Diagnostics.Process]::Start($pi)
     try {
-        if(-not $p.WaitForExit($TimeoutSec*1000)){throw "O Process Monitor excedeu o tempo de espera ($TimeoutSec s)."}
+        if(-not $p.WaitForExit($TimeoutSec*1000)){
+            # Uma instância que continua aberta prende o trace e impede a limpeza da área temporária.
+            try{$p.Kill()}catch{Write-Verbose $_.Exception.Message}
+            if(-not $p.WaitForExit(30000)){throw "O Process Monitor excedeu o tempo de espera ($TimeoutSec s) e não pôde ser encerrado."}
+            throw "O Process Monitor excedeu o tempo de espera ($TimeoutSec s) e foi encerrado."
+        }
         if($p.ExitCode -ne 0){throw "Process Monitor retornou $($p.ExitCode)."}
     }finally{$p.Dispose()}
+}
+
+function Get-EstratoConversionTimeout([long]$Bytes) {
+    # A conversão do PML em XML cresce com o trace: 240 s de base e 1 s por MiB, até 2 horas.
+    $segundos=240+[Math]::Ceiling([Math]::Max([long]0,$Bytes)/1MB)
+    return [int][Math]::Min(7200,$segundos)
 }
 
 function Write-EstratoProbe([string]$Directory,[string]$Id,[string]$Label) {
@@ -317,8 +328,13 @@ function New-EstratoInstallation {
         Invoke-EstratoProcmon $exe '/Terminate /Quiet' 30
         if(-not $capture.WaitForExit(30000)){throw 'A captura não foi finalizada.'}
         $started=$false
+        # O Process Monitor divide o trace em eventos.pml, eventos-1.pml e assim por diante.
+        $pmlBytes=[long]0
+        foreach($parte in [IO.Directory]::GetFiles($temp,'eventos*.pml')){$pmlBytes+=([IO.FileInfo]::new($parte)).Length}
+        $conversao=Get-EstratoConversionTimeout $pmlBytes
+        InformarEtapa ('Convertendo o registro do Process Monitor ({0} MB). Pode levar até {1} min.' -f [Math]::Ceiling($pmlBytes/1MB),[Math]::Ceiling($conversao/60))
+        Invoke-EstratoProcmon $exe ('/Quiet /OpenLog "'+$pml+'" /SaveAs "'+$xml+'"') $conversao
         InformarEtapa 'Conferindo autoria e comparando os itens observados.'
-        Invoke-EstratoProcmon $exe ('/Quiet /OpenLog "'+$pml+'" /SaveAs "'+$xml+'"') 240
         $complete=Test-EstratoProbes $xml $temp $id -WarningVariable probeWarnings -WarningAction SilentlyContinue
         $e=Get-EstratoEvidencia -Xml $xml -RaizPid $rootPid -RaizNome ([IO.Path]::GetFileName($launcher)) -RaizInicio $rootTime -CapturaIntegral:$complete -FimInventario $fence -SondasAtalhos $sondasAtalhos
         if(@($e.processos | Where-Object {$_.fimFileTime -gt $finalStarted}).Count){
@@ -383,7 +399,11 @@ function New-EstratoInstallation {
         $k=[Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\Estrato\Sondas',$true)
         if($k){try{$k.DeleteSubKey($id,$false)}finally{$k.Dispose()}}
         if($locked){$guard.ReleaseMutex()};$guard.Dispose()
-        if($temp){Remove-EstratoPrivateTemp $temp}
+        if($temp){
+            # Uma falha na limpeza não pode substituir o erro da sessão.
+            try{Remove-EstratoPrivateTemp $temp}
+            catch{Write-Warning ('Não foi possível apagar a área temporária da sessão ('+$temp+'). Apague-a manualmente. '+$_.Exception.Message)}
+        }
     }
 }
 

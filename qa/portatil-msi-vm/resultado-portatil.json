@@ -1,0 +1,18 @@
+{
+    "cenario":  "Portatil",
+    "etapa":  "diagnostico: saiu=False forcado=True filhos=0",
+    "erro":  "The process cannot access the file \u0027C:\\Users\\Administrator\\AppData\\Local\\Temp\\estrato-sessao-8c2ac65ac2c5438ba5df9563b99ce89f\\eventos-1.pml\u0027 because it is being used by another process.",
+    "linha":  193,
+    "janela":  {
+                   "pid":  904,
+                   "titulo":  "Autoruns",
+                   "statusInicial":  null,
+                   "statusFinal":  null,
+                   "wmClose":  true,
+                   "saiuAoFechar":  false,
+                   "encerradoAForca":  true,
+                   "filhosRestantes":  [
+
+                                       ]
+               }
+}

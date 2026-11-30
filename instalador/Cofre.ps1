@@ -16,14 +16,24 @@ function New-EstratoPrivateTemp {
     return $dir
 }
 
-function Remove-EstratoPrivateTemp([string]$Directory) {
+function Remove-EstratoPrivateTemp([string]$Directory,[int]$EsperaSegundos=15) {
     $d = [IO.Path]::GetFullPath($Directory)
     if ([IO.Path]::GetDirectoryName($d) -ne [IO.Path]::GetTempPath().TrimEnd('\') -or
         [IO.Path]::GetFileName($d) -notmatch '^estrato-sessao-[0-9a-f]{32}$') { throw 'Área temporária inesperada.' }
     if (([IO.File]::GetAttributes($d) -band [IO.FileAttributes]::ReparsePoint) -ne 0) {throw 'Redirecionamento inesperado na área temporária.'}
     # O assistente só cria arquivos neste diretório. Nunca seguir ou remover subdiretórios.
-    foreach($f in [IO.Directory]::GetFiles($d)){ [IO.File]::Delete($f) }
-    [IO.Directory]::Delete($d,$false)
+    # Um processo recém-encerrado ou o antivírus podem segurar um arquivo por alguns instantes.
+    $limite = [DateTime]::UtcNow.AddSeconds($EsperaSegundos)
+    while ($true) {
+        try {
+            foreach($f in [IO.Directory]::GetFiles($d)){ [IO.File]::Delete($f) }
+            [IO.Directory]::Delete($d,$false)
+            return
+        } catch [IO.IOException],[UnauthorizedAccessException] {
+            if ([DateTime]::UtcNow -ge $limite) { throw }
+            Start-Sleep -Milliseconds 250
+        }
+    }
 }
 
 function Get-EstratoAge([switch]$Keygen) {
