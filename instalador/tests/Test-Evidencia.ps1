@@ -140,6 +140,39 @@ try {
     Assert (!(Ler $comImagem ($ev+(Evento 10 123 setup.exe RegDeleteValue $bam))).integra) 'Exclusão tardia foi aceita'
     $r=Ler $tabela ($ev.Replace('<PID>124</PID>','<PID>999</PID>'))
     Assert (!$r.integra) 'Evento com índice/PID incompatíveis foi aceito'
+    # Serviço do Windows Installer: msiexec.exe do System32 iniciado pelo services.exe, e seus filhos.
+    $sistema=[Environment]::SystemDirectory
+    function ProcessoImagem([int]$indice,[int]$id,[int]$indicePai,[int]$idPai,[string]$nome,[string]$imagem,[long]$inicio,[long]$fim=0) {
+        return (Processo $indice $id $indicePai $idPai $nome $inicio $fim).Replace("<ProcessName>$nome</ProcessName>","<ProcessName>$nome</ProcessName><ImagePath>$imagem</ImagePath>")
+    }
+    $tabelaMsi=$tabela+(ProcessoImagem 40 700 1 4 services.exe (Join-Path $sistema 'services.exe') 5)+
+        (ProcessoImagem 41 900 40 700 msiexec.exe (Join-Path $sistema 'msiexec.exe') 6)+
+        (ProcessoImagem 42 950 41 900 msiexec.exe (Join-Path $sistema 'msiexec.exe') 1100)+
+        (ProcessoImagem 43 960 20 500 msiexec.exe (Join-Path $sistema 'msiexec.exe') 1100)+
+        (ProcessoImagem 44 970 40 700 msiexec.exe 'C:\Prova\msiexec.exe' 1100)
+    $durante=(Evento 41 900 msiexec.exe CreateFile 'C:\Prova\Programa\app.dll' 'Disposition: Create, OpenResult: Created')+
+        (Evento 41 900 msiexec.exe WriteFile 'C:\Prova\Programa\app.dll' 'Offset: 0, Length: 16')+
+        (Evento 42 950 msiexec.exe RegSetValue 'HKLM\Software\ProvaMsi\Valor' 'Type: REG_SZ, Length: 4, Data: a')+
+        (Evento 43 960 msiexec.exe WriteFile 'C:\Prova\falso')+
+        (Evento 44 970 msiexec.exe WriteFile 'C:\Prova\outra-imagem')+
+        (Evento 41 900 msiexec.exe WriteFile 'C:\Prova\criado')
+    $saidaFilho=Evento 11 124 child.exe 'Process Exit'
+    $eventosMsi=(Evento 41 900 msiexec.exe WriteFile 'C:\Prova\msi-antes')+$ev.Replace($saidaFilho,$durante+$saidaFilho)+(Evento 41 900 msiexec.exe WriteFile 'C:\Prova\msi-depois')
+    $r=Ler $tabelaMsi $eventosMsi
+    Assert $r.integra ('A atividade do serviço MSI não pode invalidar a captura: '+($r.avisos -join ','))
+    Assert (@($r.servicoMsi | ForEach-Object pid) -join ',' -eq '900,950') 'Identidade do serviço MSI ou de seu servidor de ações incorreta'
+    $msi=@($r.itens | Where-Object servicoMsi)
+    Assert ((@($msi | ForEach-Object caminho | Sort-Object) -join '|') -eq 'C:\Prova\Programa\app.dll|HKLM\Software\ProvaMsi\Valor') ('Itens do serviço MSI incorretos: '+(@($msi | ForEach-Object caminho) -join '|'))
+    foreach($i in $msi){
+        Assert ($i.conflito -and $i.motivo -and $i.processos.Count -and !$r.mapa[$i.chaveEstado].Owned -and $r.mapa[$i.chaveEstado].Foreign) 'Item do serviço MSI recebeu autoria da árvore'
+    }
+    Assert ((@($msi | Where-Object alvo -eq 'Arquivo')[0].acao) -eq 'criado') 'A criação pelo serviço MSI não ficou registrada'
+    Assert ($r.mutacoesMsiForaDaArvore -eq 2) 'Gravações do serviço fora da vida da árvore entraram na lista'
+    foreach($fora in 'F|C:\Prova\falso','F|C:\Prova\outra-imagem','F|C:\Prova\msi-antes','F|C:\Prova\msi-depois'){
+        Assert (!$r.mapa.ContainsKey($fora)) ('Objeto fora do serviço MSI ou da janela foi listado: '+$fora)
+    }
+    $proprio=@($r.itens | Where-Object caminho -eq 'C:\Prova\criado')
+    Assert ($proprio.Count -eq 1 -and !$proprio[0].servicoMsi -and $r.mapa['F|C:\Prova\criado'].Foreign) 'Item da árvore alterado pelo serviço MSI deveria ficar em conflito'
     [IO.File]::WriteAllText($arquivoTeste,'<!DOCTYPE procmon [<!ENTITY incluir "texto">]><procmon/>')
     $r=Get-EstratoEvidencia -Xml $arquivoTeste -RaizPid 123 -RaizNome setup.exe -CapturaIntegral
     Assert (!$r.integra) 'DTD foi aceito'

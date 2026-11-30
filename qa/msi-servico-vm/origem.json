@@ -1,0 +1,6 @@
+﻿{
+    "msi":  "6DC822569E777D9A3ECD5FFCBC22B55600AF87E6C5D9810A64E8566CF5A4AF9F",
+    "procmon":  "AA0B10E936FEEA464348695F8A85A2DCAFD2CB3DABD1D47D8A57E7594783B27B",
+    "commitBase":  "86109356b74dc8e0a2735cf4bc85950de93acfb8",
+    "observacao":  "Tentativa 3 em VM VMware descartavel sem rede (Windows Server 2025 Evaluation). O instalador do convidado era o worktree com o prototipo, antes da correcao de StartTime; o vinculo foi conferido depois no host com o Application.evtx extraido do disco da VM."
+}

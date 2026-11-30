@@ -17,6 +17,11 @@ function Get-EstratoAutoFilePair {
     return $Baseline.ReadInstallerEvidence($Target.PSObject.BaseObject)
 }
 
+function Get-EstratoObservedFilePair {
+    [CmdletBinding()]param([Parameter(Mandatory)]$Baseline,[Parameter(Mandatory)][string]$Path)
+    return $Baseline.ReadObservedChange($Path)
+}
+
 function Close-EstratoFileBaseline {
     [CmdletBinding()]param([Parameter(Mandatory)]$Baseline)
     $Baseline.Dispose()

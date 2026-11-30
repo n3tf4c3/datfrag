@@ -418,6 +418,19 @@ namespace Estrato.Reversao {
                     throw new IOException("Sem par VSS ou criação comprovada pelo inventário nesta unidade.");
                 }catch(Exception e){return new FilePair{Issue=e.GetBaseException().Message};}
             }
+            // Before and after of an object another process wrote, for review only. No content is
+            // retained and the result never enters the undo catalog. Same target rules as the undo path.
+            public FilePair ReadObservedChange(string path) {
+                try {
+                    if(closed||!complete)throw new InvalidOperationException("Capturas antes e depois indisponíveis.");
+                    CheckTarget(path);
+                    if(++readCount>100000)throw new IOException("Limite de itens por sessão atingido.");
+                    string root=Path.GetPathRoot(path);FrozenDrive pre,post;
+                    if(!before.TryGetValue(root,out pre) || !after.TryGetValue(root,out post))
+                        throw new IOException("Sem par VSS nesta unidade.");
+                    return new FilePair{Before=pre.Read(path,false),After=post.Read(path,false)};
+                }catch(Exception e){return new FilePair{Issue=e.GetBaseException().Message};}
+            }
             public void Dispose() {
                 if(closed)return;closed=true;
                 foreach(var v in after.Values.Concat(before.Values))try{v.Dispose();}catch(Exception e){Warn("Falha ao fechar o requester VSS: "+e.Message);}
