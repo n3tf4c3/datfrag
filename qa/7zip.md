@@ -204,6 +204,21 @@ Na rodada final, o assistente reabriu a sessão íntegra `469f6a9ce70240679a6d2a
 
 Os dois atalhos e os valores da extensão estavam ausentes antes de instalar. O ensaio comparou diretamente cada SHA-256 e cada par tipo/dados após a reversão. [Quatro rodadas com leituras, decisões do histórico e eventos de escrita](7zip-vm-evaluation/explorador-atalhos.json)
 
+### Prova controlada de autoria e regravação
+
+Em 29 de novembro de 2026, o leitor de evidências recebeu eventos controlados para quatro atalhos reais, gerados em uma pasta temporária. O teste salvou o catálogo em CLIXML, reabriu os itens e chamou `Undo-EstratoChange`. O diário registrou uma única reversão e a releitura confirmou que o arquivo vizinho criado por outro processo permaneceu intacto.
+
+| Atalho da prova | Resultado após desfazer |
+| --- | --- |
+| Criado pelo processo de instalação, sem outra escrita | Removido (`Applied`). |
+| Editado por outro processo após a captura | Preservado com a edição (`Blocked`). |
+| Regravado por outro processo com os mesmos bytes e o `LastWrite` original | Preservado. O `ChangeTime` do NTFS mudou (`Blocked`). |
+| Paginação antes da primeira conferência independente dos bytes | Preservado mesmo intacto (`Blocked`). |
+
+Na rodada `intacto` da instalação real do 7-Zip, os dois atalhos conservaram o tamanho e o SHA-256 depois do lote. O valor nomeado `Path` de `App Paths\7zFM.exe` saiu nas quatro rodadas, e a chave com o valor sem nome permaneceu. O parser também bloqueou, na prova controlada, os candidatos físicos de `HKCR` para o valor sem nome e para o nome literal `(Default)`. [Medições da instalação real](7zip-vm-evaluation/explorador-atalhos.json)
+
+Em uma chave temporária exclusiva, outro processo regravou um valor com o mesmo tipo e os mesmos dados. Tanto a impressão digital usada pelo DatFrag quanto o horário da última escrita da chave ficaram iguais. Uma escrita posterior só no vizinho mudou o horário da chave e manteve a impressão digital do valor alvo. A reversão da prova foi executada apenas nos arquivos temporários. Para ampliar a cobertura, a captura precisa de uma referência independente que vincule os bytes do atalho à escrita do instalador. No Registro, precisa comprovar a chave física, o nome exato do valor e as gravações posteriores à captura.
+
 ## Reversão conjunta de arquivos e Registro no Windows Server 2025 Evaluation
 
 No assistente do DatFrag, o teste escolheu o EXE oficial do 7-Zip 26.06 x64 e acionou **Monitorar e instalar**. A pasta de destino era nova. O instalador gráfico saiu com código 0. A sessão íntegra `0d94cddbae884284b0cc56eabc879517` registrou 264 itens observados e 124 diferenças confirmadas. Depois de fechar o assistente inicial, outro processo reabriu o histórico. Uma única confirmação de **Desfazer selecionados** aplicou o lote de 104 arquivos, 16 valores e quatro chaves. O diário registrou **119 reversões e cinco bloqueios**.
