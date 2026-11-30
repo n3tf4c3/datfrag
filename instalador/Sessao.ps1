@@ -91,7 +91,17 @@ function Write-EstratoProbe([string]$Directory,[string]$Id,[string]$Label) {
     try{$key.SetValue($Label,$Id,[Microsoft.Win32.RegistryValueKind]::String)}finally{$key.Dispose()}
 }
 
-function Test-EstratoProbes([string]$Xml,[string]$Directory,[string]$Id){
+function Test-EstratoProbes {
+    # $true só com as quatro sondas no XML. Um XML que o LeitorXml recusaria ou que não pode ser lido
+    # resulta em $false e num aviso próprio, nunca em exceção, para que a sessão seja gravada como incompleta.
+    [CmdletBinding()]param([string]$Xml,[string]$Directory,[string]$Id)
+    if(-not ('Estrato.Captura.LeitorXml' -as [type])){Initialize-EstratoLeitorXml}
+    $limit=[Estrato.Captura.LeitorXml]::MaxBytes
+    $bytes=[IO.FileInfo]::new($Xml).Length
+    if($bytes -gt $limit){
+        Write-Warning ('O XML do Process Monitor tem {0:N0} bytes e excede o limite de leitura de {1} GiB. As sondas de início e fim não foram conferidas e a reversão foi bloqueada.' -f $bytes,($limit/1GB))
+        return $false
+    }
     $expected=@{}
     foreach($tag in 'inicio','fim'){
         $expected['F'+(Join-Path $Directory ($tag+'.probe'))]=$false
@@ -100,29 +110,35 @@ function Test-EstratoProbes([string]$Xml,[string]$Directory,[string]$Id){
     $settings=[Xml.XmlReaderSettings]::new()
     $settings.DtdProcessing='Prohibit'
     $settings.XmlResolver=$null
-    $settings.MaxCharactersInDocument=512MB
-    $reader=[Xml.XmlReader]::Create($Xml,$settings)
+    # Caracteres nunca superam bytes em UTF-8 ou UTF-16: todo arquivo dentro do limite é lido até o fim.
+    $settings.MaxCharactersInDocument=$limit
     try{
-        while($reader.Read()){
-            if($reader.NodeType -ne 'Element' -or $reader.LocalName -ne 'event'){continue}
-            $sub=$reader.ReadSubtree()
-            try{
-                $doc=[xml]::new();$doc.XmlResolver=$null;$doc.Load($sub)
-                $evt=$doc.DocumentElement
-                $result=[string]$evt.Result
-                if($result -ne 'SUCCESS' -or [string]$evt.PID -ne [string]$PID){continue}
-                $op=[string]$evt.Operation;$path=[string]$evt.Path
-                if($op -eq 'WriteFile' -and $expected.ContainsKey('F'+$path)){$expected['F'+$path]=$true}
-                if($op -eq 'RegSetValue'){
-                    foreach($tag in 'inicio','fim'){
-                        $suffix='\Software\Estrato\Sondas\'+$Id+'\'+$tag
-                        if($path.EndsWith($suffix,[StringComparison]::OrdinalIgnoreCase)){$expected['R'+$suffix]=$true}
+        $reader=[Xml.XmlReader]::Create($Xml,$settings)
+        try{
+            while($reader.Read()){
+                if($reader.NodeType -ne 'Element' -or $reader.LocalName -ne 'event'){continue}
+                $sub=$reader.ReadSubtree()
+                try{
+                    $doc=[xml]::new();$doc.XmlResolver=$null;$doc.Load($sub)
+                    $evt=$doc.DocumentElement
+                    $result=[string]$evt.Result
+                    if($result -ne 'SUCCESS' -or [string]$evt.PID -ne [string]$PID){continue}
+                    $op=[string]$evt.Operation;$path=[string]$evt.Path
+                    if($op -eq 'WriteFile' -and $expected.ContainsKey('F'+$path)){$expected['F'+$path]=$true}
+                    if($op -eq 'RegSetValue'){
+                        foreach($tag in 'inicio','fim'){
+                            $suffix='\Software\Estrato\Sondas\'+$Id+'\'+$tag
+                            if($path.EndsWith($suffix,[StringComparison]::OrdinalIgnoreCase)){$expected['R'+$suffix]=$true}
+                        }
                     }
-                }
-            }finally{$sub.Dispose()}
-            if(-not $expected.ContainsValue($false)){return $true}
-        }
-    }finally{$reader.Dispose()}
+                }finally{$sub.Dispose()}
+                if(-not $expected.ContainsValue($false)){return $true}
+            }
+        }finally{$reader.Dispose()}
+    }catch [Xml.XmlException]{
+        Write-Warning ('O XML do Process Monitor não pôde ser lido até as sondas de início e fim, e a reversão foi bloqueada. '+$_.Exception.GetBaseException().Message)
+        return $false
+    }
     return $false
 }
 
@@ -303,7 +319,7 @@ function New-EstratoInstallation {
         $started=$false
         InformarEtapa 'Conferindo autoria e comparando os itens observados.'
         Invoke-EstratoProcmon $exe ('/Quiet /OpenLog "'+$pml+'" /SaveAs "'+$xml+'"') 240
-        $complete=Test-EstratoProbes $xml $temp $id
+        $complete=Test-EstratoProbes $xml $temp $id -WarningVariable probeWarnings -WarningAction SilentlyContinue
         $e=Get-EstratoEvidencia -Xml $xml -RaizPid $rootPid -RaizNome ([IO.Path]::GetFileName($launcher)) -RaizInicio $rootTime -CapturaIntegral:$complete -FimInventario $fence -SondasAtalhos $sondasAtalhos
         if(@($e.processos | Where-Object {$_.fimFileTime -gt $finalStarted}).Count){
             $e.integra=$false
@@ -324,7 +340,11 @@ function New-EstratoInstallation {
         if($approvedMarker -and $approvedMarker -notlike 'AB2|*' -and @($changes | Where-Object {$_.Path -like '*\Shell Extensions\Approved'}).Count){
             $warnings+='A auditoria persistente de Approved está indisponível. Esta captura permite revisão de Approved somente no boot atual.'
         }
-        if(-not $complete){$warnings+='Eventos de controle de início/fim ausentes no arquivo ou Registro. A reversão foi bloqueada.'}
+        if(-not $complete){
+            $probeMessages=@(foreach($w in $probeWarnings){$w.Message})
+            if(!$probeMessages.Count){$probeMessages=@('Eventos de controle de início/fim ausentes no arquivo ou Registro. A reversão foi bloqueada.')}
+            $warnings+=$probeMessages
+        }
         if($ext -eq '.msi'){$warnings+='Ações executadas por um serviço MSI preexistente podem ficar sem vínculo com a árvore iniciada.'}
         $bundle=[pscustomobject]@{
             Versao=1;Id=$id;Nome=[IO.Path]::GetFileName($setup);SHA256=$setupHash

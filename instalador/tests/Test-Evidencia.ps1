@@ -1,9 +1,14 @@
 ﻿#requires -Version 5.1
 $ErrorActionPreference='Stop'
 . (Join-Path (Split-Path -Parent $PSScriptRoot) 'Evidencia.ps1')
+# Test-EstratoProbes. Sessao.ps1 também carrega Evidencia.ps1.
+. (Join-Path (Split-Path -Parent $PSScriptRoot) 'Sessao.ps1')
 $baseTemp=[IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
 $pasta=[IO.Directory]::CreateDirectory((Join-Path $baseTemp ('estrato-evidencia-qa-'+[guid]::NewGuid().ToString('N'))))
 $arquivoTeste=Join-Path $pasta.FullName 'prova-sintetica.xml'
+$xmlSondas=Join-Path $pasta.FullName 'sondas.xml'
+$xmlGrande=Join-Path $pasta.FullName 'trace-grande.xml'
+$xmlExcedente=Join-Path $pasta.FullName 'trace-excedente.xml'
 try {
     $conta = [Security.Principal.WindowsIdentity]::GetCurrent().Name
     function Processo([int]$indice,[int]$id,[int]$indicePai,[int]$idPai,[string]$nome,[long]$inicio = 1000,[long]$fim=2000) {
@@ -138,11 +143,57 @@ try {
     [IO.File]::WriteAllText($arquivoTeste,'<!DOCTYPE procmon [<!ENTITY incluir "texto">]><procmon/>')
     $r=Get-EstratoEvidencia -Xml $arquivoTeste -RaizPid 123 -RaizNome setup.exe -CapturaIntegral
     Assert (!$r.integra) 'DTD foi aceito'
-    'PASS: árvore filial, negativa de abertura e tentativa, antes/depois concorrente, integridade, PID reutilizado, saída, identidade e DTD'
+
+    # Sondas de início e fim. A conferência aceita todo XML que o LeitorXml aceita e nunca derruba a sessão.
+    $idSonda=[guid]::NewGuid().ToString('N')
+    $sondas=@{}
+    foreach($tag in 'inicio','fim'){
+        $sondas[$tag]=(Evento 30 $PID coletor.exe WriteFile ([Security.SecurityElement]::Escape((Join-Path $pasta.FullName ($tag+'.probe')))))+
+            (Evento 30 $PID coletor.exe RegSetValue ('HKCU\Software\Estrato\Sondas\'+$idSonda+'\'+$tag))
+    }
+    $inicioTrace="<?xml version=`"1.0`" encoding=`"UTF-8`"?><procmon><processlist>$tFence</processlist><eventlist>"
+    function Sondas([string]$arquivo) {
+        $ok=Test-EstratoProbes $arquivo $pasta.FullName $idSonda -WarningVariable avisos -WarningAction SilentlyContinue
+        $script:avisoSondas=@(foreach($aviso in $avisos){$aviso.Message})
+        return $ok
+    }
+    [IO.File]::WriteAllText($xmlSondas,$inicioTrace+$sondas.inicio+$ev+$sondas.fim+'</eventlist></procmon>')
+    Assert ((Sondas $xmlSondas) -and !$avisoSondas.Count) 'Sondas completas não foram reconhecidas.'
+    [IO.File]::WriteAllText($xmlSondas,$inicioTrace+$sondas.inicio+$ev+'</eventlist></procmon>')
+    Assert (!(Sondas $xmlSondas) -and !$avisoSondas.Count) 'A falta da sonda de fim foi aceita ou tratada como falha de leitura.'
+
+    # Traces de MSI em Windows Server recém-instalado ficaram entre 579 e 597 MB. O conteúdo é ASCII: bytes = caracteres.
+    $leitura=Evento 20 500 user.exe ReadFile 'C:\Prova\leitura.bin' ('Offset: 0, Length: 65536, Dados: '+('0123456789ABCDEF'*4096))
+    $escritor=[IO.StreamWriter]::new($xmlGrande,$false,[Text.UTF8Encoding]::new($false),1MB)
+    try {
+        $escritor.Write($inicioTrace+$ev)
+        for($n=[Math]::Ceiling(600000000/$leitura.Length);$n -gt 0;$n--){$escritor.Write($leitura)}
+        $escritor.Write($sondas.inicio+$sondas.fim+'</eventlist></procmon>')
+    } finally { $escritor.Dispose() }
+    $tamanho=[IO.FileInfo]::new($xmlGrande).Length
+    Assert ($tamanho -gt 512MB -and $tamanho -lt 1GB) "Trace sintético com $tamanho bytes, fora da faixa entre 512 MiB e 1 GiB."
+    Assert ((Sondas $xmlGrande) -and !$avisoSondas.Count) ('Sondas depois de 512 Mi caracteres não foram conferidas. '+($avisoSondas -join ' '))
+    $r=Get-EstratoEvidencia -Xml $xmlGrande -RaizPid 123 -RaizNome setup.exe -CapturaIntegral
+    Assert $r.integra ('O leitor de evidência recusou o mesmo trace. '+($r.avisos -join ' '))
+    [IO.File]::Delete($xmlGrande)
+
+    # Exportação interrompida antes da sonda de fim: sessão incompleta com aviso próprio, sem exceção.
+    [IO.File]::WriteAllText($xmlSondas,$inicioTrace+$sondas.inicio+$ev+'<event><PID>')
+    Assert (!(Sondas $xmlSondas) -and ($avisoSondas -join ' ') -match 'não pôde ser lido') 'O XML truncado não gerou aviso próprio.'
+
+    # Acima do limite do LeitorXml, a conferência recusa pelo tamanho, antes de ler, mesmo com as sondas presentes.
+    $fluxo=[IO.File]::Create($xmlExcedente)
+    try {
+        $cabecalho=[Text.Encoding]::ASCII.GetBytes($inicioTrace+$sondas.inicio+$sondas.fim)
+        $fluxo.Write($cabecalho,0,$cabecalho.Length)
+        $fluxo.SetLength(1GB+1)
+    } finally { $fluxo.Dispose() }
+    Assert (!(Sondas $xmlExcedente) -and ($avisoSondas -join ' ') -match 'limite de leitura') 'O XML acima de 1 GiB não gerou aviso próprio.'
+    'PASS: árvore filial, negativa de abertura e tentativa, antes/depois concorrente, integridade, PID reutilizado, saída, identidade, DTD e sondas em trace acima de 512 Mi caracteres'
 } finally {
     $alvo=[IO.Path]::GetFullPath($pasta.FullName)
     if([IO.Path]::GetDirectoryName($alvo) -eq $baseTemp -and $pasta.Name -match '^estrato-evidencia-qa-[0-9a-f]{32}$') {
-        if([IO.File]::Exists($arquivoTeste)){[IO.File]::Delete($arquivoTeste)}
+        foreach($gerado in $arquivoTeste,$xmlSondas,$xmlGrande,$xmlExcedente){if([IO.File]::Exists($gerado)){[IO.File]::Delete($gerado)}}
         [IO.Directory]::Delete($alvo,$false)
     }
 }
