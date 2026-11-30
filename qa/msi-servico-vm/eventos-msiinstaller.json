@@ -1,0 +1,279 @@
+﻿{
+    "fonte":  "Application.evtx do convidado (tentativa 3), lido no host com Get-WinEvent -Path",
+    "clienteDatFrag":  6120,
+    "servicoNoTrace":  3144,
+    "eventos":  [
+                    {
+                        "id":  1040,
+                        "registro":  28,
+                        "utc":  "2026-11-30T20:28:42.6544884Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-21-2411767654-2446654381-2295857647-500",
+                        "propriedades":  [
+                                             "C:\\Users\\Administrator\\AppData\\Local\\Temp\\datfrag-msisvc-db37820acb7b4d609cb55216b6668330\\7z2606-x64.msi",
+                                             "6120",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "",
+                        "mensagem":  "Iniciando uma transação do Windows Installer: C:\\Users\\Administrator\\AppData\\Local\\Temp\\datfrag-msisvc-db37820acb7b4d609cb55216b6668330\\7z2606-x64.msi. ID de Processo do Cliente: 6120."
+                    },
+                    {
+                        "id":  11707,
+                        "registro":  30,
+                        "utc":  "2026-11-30T20:28:46.2491281Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-21-2411767654-2446654381-2295857647-500",
+                        "propriedades":  [
+                                             "Product: 7-Zip 26.06 (x64 edition) -- Installation completed successfully.",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "7B32333137304636392D343043312D323730322D323630362D3030303030313030303030307D",
+                        "mensagem":  "Product: 7-Zip 26.06 (x64 edition) -- Installation completed successfully."
+                    },
+                    {
+                        "id":  1033,
+                        "registro":  31,
+                        "utc":  "2026-11-30T20:28:46.2497928Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-21-2411767654-2446654381-2295857647-500",
+                        "propriedades":  [
+                                             "7-Zip 26.06 (x64 edition)",
+                                             "26.06.00.0",
+                                             "1033",
+                                             "0",
+                                             "Igor Pavlov",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "7B32333137304636392D343043312D323730322D323630362D3030303030313030303030307D3030303066393430353165626362386538313933303338656462613231623130626431333030303030393034",
+                        "mensagem":  "O Windows Installer instalou o produto. Nome do Produto: 7-Zip 26.06 (x64 edition). Versão do Produto: 26.06.00.0. Idioma do Produto: 1033. Fabricante: Igor Pavlov. Status de erro ou êxito da instalação: 0."
+                    },
+                    {
+                        "id":  1042,
+                        "registro":  32,
+                        "utc":  "2026-11-30T20:28:46.2655399Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-18",
+                        "propriedades":  [
+                                             "C:\\Users\\Administrator\\AppData\\Local\\Temp\\datfrag-msisvc-db37820acb7b4d609cb55216b6668330\\7z2606-x64.msi",
+                                             "6120",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "",
+                        "mensagem":  "Terminando uma transação do Windows Installer: C:\\Users\\Administrator\\AppData\\Local\\Temp\\datfrag-msisvc-db37820acb7b4d609cb55216b6668330\\7z2606-x64.msi. ID de Processo do Cliente: 6120."
+                    },
+                    {
+                        "id":  1040,
+                        "registro":  35,
+                        "utc":  "2026-11-30T20:30:40.2200347Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-21-2411767654-2446654381-2295857647-500",
+                        "propriedades":  [
+                                             "C:\\Users\\Administrator\\AppData\\Local\\Temp\\datfrag-msisvc-db37820acb7b4d609cb55216b6668330\\7z2606-x64.msi",
+                                             "7112",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "",
+                        "mensagem":  "Iniciando uma transação do Windows Installer: C:\\Users\\Administrator\\AppData\\Local\\Temp\\datfrag-msisvc-db37820acb7b4d609cb55216b6668330\\7z2606-x64.msi. ID de Processo do Cliente: 7112."
+                    },
+                    {
+                        "id":  11728,
+                        "registro":  36,
+                        "utc":  "2026-11-30T20:30:40.7268935Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-21-2411767654-2446654381-2295857647-500",
+                        "propriedades":  [
+                                             "Product: 7-Zip 26.06 (x64 edition) -- Configuration completed successfully.",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "7B32333137304636392D343043312D323730322D323630362D3030303030313030303030307D",
+                        "mensagem":  "Product: 7-Zip 26.06 (x64 edition) -- Configuration completed successfully."
+                    },
+                    {
+                        "id":  1035,
+                        "registro":  37,
+                        "utc":  "2026-11-30T20:30:40.7273375Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-21-2411767654-2446654381-2295857647-500",
+                        "propriedades":  [
+                                             "7-Zip 26.06 (x64 edition)",
+                                             "26.06.00.0",
+                                             "1033",
+                                             "0",
+                                             "Igor Pavlov",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "7B32333137304636392D343043312D323730322D323630362D3030303030313030303030307D3030303066393430353165626362386538313933303338656462613231623130626431333030303030393034",
+                        "mensagem":  "O Windows Installer reconfigurou o produto. Nome do Produto: 7-Zip 26.06 (x64 edition). Versão do Produto: 26.06.00.0. Idioma do Produto: 1033. Fabricante: Igor Pavlov. Status de erro ou êxito da reconfiguração: 0."
+                    },
+                    {
+                        "id":  1042,
+                        "registro":  38,
+                        "utc":  "2026-11-30T20:30:40.7381076Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-18",
+                        "propriedades":  [
+                                             "C:\\Users\\Administrator\\AppData\\Local\\Temp\\datfrag-msisvc-db37820acb7b4d609cb55216b6668330\\7z2606-x64.msi",
+                                             "7112",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "",
+                        "mensagem":  "Terminando uma transação do Windows Installer: C:\\Users\\Administrator\\AppData\\Local\\Temp\\datfrag-msisvc-db37820acb7b4d609cb55216b6668330\\7z2606-x64.msi. ID de Processo do Cliente: 7112."
+                    },
+                    {
+                        "id":  1040,
+                        "registro":  41,
+                        "utc":  "2026-11-30T20:30:41.4734927Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-21-2411767654-2446654381-2295857647-500",
+                        "propriedades":  [
+                                             "{23170F69-40C1-2702-2606-000001000000}",
+                                             "4376",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "",
+                        "mensagem":  "Iniciando uma transação do Windows Installer: {23170F69-40C1-2702-2606-000001000000}. ID de Processo do Cliente: 4376."
+                    },
+                    {
+                        "id":  11728,
+                        "registro":  43,
+                        "utc":  "2026-11-30T20:30:42.5775089Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-21-2411767654-2446654381-2295857647-500",
+                        "propriedades":  [
+                                             "Product: 7-Zip 26.06 (x64 edition) -- Configuration completed successfully.",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "7B32333137304636392D343043312D323730322D323630362D3030303030313030303030307D",
+                        "mensagem":  "Product: 7-Zip 26.06 (x64 edition) -- Configuration completed successfully."
+                    },
+                    {
+                        "id":  1035,
+                        "registro":  44,
+                        "utc":  "2026-11-30T20:30:42.5778155Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-21-2411767654-2446654381-2295857647-500",
+                        "propriedades":  [
+                                             "7-Zip 26.06 (x64 edition)",
+                                             "26.06.00.0",
+                                             "1033",
+                                             "0",
+                                             "Igor Pavlov",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "7B32333137304636392D343043312D323730322D323630362D3030303030313030303030307D3030303066393430353165626362386538313933303338656462613231623130626431333030303030393034",
+                        "mensagem":  "O Windows Installer reconfigurou o produto. Nome do Produto: 7-Zip 26.06 (x64 edition). Versão do Produto: 26.06.00.0. Idioma do Produto: 1033. Fabricante: Igor Pavlov. Status de erro ou êxito da reconfiguração: 0."
+                    },
+                    {
+                        "id":  1042,
+                        "registro":  45,
+                        "utc":  "2026-11-30T20:30:42.5890893Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-18",
+                        "propriedades":  [
+                                             "{23170F69-40C1-2702-2606-000001000000}",
+                                             "4376",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "",
+                        "mensagem":  "Terminando uma transação do Windows Installer: {23170F69-40C1-2702-2606-000001000000}. ID de Processo do Cliente: 4376."
+                    },
+                    {
+                        "id":  1040,
+                        "registro":  47,
+                        "utc":  "2026-11-30T20:30:43.6711013Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-21-2411767654-2446654381-2295857647-500",
+                        "propriedades":  [
+                                             "{23170F69-40C1-2702-2606-000001000000}",
+                                             "5176",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "",
+                        "mensagem":  "Iniciando uma transação do Windows Installer: {23170F69-40C1-2702-2606-000001000000}. ID de Processo do Cliente: 5176."
+                    },
+                    {
+                        "id":  11724,
+                        "registro":  48,
+                        "utc":  "2026-11-30T20:30:43.9746634Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-21-2411767654-2446654381-2295857647-500",
+                        "propriedades":  [
+                                             "Product: 7-Zip 26.06 (x64 edition) -- Removal completed successfully.",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "7B32333137304636392D343043312D323730322D323630362D3030303030313030303030307D",
+                        "mensagem":  "Product: 7-Zip 26.06 (x64 edition) -- Removal completed successfully."
+                    },
+                    {
+                        "id":  1034,
+                        "registro":  49,
+                        "utc":  "2026-11-30T20:30:43.9750467Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-21-2411767654-2446654381-2295857647-500",
+                        "propriedades":  [
+                                             "7-Zip 26.06 (x64 edition)",
+                                             "26.06.00.0",
+                                             "1033",
+                                             "0",
+                                             "Igor Pavlov",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "7B32333137304636392D343043312D323730322D323630362D3030303030313030303030307D3030303066393430353165626362386538313933303338656462613231623130626431333030303030393034",
+                        "mensagem":  "O Windows Installer removeu o produto. Nome do Produto: 7-Zip 26.06 (x64 edition). Versão do Produto: 26.06.00.0. Idioma do Produto: 1033. Fabricante: Igor Pavlov. Status de erro ou êxito da remoção: 0."
+                    },
+                    {
+                        "id":  1042,
+                        "registro":  50,
+                        "utc":  "2026-11-30T20:30:43.9861939Z",
+                        "pidEscritor":  3144,
+                        "usuario":  "S-1-5-18",
+                        "propriedades":  [
+                                             "{23170F69-40C1-2702-2606-000001000000}",
+                                             "5176",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)",
+                                             "(NULL)"
+                                         ],
+                        "binario":  "",
+                        "mensagem":  "Terminando uma transação do Windows Installer: {23170F69-40C1-2702-2606-000001000000}. ID de Processo do Cliente: 5176."
+                    }
+                ]
+}

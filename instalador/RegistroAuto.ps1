@@ -20,6 +20,23 @@ function Close-EstratoRegistryBaseline {
     }
 }
 
+# Before and after of a value or key another process wrote, for review only.
+function Get-EstratoObservedRegistryPair {
+    [CmdletBinding()]param([Parameter(Mandatory)]$Baseline,[Parameter(Mandatory)]$Item)
+    $isValue = $Item.kind -eq 'value'
+    $path = [string]$Item.chave
+    $name = [string]$Item.nomeValor
+    $expected = if ($isValue) {'R|'+$path+'|'+$name} else {'K|'+$path}
+    if ($Item.kind -notin 'key','value' -or $expected -ne [string]$Item.chaveEstado) { return [pscustomobject]@{Issue='Identidade de Registro incompatível.'} }
+    $problem = $Baseline.Before.Problem($path,$name,$isValue)
+    if (!$problem) { $problem = $Baseline.After.Problem($path,$name,$isValue) }
+    if ($problem) { return [pscustomobject]@{Issue=$problem} }
+    [pscustomobject]@{
+        Issue=''; Bucket=$(if ($isValue) {'Values'} else {'Keys'}); StateKey=$expected.Substring(2)
+        Before=$Baseline.Before.Lookup($path,$name,$isValue); After=$Baseline.After.Lookup($path,$name,$isValue)
+    }
+}
+
 function Get-EstratoRegistryStates {
     [CmdletBinding()]param([Parameter(Mandatory)]$Baseline,[Parameter(Mandatory)]$Evidence)
     if (!$Baseline.Before -or !$Baseline.After) { throw 'Falta uma das leituras de configurações do Registro.' }

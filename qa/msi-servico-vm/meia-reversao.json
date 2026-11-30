@@ -1,0 +1,58 @@
+﻿{
+    "descricao":  "Meia reversao simulada no convidado: apagados Program Files\\7-Zip, atalhos do menu Iniciar comum, HKLM64\\SOFTWARE\\7-Zip, Uninstall\\{23170F69-40C1-2702-2606-000001000000}, App Paths\\7zFM.exe e o valor Approved do CLSID {23170F69-40C1-278A-1000-000100020000}. O registro do Windows Installer (UserData, Classes\\Installer, C:\\Windows\\Installer) ficou intacto. Depois: /i do mesmo pacote, /fa, nova meia reversao e /x.",
+    "comandos":  [
+                     "msiexec /i 7z2606-x64.msi /qn /norestart /l*v",
+                     "msiexec /fa {23170F69-40C1-2702-2606-000001000000} /qn /norestart /l*v",
+                     "msiexec /x {23170F69-40C1-2702-2606-000001000000} /qn /norestart /l*v"
+                 ],
+    "passos":  [
+                   {
+                       "passo":  "reinstalar",
+                       "linhas":  971,
+                       "fileCopy":  106,
+                       "fileRemove":  0,
+                       "regAddValue":  9,
+                       "regRemove":  0,
+                       "estados":  [
+                                       "MSI_LUA: Setting AdminUser property to 1 because the product is already installed managed and per-machine",
+                                       "Feature: Complete; Installed: Local;   Request: Null;   Action: Null",
+                                       "Component: InstallRegLM; Installed: Local;   Request: Null;   Action: Local",
+                                       "Component: InstallRegApproved; Installed: Local;   Request: Null;   Action: Local",
+                                       "Component: InstallRegAppPath; Installed: Local;   Request: Null;   Action: Local",
+                                       "Component: ShellExt; Installed: Local;   Request: Null;   Action: Local"
+                                   ]
+                   },
+                   {
+                       "passo":  "reparar",
+                       "linhas":  1374,
+                       "fileCopy":  106,
+                       "fileRemove":  0,
+                       "regAddValue":  0,
+                       "regRemove":  0,
+                       "estados":  [
+                                       "MSI_LUA: Setting AdminUser property to 1 because the product is already installed managed and per-machine",
+                                       "Feature: Complete; Installed: Local;   Request: Reinstall;   Action: Reinstall",
+                                       "Component: InstallRegLM; Installed: Local;   Request: Local;   Action: Local",
+                                       "Component: InstallRegApproved; Installed: Local;   Request: Local;   Action: Local",
+                                       "Component: InstallRegAppPath; Installed: Local;   Request: Local;   Action: Local",
+                                       "Component: ShellExt; Installed: Local;   Request: Local;   Action: Local"
+                                   ]
+                   },
+                   {
+                       "passo":  "desinstalar",
+                       "linhas":  985,
+                       "fileCopy":  0,
+                       "fileRemove":  106,
+                       "regAddValue":  0,
+                       "regRemove":  16,
+                       "estados":  [
+                                       "MSI_LUA: Setting AdminUser property to 1 because the product is already installed managed and per-machine",
+                                       "Feature: Complete; Installed: Local;   Request: Absent;   Action: Absent",
+                                       "Component: InstallRegLM; Installed: Local;   Request: Absent;   Action: Absent",
+                                       "Component: InstallRegApproved; Installed: Local;   Request: Absent;   Action: Absent",
+                                       "Component: InstallRegAppPath; Installed: Local;   Request: Absent;   Action: Absent",
+                                       "Component: ShellExt; Installed: Local;   Request: Absent;   Action: Absent"
+                                   ]
+                   }
+               ]
+}

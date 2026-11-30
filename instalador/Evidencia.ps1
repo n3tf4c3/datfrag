@@ -24,6 +24,7 @@ function Get-EstratoEvidencia {
             processos = $resultado.processos.ToArray(); modulos = $resultado.modulos.ToArray()
             itens = $resultado.itens.ToArray(); mapa = $resultado.mapa; congelados=$resultado.congelados
             candidatosPacote=$resultado.candidatosPacote
+            servicoMsi = $resultado.servicoMsi.ToArray(); mutacoesMsiForaDaArvore = $resultado.mutacoesMsiForaDaArvore
         }
     } finally { $usuario.Dispose() }
 }
@@ -45,7 +46,7 @@ namespace Estrato.Captura {
         public int indice, pid, indicePai, pidPai;
         public long inicioFileTime, fimFileTime;
         public string nome, imagem, usuario, bits, exitStatus, peakWorkingSet, peakPrivateBytes;
-        internal bool selecionado, iniciou, encerrou;
+        internal bool selecionado, iniciou, encerrou, servicoMsi;
         internal List<string> imagens = new List<string>();
     }
 
@@ -57,6 +58,8 @@ namespace Estrato.Captura {
         public bool amostraAntesDaPaginacao;
         public string observacao;
         public string ioSistema;
+        // Gravado pelo serviço do Windows Installer enquanto a árvore estava ativa. Nunca elegível.
+        public bool servicoMsi;
         internal Item NoFechamento(long length) {
             var copy=(Item)MemberwiseClone();
             copy.conflito=false;copy.motivo=null;copy.terceiros=new string[0];copy.tamanhoDescarga=length;
@@ -78,6 +81,9 @@ namespace Estrato.Captura {
         public readonly System.Collections.Hashtable congelados = new System.Collections.Hashtable(StringComparer.OrdinalIgnoreCase);
         // Candidatos sem autoridade até o confronto com um pacote de conteúdo conhecido.
         public readonly System.Collections.Hashtable candidatosPacote = new System.Collections.Hashtable(StringComparer.OrdinalIgnoreCase);
+        // Serviço msiexec.exe filho de services.exe e seus descendentes (servidores de ações personalizadas).
+        public readonly List<Processo> servicoMsi = new List<Processo>();
+        public int mutacoesMsiForaDaArvore;
     }
 
     internal sealed class Entrada {
@@ -91,6 +97,10 @@ namespace Estrato.Captura {
         public readonly SortedSet<string> autores = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
         public readonly SortedSet<string> outrosAutores = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
         public readonly List<string> operacoes = new List<string>();
+        public bool msi;
+        public string acaoMsi;
+        public readonly SortedSet<string> autoresMsi = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+        public readonly List<string> operacoesMsi = new List<string>();
     }
 
     internal sealed class EscritaDoPacote {
@@ -161,6 +171,8 @@ namespace Estrato.Captura {
         string fimInventario;
         int coletor;
         bool inventarioFechado;
+        // Processos da árvore vivos no ponto atual do rastreamento (Process Start menos Process Exit).
+        int arvoreAtiva;
         System.Collections.IDictionary sondasAtalhos;
 
         LeitorXml(int pid, string nome, long inicio, bool integral, string usuario, string sid) {
@@ -320,6 +332,31 @@ namespace Estrato.Captura {
                 }
             }
             resultado.modulos.AddRange(resultado.processos.SelectMany(p=>p.imagens).Distinct(Igual));
+            SelecionarServicoMsi(filhos);
+        }
+        // The Windows Installer service runs the execute sequence for every client.
+        // Identity: System32\msiexec.exe started by System32\services.exe, plus its
+        // custom action servers and the processes they start. Never part of the tree.
+        void SelecionarServicoMsi(ILookup<int,Processo> filhos) {
+            string msiexec=Path.Combine(Environment.SystemDirectory,"msiexec.exe");
+            string services=Path.Combine(Environment.SystemDirectory,"services.exe");
+            var fila=new Queue<Processo>();
+            foreach(var p in processos.Values) {
+                Processo pai;
+                if(p.selecionado || !Mesmo(p.nome,"msiexec.exe") || !Mesmo(p.imagem,msiexec))continue;
+                if(!processos.TryGetValue(p.indicePai,out pai) || pai.pid!=p.pidPai ||
+                   !Mesmo(pai.nome,"services.exe") || !Mesmo(pai.imagem,services))continue;
+                p.servicoMsi=true;fila.Enqueue(p);
+            }
+            while(fila.Count>0) {
+                var pai=fila.Dequeue();
+                resultado.servicoMsi.Add(pai);
+                foreach(var filho in filhos[pai.indice]) {
+                    if(filho==pai || filho.selecionado || filho.servicoMsi || filho.pidPai!=pai.pid ||
+                       filho.inicioFileTime<pai.inicioFileTime || (pai.fimFileTime>0 && filho.inicioFileTime>pai.fimFileTime))continue;
+                    filho.servicoMsi=true;fila.Enqueue(filho);
+                }
+            }
         }
         void LerEvento(XmlElement doc) {
             string op=Campo(doc,"Operation"), path=Campo(doc,"Path"), status=Campo(doc,"Result"), detalhe=Campo(doc,"Detail");
@@ -352,10 +389,11 @@ namespace Estrato.Captura {
             }
             if(p.selecionado && Mesmo(op,"Process Start")) {
                 if(p.iniciou || p.encerrou || !Mesmo(status,"SUCCESS"))Invalidar("Evento de criação de processo inconsistente.");
-                p.iniciou=true;return;
+                p.iniciou=true;arvoreAtiva++;return;
             }
             if(p.selecionado && Mesmo(op,"Process Exit")) {
                 if(!p.iniciou || p.encerrou || !Mesmo(status,"SUCCESS"))Invalidar("Evento de saída de processo inconsistente.");
+                if(p.iniciou && !p.encerrou)arvoreAtiva--;
                 p.encerrou=true;
                 p.exitStatus=Parametro(detalhe,"Exit Status");
                 p.peakWorkingSet=Parametro(detalhe,"Peak Working Set");
@@ -658,6 +696,15 @@ namespace Estrato.Captura {
                 if(!flush || (eof>=0 && entrada.fimArquivo>=0 && eof!=entrada.fimArquivo))entrada.terceiroForaDaDescarga=true;
                 if(eof>=0)entrada.fimArquivo=eof;
                 if(entrada.outrosAutores.Count<16)entrada.outrosAutores.Add(p.nome+" ("+p.pid+")");
+                if(p.servicoMsi) {
+                    // Only while a tree process is alive. The listing is informative and never authorizes undo.
+                    if(arvoreAtiva>0) {
+                        entrada.msi=true;
+                        if(entrada.acaoMsi==null)entrada.acaoMsi=item.acao;
+                        if(entrada.autoresMsi.Count<16)entrada.autoresMsi.Add(p.nome+" ("+p.pid+")");
+                        if(!entrada.operacoesMsi.Contains(item.acao))entrada.operacoesMsi.Add(item.acao);
+                    } else resultado.mutacoesMsiForaDaArvore++;
+                }
             }
             if(item.acao=="metadados")entrada.item.metadados=true;
             if(entrada.item.acao=="metadados" && item.acao!="metadados" && p.selecionado)entrada.item.acao=item.acao;
@@ -689,7 +736,10 @@ namespace Estrato.Captura {
             if(!integral)Invalidar("O produtor não confirmou captura integral das três categorias, sem descarte ou filtro destrutivo.");
             foreach(var par in objetos) {
                 Entrada e=par.Value;
-                if(!e.proprio)continue;
+                if(!e.proprio) {
+                    if(e.msi && e.item.chaveEstado!="")ItemDoServicoMsi(par.Key,e);
+                    continue;
+                }
                 bool frozen=resultado.integra && inventarioFechado && e.outro && !e.terceiroForaDaDescarga &&
                     e.item.kind=="file" && e.operacoes.FirstOrDefault()=="criado" &&
                     e.operacoes.All(op=>op=="criado" || op=="alterado" || op=="metadados") &&
@@ -723,6 +773,22 @@ namespace Estrato.Captura {
                 }
                 if(e.item.chaveEstado!="")resultado.mapa[par.Key]=new Autoria{Owned=resultado.integra && !e.item.conflito,Foreign=e.outro || e.item.conflito};
             }
+        }
+        // An object only the Windows Installer service changed while the tree was alive.
+        // It is listed for review with its own reason and an explicit foreign authorship.
+        void ItemDoServicoMsi(string chave,Entrada e) {
+            var item=e.item;
+            item.servicoMsi=true;
+            item.acao=e.operacoesMsi.Contains("removido") && e.operacoesMsi.Contains("criado") ? "múltiplas" : e.acaoMsi;
+            // Keep a coverage detail recorded by the parser (WOW64 view, alternate stream).
+            if(!string.IsNullOrEmpty(item.motivo))item.observacao=item.motivo;
+            item.motivo="Gravado pelo serviço Windows Installer, fora da árvore acompanhada.";
+            item.conflito=true;
+            item.processos=e.autoresMsi.ToArray();
+            item.terceiros=e.outrosAutores.Where(a=>!e.autoresMsi.Contains(a)).ToArray();
+            item.operacoes=e.operacoesMsi.ToArray();
+            resultado.itens.Add(item);
+            resultado.mapa[chave]=new Autoria{Owned=false,Foreign=true};
         }
     }
 }

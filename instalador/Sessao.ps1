@@ -342,7 +342,13 @@ function New-EstratoInstallation {
             $e.avisos+=@('Um processo atribuído ainda estava em execução quando a fotografia final começou.')
         }
         if($automatic){
-            $comparison=Get-EstratoAutomaticComparison $e $files $registry $id -Pacote7Zip:($null -ne $pacote -and $code -eq 0) -Atalhos $atalhos -ApprovedMarker $approvedMarker
+            $msi=$null
+            if(@($e.servicoMsi).Count){
+                $transacoes=@();$erroLog=''
+                try{$transacoes=@(Get-EstratoMsiTransactions $startedAt.UtcDateTime)}catch{$erroLog=$_.Exception.GetBaseException().Message}
+                $msi=Resolve-EstratoMsiLink $transacoes $e.processos $e.servicoMsi $erroLog
+            }
+            $comparison=Get-EstratoAutomaticComparison $e $files $registry $id -Pacote7Zip:($null -ne $pacote -and $code -eq 0) -Atalhos $atalhos -ApprovedMarker $approvedMarker -Msi $msi
             $changes=$comparison.Changes;$authority=$comparison.Authority;$activity=$comparison.Items
             $warnings=@($e.avisos)+@($comparison.Warnings)
         }else{
@@ -361,7 +367,7 @@ function New-EstratoInstallation {
             if(!$probeMessages.Count){$probeMessages=@('Eventos de controle de início/fim ausentes no arquivo ou Registro. A reversão foi bloqueada.')}
             $warnings+=$probeMessages
         }
-        if($ext -eq '.msi'){$warnings+='Ações executadas por um serviço MSI preexistente podem ficar sem vínculo com a árvore iniciada.'}
+        if($ext -eq '.msi' -and !($automatic -and $comparison.Msi)){$warnings+='Ações executadas por um serviço MSI preexistente podem ficar sem vínculo com a árvore iniciada.'}
         $bundle=[pscustomobject]@{
             Versao=1;Id=$id;Nome=[IO.Path]::GetFileName($setup);SHA256=$setupHash
             Inicio=$startedAt.ToString('o');Fim=[DateTimeOffset]::Now.ToString('o');ExitCode=$code
@@ -374,6 +380,7 @@ function New-EstratoInstallation {
             $bundle | Add-Member NoteProperty Modo 'Automatico'
             $bundle | Add-Member NoteProperty CoberturaArquivos ([string]$files.Mode)
             $bundle | Add-Member NoteProperty VolumesVSS (@($files.Volumes))
+            if($comparison.Msi){$bundle | Add-Member NoteProperty Msi $comparison.Msi}
             Close-EstratoRegistryBaseline -Baseline $registry
             $registry=$null
             Close-EstratoFileBaseline -Baseline $files

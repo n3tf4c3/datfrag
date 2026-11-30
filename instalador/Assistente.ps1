@@ -215,7 +215,7 @@ function MostrarSessao($s){
             $resultado=$s.Resultados[$v.Id] -split ' · ',2
             $ok=NomeDoEstado $resultado[0];$motivo=$resultado[1]
         }
-        if($v.Eligible -and $v.Kind -eq 'RegistryValue' -and $v.Name -eq 'DisplayName' -and
+        if(($v.Eligible -or $v.Origem -eq 'ServicoMsi') -and $v.Kind -eq 'RegistryValue' -and $v.Name -eq 'DisplayName' -and
             $v.Path -match '^HK(?:CU|LM)(?:32|64)\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\[^\\]+$' -and
             $v.After.Type -eq 1 -and $v.After.Data){
             $nomesRegistrados+=($d.Depois -replace '^REG_SZ · ','') -replace '[\p{C}]',''
@@ -262,6 +262,7 @@ function MostrarSessao($s){
     $limpeza=if(!$s.Integra){'A limpeza exige uma sessão íntegra.'}
         elseif(!$limpar.Enabled){'Esta sessão não tem itens reversíveis.'}
         else{'Para limpar resíduos, use o histórico desta sessão.'}
+    if($s.Msi -and $s.Msi.Itens){$limpeza+=' Os itens do Windows Installer saem pelo desinstalador do Windows.'}
     $orientacao.Text=$onde+' '+$limpeza
 }
 function Aplicar([bool]$Tudo){
