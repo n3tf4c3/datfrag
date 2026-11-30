@@ -136,7 +136,8 @@ namespace Estrato.Captura {
     }
 
     public sealed class LeitorXml {
-        const long MaxBytes = 1024L * 1024 * 1024;
+        // Também limita a conferência das sondas em Sessao.ps1 (Test-EstratoProbes).
+        public const long MaxBytes = 1024L * 1024 * 1024;
         const int MaxProcessos = 32768, MaxModulos = 150000, MaxObjetos = 200000, MaxEventos = 2500000;
         static readonly StringComparer Igual = StringComparer.OrdinalIgnoreCase;
         static readonly Regex Abertura = new Regex(@"(?:^|,\s*)OpenResult:\s*(Created|Opened|Overwritten|Superseded)(?:,|$)",RegexOptions.IgnoreCase);
