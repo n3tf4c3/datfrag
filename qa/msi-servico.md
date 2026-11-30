@@ -109,10 +109,15 @@ Na tentativa 2, a VM rodou o protótipo antes da correção da hora do filtro. A
 - Cada um desses testes falhou ao desligar a mudança que ele protege.
 - `Resolve-EstratoMsiLink` com o log e os horários reais da tentativa 3 resultou em vínculo com o cliente 6120.
 - `powershell.exe -NoProfile -NonInteractive -File .\Testar-DatFrag.ps1` passou 12/12 sobre `8f39e75`, no PowerShell do usuário (painel Terminal do app Claude, fora da sandbox).
-- Numa quarta VM, a validação de ponta a ponta com a correção não chegou a gravar a sessão. `Test-EstratoProbes` (`instalador/Sessao.ps1`) lia o XML com `MaxCharactersInDocument=512MB`, e o trace daquela instalação passou desse limite. Os traces de MSI num Windows Server recém-instalado ficaram entre 579 e 597 MB. Esse limite já existia antes do protótipo. O PR #6 alinhou a conferência ao limite de 1 GiB do `LeitorXml`, mas a validação de ponta a ponta não foi refeita.
+- Numa quarta VM, a validação de ponta a ponta com a correção não chegou a gravar a sessão. `Test-EstratoProbes` (`instalador/Sessao.ps1`) lia o XML com `MaxCharactersInDocument=512MB`, e o trace daquela instalação passou desse limite. Os traces de MSI num Windows Server recém-instalado ficaram entre 579 e 597 MB. Esse limite já existia antes do protótipo. O PR #6 alinhou a conferência ao limite de 1 GiB do `LeitorXml`.
+- Numa quinta VM, sobre `4fb3a65`, a validação de ponta a ponta passou com um trace de 866.514.233 bytes (826 MiB), acima do antigo limite de 512 MiB e abaixo de 1 GiB ([resultado](msi-servico-vm/validacao-trace-grande.json)). O convidado rodou `New-EstratoInstallation` com o MSI em `/qn`, depois `Undo-EstratoInstallation -All`, o mesmo caminho do botão "Limpar pelo histórico", e por fim o `msiexec /x`.
+  - A sessão ficou íntegra, com saída 0, em 3 min 15 s. As sondas de início e fim foram achadas no XML.
+  - O vínculo foi confirmado: o 1040 e o 1042 foram gravados pelo serviço (PID 5900) e trazem o cliente 5856, raiz da árvore.
+  - O histórico listou 491 itens do serviço e 139 diferenças (108 arquivos, 2 pastas, 2 chaves e 27 valores), nenhuma elegível, e identificou o produto "7-Zip 26.06 (x64 edition)".
+  - A limpeza pelo histórico bloqueou as 139 diferenças e deixou o produto instalado, com 106 arquivos. O histórico reaberto manteve as 139 diferenças, o tamanho do trace e o resumo do vínculo.
+  - O `msiexec /x` removeu o produto com saída 0, sem deixar arquivos em `Program Files\7-Zip`.
 
 ## Pendências
 
-- A validação de ponta a ponta numa VM, com um trace de MSI acima de 512 MiB, ainda precisa ser refeita.
 - A opção C depende de decisão.
 - Dentro do app Claude, `qa/Estados.Arquivos.ps1` falha também num export limpo de HEAD ("Este objeto não pode ser aberto em uma transação"), e passa no terminal do Windows. A causa provável é a virtualização do pacote MSIX do app sobre os processos que ele inicia.
