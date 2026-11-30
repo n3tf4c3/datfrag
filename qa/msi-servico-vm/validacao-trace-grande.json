@@ -1,0 +1,108 @@
+{
+    "ensaio":  "c6fe7d80b19644cbbd8daedc9cd204a7",
+    "commit":  "4fb3a65dcf0f6e7e4d682f68cf50b0438928af90",
+    "msi":  "6DC822569E777D9A3ECD5FFCBC22B55600AF87E6C5D9810A64E8566CF5A4AF9F",
+    "procmon":  "AA0B10E936FEEA464348695F8A85A2DCAFD2CB3DABD1D47D8A57E7594783B27B",
+    "observacao":  "Quinta VM VMware descartavel sem rede (Windows Server 2025 Evaluation), 30/11/2026. O convidado rodou New-EstratoInstallation do commit indicado com o MSI do 7-Zip 26.06 x64 em /qn, depois Undo-EstratoInstallation -All (o mesmo caminho do botao Limpar pelo historico), reabriu o historico e removeu o produto com msiexec /x. Estado do produto: -1 ausente, 5 instalado.",
+    "resultado":  {
+                      "antes":  {
+                                    "estado":  -1,
+                                    "arquivos":  0
+                                },
+                      "trace":  {
+                                    "bytes":  866514233,
+                                    "mib":  826.4,
+                                    "limiteAntigo":  536870912,
+                                    "acimaDoLimiteAntigo":  true,
+                                    "limiteLeitor":  1073741824,
+                                    "dentroDoLimiteLeitor":  true,
+                                    "duracaoSessaoSeg":  195
+                                },
+                      "sessao":  {
+                                     "id":  "dd303353d83d41578a396753dee6ca34",
+                                     "integra":  true,
+                                     "saida":  0,
+                                     "mudancas":  139,
+                                     "elegiveis":  0,
+                                     "doServicoMsi":  139,
+                                     "atividade":  493,
+                                     "atividadeServicoMsi":  491,
+                                     "catalogo":  0,
+                                     "processos":  [
+                                                       "msiexec.exe 5856"
+                                                   ],
+                                     "avisos":  [
+                                                    "O serviço Windows Installer gravou 491 item(ns) na transação pedida por esta sessão. Eles aparecem como não elegíveis: o registro do produto no Windows Installer fica fora do catálogo, e desfazer só uma parte deixaria o produto registrado pela metade. Para remover o produto, use o desinstalador do Windows."
+                                                ],
+                                     "msi":  {
+                                                 "estado":  "Vinculada",
+                                                 "motivo":  "Transação pedida pela árvore (cliente PID 5856).",
+                                                 "clientes":  [
+                                                                  5856
+                                                              ],
+                                                 "servico":  [
+                                                                 5900
+                                                             ],
+                                                 "itens":  491,
+                                                 "diferencas":  139,
+                                                 "produtos":  [
+                                                                  "{23170F69-40C1-2702-2606-000001000000} 7-Zip 26.06 (x64 edition)"
+                                                              ],
+                                                 "aviso":  "O serviço Windows Installer gravou 491 item(ns) na transação pedida por esta sessão. Eles aparecem como não elegíveis: o registro do produto no Windows Installer fica fora do catálogo, e desfazer só uma parte deixaria o produto registrado pela metade. Para remover o produto, use o desinstalador do Windows.",
+                                                 "transacoes":  [
+                                                                    "1040 cliente 5856 escritor 5900",
+                                                                    "1042 cliente 5856 escritor 5900"
+                                                                ]
+                                             },
+                                     "grupos":  [
+                                                    "Directory, Created, False = 2",
+                                                    "File, Created, False = 108",
+                                                    "RegistryKey, Created, False = 2",
+                                                    "RegistryValue, Created, False = 27"
+                                                ],
+                                     "motivos":  [
+                                                     "139 x Gravado pelo serviço Windows Installer na transação pedida pela árvore (cliente PID 5856). Para remover o produto, use o desinstalador do Windows."
+                                                 ],
+                                     "amostra":  [
+                                                     "File Created C:\\Program Files\\7-Zip\\Lang\\sa.txt",
+                                                     "File Created C:\\Program Files\\7-Zip\\7z.sfx",
+                                                     "File Created C:\\Program Files\\7-Zip\\Lang\\kab.txt",
+                                                     "File Created C:\\Program Files\\7-Zip\\7-zip.dll",
+                                                     "File Created C:\\Program Files\\7-Zip\\7zG.exe",
+                                                     "File Created C:\\Program Files\\7-Zip\\Lang\\vi.txt",
+                                                     "File Created C:\\Program Files\\7-Zip\\Lang\\mng2.txt",
+                                                     "File Created C:\\Program Files\\7-Zip\\Lang\\nn.txt",
+                                                     "File Created C:\\Program Files\\7-Zip\\Lang\\ar.txt",
+                                                     "File Created C:\\Program Files\\7-Zip\\Lang\\mr.txt",
+                                                     "File Created C:\\Program Files\\7-Zip\\Lang\\tr.txt",
+                                                     "File Created C:\\Program Files\\7-Zip\\Lang\\va.txt"
+                                                 ],
+                                     "atividadeMotivos":  [
+                                                              "491 x Gravado pelo serviço Windows Installer na transação pedida pela árvore (cliente PID 5856). Para remover o produto, use o desinstalador do Windows.",
+                                                              "1 x Outro processo modificou o objeto ou um ancestral durante a sessão.",
+                                                              "1 x Área fora das configurações de aplicativos cobertas pelo DatFrag."
+                                                          ]
+                                 },
+                      "instalado":  {
+                                        "estado":  5,
+                                        "arquivos":  106
+                                    },
+                      "limpeza":  [
+                                      "Blocked = 139"
+                                  ],
+                      "depoisDaLimpeza":  {
+                                              "estado":  5,
+                                              "arquivos":  106
+                                          },
+                      "reaberta":  {
+                                       "mudancas":  139,
+                                       "traceBytes":  866514233,
+                                       "msi":  "Vinculada 491"
+                                   },
+                      "desinstalador":  {
+                                            "saida":  0,
+                                            "estado":  -1,
+                                            "arquivos":  0
+                                        }
+                  }
+}
