@@ -9,21 +9,26 @@ $original='DC0493429FE28136FCB177A0E77C9875CBB3B0BFF5F2F8EEBA4DF302E98CEF76'
 function Get-EstratoRegistryStates($Baseline,$Evidence){return $Baseline}
 function Get-EstratoAutoFilePair($Baseline,$Target){return $Baseline}
 function Conferir($caso,[bool]$esperado,[bool]$pacote=$true,[string]$arquivo='7z.exe',[string]$hash=$original,
-    [long]$cobertos=574464,[bool]$preexistente=$false,[bool]$integra=$true,[bool]$candidato=$true){
+    [long]$cobertos=-1,[bool]$preexistente=$false,[bool]$integra=$true,[bool]$candidato=$true,
+    [bool]$amostraAntes=$false,[bool]$amostraConfere=$false){
     $path=[IO.Path]::Combine($raiz,$arquivo)
     $token='F|'+$path
+    $tamanho=if([IO.Path]::GetExtension($arquivo) -eq '.lnk'){1529}else{574464}
+    if($cobertos -lt 0){$cobertos=$tamanho}
     $item=[pscustomobject]@{alvo='Arquivo';caminho=$path;chaveEstado=$token;operacoes=@('criado','alterado');conflito=$true;motivo='Outro escritor';observacao=''}
     $e=@{integra=$integra;itens=@($item);congelados=@{};candidatosPacote=@{};mapa=@{}}
     $e.mapa[$token]=[pscustomobject]@{Owned=$false;Foreign=$true}
-    if($candidato){$e.candidatosPacote[$token]=[pscustomobject]@{tamanhoDescarga=$cobertos}}
-    $estado=@{Kind='File';Path=$path;Name='';Hash=$hash;Size=574464;Fingerprint=$hash}
+    if($candidato){$e.candidatosPacote[$token]=[pscustomobject]@{tamanhoDescarga=$cobertos;amostraAntesDaPaginacao=$amostraAntes}}
+    $estado=@{Kind='File';Path=$path;Name='';Hash=$hash;Size=$tamanho;Fingerprint=$hash}
     $par=@{Warnings=@();Before=$null;After=$estado}
     if($preexistente){$par.Before=$estado}
     $antes=@{Keys=@{};Values=@{};Issues=@()}
     $depois=@{Keys=@{};Values=@{};Issues=@()}
     $depois.Values['HKLM64\SOFTWARE\7-Zip|Path64']=@{Kind='RegistryValue';Type=1;Data=[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($raiz+'\'+[char]0))}
     $registro=@{Aliases=@{};Before=$antes;After=$depois;Warnings=@()}
-    $r=Get-EstratoAutomaticComparison $e $par $registro 'qa' -Pacote7Zip:$pacote
+    $atalhos=[pscustomobject]@{Confere=$amostraConfere}
+    $atalhos | Add-Member ScriptMethod Matches {param($estadoFinal) $this.Confere -and $null -ne $estadoFinal}
+    $r=Get-EstratoAutomaticComparison $e $par $registro 'qa' -Pacote7Zip:$pacote -Atalhos $atalhos
     if($r.Authority.Objetos.ContainsKey($token) -ne $esperado){throw ('Autorização incorreta em '+$caso)}
 }
 Conferir 'conteúdo do pacote' $true
@@ -35,6 +40,12 @@ Conferir 'arquivo já existente' $false -preexistente $true
 Conferir 'captura incompleta' $false -integra $false
 Conferir 'escritor externo com bytes idênticos' $false -candidato $false
 Conferir 'atalho gerado fora do pacote' $false -arquivo '7-Zip Help.lnk'
+Conferir 'atalho com amostra anterior compatível' $true -arquivo '7-Zip Help.lnk' -amostraAntes $true -amostraConfere $true
+Conferir 'atalho com amostra tardia' $false -arquivo '7-Zip Help.lnk' -amostraConfere $true
+Conferir 'atalho com identidade ou conteúdo divergente' $false -arquivo '7-Zip Help.lnk' -amostraAntes $true
+Conferir 'atalho de um instalador diferente' $false -arquivo '7-Zip Help.lnk' -amostraAntes $true -amostraConfere $true -pacote $false
+Conferir 'atalho com escrita concorrente' $false -arquivo '7-Zip Help.lnk' -amostraAntes $true -amostraConfere $true -candidato $false
+Conferir 'atalho já existente apesar da amostra' $false -arquivo '7-Zip Help.lnk' -amostraAntes $true -amostraConfere $true -preexistente $true
 
 # O catálogo exige autoria durante a instalação e um marcador para a revisão posterior.
 foreach($vista in '32','64'){

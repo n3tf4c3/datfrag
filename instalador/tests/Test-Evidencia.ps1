@@ -54,9 +54,9 @@ try {
     $base=$ev.Replace((Evento 10 123 setup.exe 'Process Exit'),($created+(Evento 10 123 setup.exe 'Process Exit')))
     $probe=Evento 30 $PID coletor.exe WriteFile $fence
     $paging=Evento 31 4 System WriteFile $fp 'Offset: 0, Length: 16, I/O Flags: Non-cached, Paging I/O, Synchronous Paging I/O'
-    function Janela([string]$events) {
+    function Janela([string]$events,[Collections.IDictionary]$sondas) {
         [IO.File]::WriteAllText($arquivoTeste, "<procmon><processlist>$tFence</processlist><eventlist>$events</eventlist></procmon>")
-        Get-EstratoEvidencia -Xml $arquivoTeste -RaizPid 123 -RaizNome setup.exe -CapturaIntegral -FimInventario $fence
+        Get-EstratoEvidencia -Xml $arquivoTeste -RaizPid 123 -RaizNome setup.exe -CapturaIntegral -FimInventario $fence -SondasAtalhos $sondas
     }
     $r=Janela ($base+$probe+$paging)
     function IoSistema($resultado){($resultado.itens|Where-Object caminho -eq $fp).ioSistema}
@@ -75,6 +75,28 @@ try {
     $token='F|'+$fp
     $r=Janela ($criadoEscrito+$descarga)
     Assert ($r.mapa[$token].Foreign -and !$r.congelados.ContainsKey($token) -and $r.candidatosPacote[$token].tamanhoDescarga -eq 16) 'A escrita integral deve exigir uma prova separada do pacote.'
+    $atalho='C:\Prova\7-Zip Help.lnk'
+    $tokenAtalho='F|'+$atalho
+    $marcaAtalho='C:\Prova\atalho-1.probe'
+    $amostra=Evento 30 $PID coletor.exe WriteFile $marcaAtalho
+    $sondas=@{$marcaAtalho=$atalho}
+    $instalacaoAtalho=$criadoEscrito.Replace($fp,$atalho)
+    $descargaAtalho=$descarga.Replace($fp,$atalho)
+    $r=Janela ($instalacaoAtalho+$amostra+$descargaAtalho) $sondas
+    Assert ($r.candidatosPacote[$tokenAtalho].amostraAntesDaPaginacao -and $r.mapa[$tokenAtalho].Foreign) 'A sonda entre a escrita completa e a paginação deveria comprovar a ordem, sem autorizar sozinha.'
+    foreach($eventosAtalho in @(
+        ($instalacaoAtalho+($paging.Replace($fp,$atalho))+$amostra+($eof.Replace($fp,$atalho))+$probe),
+        ($instalacaoAtalho.Replace($escrita.Replace($fp,$atalho),$amostra+$escrita.Replace($fp,$atalho))+$descargaAtalho),
+        ($instalacaoAtalho+$amostra+$amostra+$descargaAtalho),
+        ($instalacaoAtalho+(Evento 20 500 user.exe WriteFile $marcaAtalho)+$descargaAtalho)
+    )){
+        Assert (!(Janela $eventosAtalho $sondas).candidatosPacote[$tokenAtalho].amostraAntesDaPaginacao) 'Uma sonda tardia, prematura, duplicada ou de terceiro recebeu autoridade.'
+    }
+    $escritorDoAtalho=Evento 20 500 user.exe WriteFile $atalho 'Offset: 0, Length: 16'
+    foreach($eventosAtalho in ($instalacaoAtalho+$escritorDoAtalho+$amostra+$descargaAtalho),
+        ($instalacaoAtalho+$amostra+$descargaAtalho+$escritorDoAtalho)){
+        Assert (!(Janela $eventosAtalho $sondas).candidatosPacote.ContainsKey($tokenAtalho)) 'A gravação por terceiro no atalho perdeu o bloqueio.'
+    }
     foreach($extra in (Evento 20 500 user.exe WriteFile $fp 'Offset: 0, Length: 16'),
         (Evento 20 500 user.exe CreateFile $fp 'Desired Access: Generic Write, OpenResult: Opened'),
         (Evento 20 500 user.exe CreateFileMapping $fp 'PageProtection: PAGE_READWRITE' 'FILE LOCKED WITH WRITERS'),
