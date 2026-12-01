@@ -1,0 +1,876 @@
+{
+    "inicio":  "2026-12-01T09:59:46.1732597-03:00",
+    "cenarios":  {
+                     "Portatil":  {
+                                      "antes":  {
+                                                    "autoruns":  {
+                                                                     "presente":  false
+                                                                 },
+                                                    "processos":  [
+
+                                                                  ]
+                                                },
+                                      "procmonAntes":  null,
+                                      "segundos":  368,
+                                      "diagnosticoTrace":  [
+                                                               "eventos=667100",
+                                                               "[2738] ARQ|SearchProtocolHost.exe (7108)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[936] ARQ|powershell.exe (7908)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[412] ARQ|SearchProtocolHost.exe (7108)|CreateFile|SUCCESS|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[339] ARQ|svchost.exe (6400)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Open For Backup, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a, Impersonating: DF-PORTMSI-QA\\Administrador",
+                                                               "[184] ARQ|SearchProtocolHost.exe (7108)|FileSystemControl|NOT REPARSE POINT|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Control: FSCTL_GET_REPARSE_POINT",
+                                                               "[157] ARQ|Explorer.EXE (5752)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[141] ARQ|powershell.exe (8404)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[92] ARQ|SearchProtocolHost.exe (7108)|CreateFile|IS DIRECTORY|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a",
+                                                               "[48] ARQ|svchost.exe (1500)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, Impersonating: AUTORIDADE NT\\SISTEMA",
+                                                               "[33] ARQ|OneDriveSetup.exe (2980)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[22] ARQ|svchost.exe (1500)|FileSystemControl|NOT REPARSE POINT|pasta C:\\Program Files =\u003e C:\\Program Files :: Control: FSCTL_GET_REPARSE_POINT",
+                                                               "[20] ARQ|MsMpEng.exe (3280)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Open For Backup, Disallow Exclusive, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[18] ARQ|svchost.exe (5036)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Open For Free Space Query, Attributes: n/a, ShareMode: None, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[14] ARQ|MsMpEng.exe (3280)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Attributes, Disposition: Open, Options: Open For Backup, Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[13] ARQ|System (4)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Generic Read, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Complete If Oplocked, Attributes: N, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[13] ARQ|System (4)|SetBasicInformationFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: CreationTime: -1, LastAccessTime: -1, LastWriteTime: -1, ChangeTime: -1, FileAttributes: n/a",
+                                                               "[11] ARQ|svchost.exe (1500)|CreateFile|IS DIRECTORY|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a, Impersonating: AUTORIDADE NT\\SISTEMA",
+                                                               "[11] ARQ|svchost.exe (1500)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Open For Backup, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a, Impersonating: AUTORIDADE NT\\SISTEMA",
+                                                               "[11] ARQ|Explorer.EXE (5752)|CreateFile|SUCCESS|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[9] ARQ|powershell.exe (2416)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[8] ARQ|svchost.exe (412)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[7] ARQ|msedgewebview2.exe (5496)|CreateFile|ACCESS DENIED|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a",
+                                                               "[7] ARQ|SearchIndexer.exe (2912)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[6] ARQ|powershell.exe (7996)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[5] ARQ|powershell.exe (8404)|CreateFile|SUCCESS|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[5] ARQ|OneDrive.exe (4612)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[4] ARQ|powershell.exe (8404)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Data/List Directory, Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[4] ARQ|MicrosoftEdgeUpdate.exe (6212)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[4] ARQ|Explorer.EXE (5752)|FileSystemControl|NOT REPARSE POINT|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Control: FSCTL_GET_REPARSE_POINT",
+                                                               "[4] ARQ|SearchProtocolHost.exe (7108)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[4] ARQ|MicrosoftEdgeUpdate.exe (7820)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[3] ARQ|MsMpEng.exe (3280)|FileSystemControl|INVALID PARAMETER|pasta C:\\ =\u003e C:\\ :: Control: 0x9023c (Device:0x9 Function:143 Method: 0)",
+                                                               "[3] ARQ|MicrosoftEdgeUpdate.exe (8520)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[3] ARQ|SearchProtocolHost.exe (7108)|FileSystemControl|OPLOCK HANDLE CLOSED|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Control: FSCTL_REQUEST_OPLOCK",
+                                                               "[3] ARQ|SearchIndexer.exe (2912)|CreateFile|SUCCESS|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[3] ARQ|MicrosoftEdgeUpdate.exe (8156)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[3] ARQ|taskhostw.exe (4228)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[2] ARQ|System (4)|WriteFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Offset: 0, Length: 4.096, I/O Flags: Non-cached, Paging I/O, Synchronous Paging I/O, Priority: Normal",
+                                                               "[2] ARQ|csc.exe (7252)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[2] ARQ|svchost.exe (9176)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[2] ARQ|Explorer.EXE (5752)|CreateFile|IS DIRECTORY|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a",
+                                                               "[2] ARQ|powershell.exe (7996)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[1] REG-INDIRETA|svchost.exe (3080)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{d3699cda-5fa5-1ce5-84c2-9cbd25b8177b} =\u003e \\REGISTRY\\A\\{d3699cda-5fa5-1ce5-84c2-9cbd25b8177b} :: Hive Path: C:\\WINDOWS\\appcompat\\programs\\Amcache.hve",
+                                                               "[1] ARQ|VssEstrato.exe (6112)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[1] REG-INDIRETA|svchost.exe (3080)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{6f9b712f-382a-a95e-64fb-d9c9b44594cf} =\u003e \\REGISTRY\\A\\{6f9b712f-382a-a95e-64fb-d9c9b44594cf} :: Hive Path: C:\\WINDOWS\\appcompat\\programs\\Amcache.hve",
+                                                               "[1] REG-INDIRETA|svchost.exe (3080)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{fbbc9b47-e02c-77eb-15d7-0e50d908eee2} =\u003e \\REGISTRY\\A\\{fbbc9b47-e02c-77eb-15d7-0e50d908eee2} :: Hive Path: C:\\WINDOWS\\appcompat\\programs\\Amcache.hve",
+                                                               "[1] REG-INDIRETA|svchost.exe (3080)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{bea4062b-8847-d262-8917-65e5280e44b6} =\u003e \\REGISTRY\\A\\{bea4062b-8847-d262-8917-65e5280e44b6} :: Hive Path: C:\\WINDOWS\\appcompat\\programs\\Amcache.hve",
+                                                               "[1] ARQ|powershell.exe (2416)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[1] ARQ|MicrosoftEdgeUpdate.exe (3788)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[1] ARQ|DrvInst.exe (2364)|WriteFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Offset: 0, Length: 4.096, I/O Flags: Non-cached, Paging I/O, Synchronous Paging I/O, Priority: Normal",
+                                                               "[1] ARQ|sppsvc.exe (7596)|WriteFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Offset: 0, Length: 4.096, I/O Flags: Non-cached, Paging I/O, Synchronous Paging I/O, Priority: Normal",
+                                                               "[1] ARQ|FileSyncConfig.exe (2772)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[1] ARQ|OneDriveSetup.exe (2980)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[1] ARQ|OneDrive.exe (4612)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                               "[1] REG-INDIRETA|svchost.exe (3080)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{577230e5-8b1e-f251-35d3-7b388fe17df4} =\u003e \\REGISTRY\\A\\{577230e5-8b1e-f251-35d3-7b388fe17df4} :: Hive Path: C:\\WINDOWS\\appcompat\\programs\\Amcache.hve",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{7BA8EE48-F89A-4D18-AE3E-9334AF6E89B6} =\u003e \\REGISTRY\\A\\{7BA8EE48-F89A-4D18-AE3E-9334AF6E89B6} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{86887AE2-A9CE-4B98-B7EB-4CAAA7542BFD} =\u003e \\REGISTRY\\A\\{86887AE2-A9CE-4B98-B7EB-4CAAA7542BFD} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{D129C5D4-10BA-43B7-955E-548781AF4425} =\u003e \\REGISTRY\\A\\{D129C5D4-10BA-43B7-955E-548781AF4425} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{107E6A35-C8F3-44A0-855B-2496EF903845} =\u003e \\REGISTRY\\A\\{107E6A35-C8F3-44A0-855B-2496EF903845} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{9C5DF6AD-9571-4C6B-8964-EB7BDB455F92} =\u003e \\REGISTRY\\A\\{9C5DF6AD-9571-4C6B-8964-EB7BDB455F92} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{6C615553-19F2-4D97-869B-1A419D82236F} =\u003e \\REGISTRY\\A\\{6C615553-19F2-4D97-869B-1A419D82236F} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{F4AF865E-80AC-4C16-8CC5-035D48A8CD0F} =\u003e \\REGISTRY\\A\\{F4AF865E-80AC-4C16-8CC5-035D48A8CD0F} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{3C633A4B-3428-4486-AEB8-1AB4FFA4B467} =\u003e \\REGISTRY\\A\\{3C633A4B-3428-4486-AEB8-1AB4FFA4B467} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{B580CB3E-7D30-44CC-937A-0E96CC3833A7} =\u003e \\REGISTRY\\A\\{B580CB3E-7D30-44CC-937A-0E96CC3833A7} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{79E170E3-7257-445C-9CB5-8389E34CD858} =\u003e \\REGISTRY\\A\\{79E170E3-7257-445C-9CB5-8389E34CD858} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{A41C81FD-8FFD-4E75-94B7-054E8E6810B4} =\u003e \\REGISTRY\\A\\{A41C81FD-8FFD-4E75-94B7-054E8E6810B4} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{CAB6C6AE-3191-46D6-B30F-8928C6E8FA79} =\u003e \\REGISTRY\\A\\{CAB6C6AE-3191-46D6-B30F-8928C6E8FA79} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{317440DD-000E-4100-9484-4B81BB66F0BB} =\u003e \\REGISTRY\\A\\{317440DD-000E-4100-9484-4B81BB66F0BB} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{501FD931-E506-4E75-82ED-5453C31E02E0} =\u003e \\REGISTRY\\A\\{501FD931-E506-4E75-82ED-5453C31E02E0} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{3C1BC98E-B606-4851-A7EA-F0554C78F33A} =\u003e \\REGISTRY\\A\\{3C1BC98E-B606-4851-A7EA-F0554C78F33A} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{B8FB98E2-79B6-42F7-A71E-A4BFAEB14E67} =\u003e \\REGISTRY\\A\\{B8FB98E2-79B6-42F7-A71E-A4BFAEB14E67} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{B26A7C90-0742-4E3A-B5BF-F40ACC94CCC6} =\u003e \\REGISTRY\\A\\{B26A7C90-0742-4E3A-B5BF-F40ACC94CCC6} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{017CF7ED-C808-4C78-BB0A-274D9899F7A9} =\u003e \\REGISTRY\\A\\{017CF7ED-C808-4C78-BB0A-274D9899F7A9} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{9341954D-D445-4323-9EF9-16AACF02E501} =\u003e \\REGISTRY\\A\\{9341954D-D445-4323-9EF9-16AACF02E501} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{B7642A71-E9CA-454F-9FE9-DF0869CCF053} =\u003e \\REGISTRY\\A\\{B7642A71-E9CA-454F-9FE9-DF0869CCF053} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{CFF504F0-44DE-438F-8FC7-2F3EAE54D7BF} =\u003e \\REGISTRY\\A\\{CFF504F0-44DE-438F-8FC7-2F3EAE54D7BF} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{CBD424AF-24DB-4268-AD43-6BA0706FF548} =\u003e \\REGISTRY\\A\\{CBD424AF-24DB-4268-AD43-6BA0706FF548} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{DA64DCCB-6102-41EF-99D5-34ECFC16443B} =\u003e \\REGISTRY\\A\\{DA64DCCB-6102-41EF-99D5-34ECFC16443B} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{1A2280CE-E0A3-41DA-957E-C4405A88C36F} =\u003e \\REGISTRY\\A\\{1A2280CE-E0A3-41DA-957E-C4405A88C36F} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat",
+                                                               "[1] REG-INDIRETA|sihost.exe (6512)|RegLoadKey|SUCCESS|\\REGISTRY\\A\\{7145CEF1-85AC-406E-9B40-C2B74406CF93} =\u003e \\REGISTRY\\A\\{7145CEF1-85AC-406E-9B40-C2B74406CF93} :: Hive Path: C:\\ProgramData\\Microsoft\\Windows\\AppRepository\\Packages\\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\\ActivationStore.dat"
+                                                           ],
+                                      "trace":  {
+                                                    "eventos.pml":  268435456,
+                                                    "eventos.xml":  272448187,
+                                                    "livreMinimo":  56332881920
+                                                },
+                                      "posCaptura":  {
+                                                         "sobras":  [
+
+                                                                    ],
+                                                         "procmonRestante":  [
+
+                                                                             ]
+                                                     },
+                                      "etapas":  [
+                                                     "09:59:50 Preparando o leitor de eventos do DatFrag.",
+                                                     "09:59:56 Iniciando o Process Monitor (Procmon64.exe).",
+                                                     "09:59:57 Guardando o estado anterior dos volumes e das configurações de aplicativos.",
+                                                     "10:00:03 Protegendo o histórico local anterior à instalação com a conta do Windows.",
+                                                     "10:00:04 Abrindo o instalador Autoruns64.exe.",
+                                                     "10:00:04 Instalador e processos filhos em acompanhamento. Feche os programas que ele abriu para concluir a sessão.",
+                                                     "10:03:50 A árvore terminou. Registrando o estado final.",
+                                                     "10:03:57 Convertendo o registro do Process Monitor (226 MB). Pode levar até 8 min.",
+                                                     "10:04:06 Conferindo autoria e comparando os itens observados.",
+                                                     "10:04:37 Cifrando e verificando o histórico local desta instalação."
+                                                 ],
+                                      "avisosCaptura":  [
+
+                                                        ],
+                                      "procmonDepois":  {
+                                                            "EulaAccepted":  "1"
+                                                        },
+                                      "fechamento":  {
+                                                         "pid":  8640,
+                                                         "janela":  true,
+                                                         "titulo":  "Autoruns",
+                                                         "janelaHora":  "10:00:12",
+                                                         "wmClose":  true,
+                                                         "fecharHora":  "10:01:43",
+                                                         "saiuAoFechar":  false,
+                                                         "encerradoAForca":  true,
+                                                         "forcaHora":  "10:03:43",
+                                                         "filhosRestantes":  [
+
+                                                                             ]
+                                                     },
+                                      "depoisDaInstalacao":  {
+                                                                 "autoruns":  {
+                                                                                  "presente":  true,
+                                                                                  "valores":  {
+                                                                                                  "DatFragQAVizinho":  "valor de terceiro",
+                                                                                                  "EulaAccepted":  "1"
+                                                                                              },
+                                                                                  "subchaves":  [
+
+                                                                                                ]
+                                                                              },
+                                                                 "processos":  [
+
+                                                                               ]
+                                                             },
+                                      "sessao":  {
+                                                     "id":  "edbdbb66755644c1b852a5e473a22b0b",
+                                                     "integra":  true,
+                                                     "saida":  -1,
+                                                     "traceXmlBytes":  272448187,
+                                                     "filtroProcmon":  "0394E9469FD45419826B21B91A5A74AAE135D2C753C48DD3A8EC4536A708E620",
+                                                     "cobertura":  "VSS",
+                                                     "volumesVSS":  [
+                                                                        "C:\\"
+                                                                    ],
+                                                     "avisos":  [
+
+                                                                ],
+                                                     "processos":  1,
+                                                     "modulos":  37,
+                                                     "itensObservados":  3,
+                                                     "msi":  null,
+                                                     "pidTerceiro":  7996
+                                                 },
+                                      "resumo":  {
+                                                     "total":  2,
+                                                     "elegiveis":  2,
+                                                     "grupos":  [
+                                                                    {
+                                                                        "grupo":  "RegistryKey, Created, True",
+                                                                        "n":  1
+                                                                    },
+                                                                    {
+                                                                        "grupo":  "RegistryValue, Created, True",
+                                                                        "n":  1
+                                                                    }
+                                                                ],
+                                                     "motivosDeBloqueio":  [
+
+                                                                           ]
+                                                 },
+                                      "atividade":  [
+                                                        {
+                                                            "grupo":  "Registro, alterado, Registro de execução do Windows (BAM), preservado.",
+                                                            "n":  1,
+                                                            "exemplo":  "HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-3683114039-3694668091-4227435491-500\\\\Device\\HarddiskVolume3\\Users\\Administrador\\AppData\\Local\\Temp\\datfrag-trace-4d3e895da21e4baaa417867d17930891\\Autoruns\\Autoruns64.exe",
+                                                            "operacoes":  "alterado",
+                                                            "conflito":  true,
+                                                            "terceiros":  "",
+                                                            "observacao":  "",
+                                                            "ioSistema":  ""
+                                                        },
+                                                        {
+                                                            "grupo":  "Registro, alterado",
+                                                            "n":  1,
+                                                            "exemplo":  "HKCU\\Software\\Sysinternals\\Autoruns\\EulaAccepted",
+                                                            "operacoes":  "alterado",
+                                                            "conflito":  false,
+                                                            "terceiros":  "",
+                                                            "observacao":  "",
+                                                            "ioSistema":  ""
+                                                        },
+                                                        {
+                                                            "grupo":  "Registro, criado",
+                                                            "n":  1,
+                                                            "exemplo":  "HKCU\\Software\\Sysinternals\\Autoruns",
+                                                            "operacoes":  "criado",
+                                                            "conflito":  false,
+                                                            "terceiros":  "",
+                                                            "observacao":  "",
+                                                            "ioSistema":  ""
+                                                        }
+                                                    ],
+                                      "falhasEtapa":  0,
+                                      "codigoReabrir":  0,
+                                      "limpeza":  {
+                                                      "pid":  1916,
+                                                      "integra":  true,
+                                                      "erro":  null,
+                                                      "contagem":  [
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "n":  1
+                                                                       },
+                                                                       {
+                                                                           "status":  "Blocked",
+                                                                           "n":  1
+                                                                       }
+                                                                   ],
+                                                      "naoBloqueados":  [
+                                                                            {
+                                                                                "status":  "Applied",
+                                                                                "tipo":  "RegistryValue",
+                                                                                "acao":  "Created",
+                                                                                "caminho":  "HKCU64\\Software\\Sysinternals\\Autoruns",
+                                                                                "valor":  "EulaAccepted",
+                                                                                "mensagem":  "Alteração revertida."
+                                                                            }
+                                                                        ],
+                                                      "bloqueadosNoClique":  [
+                                                                                 {
+                                                                                     "status":  "Blocked",
+                                                                                     "tipo":  "RegistryKey",
+                                                                                     "acao":  "Created",
+                                                                                     "caminho":  "HKCU64\\Software\\Sysinternals\\Autoruns",
+                                                                                     "valor":  "",
+                                                                                     "mensagem":  "Esta chave contém dados ou suas permissões mudaram."
+                                                                                 }
+                                                                             ],
+                                                      "motivosDeBloqueio":  [
+                                                                                {
+                                                                                    "motivo":  "Esta chave contém dados ou suas permissões mudaram.",
+                                                                                    "n":  1
+                                                                                }
+                                                                            ]
+                                                  },
+                                      "depoisDaLimpeza":  {
+                                                              "autoruns":  {
+                                                                               "presente":  true,
+                                                                               "valores":  {
+                                                                                               "DatFragQAVizinho":  "valor de terceiro"
+                                                                                           },
+                                                                               "subchaves":  [
+
+                                                                                             ]
+                                                                           },
+                                                              "processos":  [
+
+                                                                            ]
+                                                          },
+                                      "vizinhoPreservado":  true
+                                  },
+                     "Exe":  {
+                                 "antes":  {
+                                               "pasta":  false,
+                                               "arquivos":  0,
+                                               "vizinho":  {
+
+                                                           },
+                                               "codigoProduto":  {
+
+                                                                 },
+                                               "estadoWindowsInstaller":  null,
+                                               "desinstalacao":  null,
+                                               "software7Zip":  {
+                                                                    "presente":  false
+                                                                },
+                                               "usuario7Zip":  {
+                                                                   "presente":  false
+                                                               },
+                                               "atalhos":  [
+
+                                                           ]
+                                           },
+                                 "procmonAntes":  {
+                                                      "EulaAccepted":  "1"
+                                                  },
+                                 "segundos":  27,
+                                 "diagnosticoTrace":  [
+                                                          "eventos=121788",
+                                                          "[363] ARQ|powershell.exe (8404)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[218] ARQ|7z2606-x64.exe (2284)|CreateFile|SUCCESS|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\7-zip.chm :: Desired Access: Generic Write, Read Attributes, Disposition: OverwriteIf, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: N, ShareMode: Read, AllocationSize: 0, OpenResult: Created",
+                                                          "[216] ARQ|System (4)|CreateFileMapping|SUCCESS|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\descript.ion :: SyncType: SyncTypeOther",
+                                                          "[214] ARQ|7z2606-x64.exe (2284)|SetBasicInformationFile|SUCCESS|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\7-zip.chm :: CreationTime: 0, LastAccessTime: 0, LastWriteTime: 06/11/2026 06:00:00, ChangeTime: 0, FileAttributes: n/a",
+                                                          "[204] ARQ|powershell.exe (8404)|CreateFile|SUCCESS|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\Uninstall.exe :: Desired Access: Generic Read, Disposition: Open, Options: Synchronous IO Non-Alert, Open Reparse Point, Attributes: n/a, ShareMode: Read, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[116] ARQ|powershell.exe (8404)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Data/List Directory, Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[114] ARQ|System (4)|WriteFile|SUCCESS|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\7-zip.chm :: Offset: 0, Length: 131.072, I/O Flags: Non-cached, Paging I/O, Priority: Normal",
+                                                          "[113] ARQ|powershell.exe (8404)|CreateFile|SUCCESS|pasta C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip :: Desired Access: Generic Read, Disposition: Open, Options: Synchronous IO Non-Alert, Open Reparse Point, Attributes: n/a, ShareMode: Read, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[108] ARQ|System (4)|SetEndOfFileInformationFile|SUCCESS|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\descript.ion :: EndOfFile: 366",
+                                                          "[108] ARQ|MsMpEng.exe (3280)|CreateFileMapping|FILE LOCKED WITH ONLY READERS|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\7zFM.exe :: SyncType: SyncTypeCreateSection, PageProtection: PAGE_READONLY",
+                                                          "[107] ARQ|7z2606-x64.exe (2284)|CreateFile|NAME NOT FOUND|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\7-zip.chm :: Desired Access: Write Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a",
+                                                          "[107] ARQ|7z2606-x64.exe (2284)|WriteFile|SUCCESS|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\7-zip.chm :: Offset: 0, Length: 127.444, Priority: Normal",
+                                                          "[104] ARQ|7z2606-x64.exe (2284)|FileSystemControl|SUCCESS|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\7-zip.chm :: Control: FSCTL_QUERY_FILE_REGIONS",
+                                                          "[92] ARQ|7z2606-x64.exe (2284)|CreateFile|NAME COLLISION|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\Lang :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Create, Options: Directory, Synchronous IO Non-Alert, Open Reparse Point, Attributes: N, ShareMode: Read, Write, AllocationSize: 0",
+                                                          "[60] ARQ|powershell.exe (7908)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[48] ARQ|powershell.exe (8404)|CreateFile|PATH NOT FOUND|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a",
+                                                          "[36] ARQ|Explorer.EXE (5752)|CreateFile|SUCCESS|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Open Reparse Point, Attributes: N, ShareMode: Read, Write, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[29] ARQ|SearchProtocolHost.exe (7108)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[27] ARQ|powershell.exe (8404)|CreateFile|NAME NOT FOUND|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a",
+                                                          "[24] ARQ|svchost.exe (6400)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Open For Backup, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a, Impersonating: DF-PORTMSI-QA\\Administrador",
+                                                          "[17] ARQ|Explorer.EXE (5752)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[17] ARQ|svchost.exe (5036)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Open For Free Space Query, Attributes: n/a, ShareMode: None, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[16] ARQ|Explorer.EXE (5752)|FileSystemControl|NOT REPARSE POINT|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Control: FSCTL_GET_REPARSE_POINT",
+                                                          "[15] ARQ|SearchProtocolHost.exe (7108)|CreateFile|SUCCESS|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[14] ARQ|SearchProtocolHost.exe (7108)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[13] ARQ|7z2606-x64.exe (2284)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[12] ARQ|SearchProtocolHost.exe (7108)|CreateFile|SUCCESS|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[10] ARQ|powershell.exe (8404)|CreateFile|SUCCESS|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Desired Access: Read Data/List Directory, Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[9] ARQ|StartMenuExperienceHost.exe (7380)|CreateFile|SUCCESS|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk :: Desired Access: Generic Read, Disposition: Open, Options: Synchronous IO Non-Alert, Non-Directory File, Disallow Exclusive, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[9] ARQ|StartMenuExperienceHost.exe (7380)|CreateFile|SUCCESS|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\7zFM.exe :: Desired Access: Generic Read, Disposition: Open, Options: Synchronous IO Non-Alert, Non-Directory File, Disallow Exclusive, Attributes: N, ShareMode: Read, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[8] ARQ|7z2606-x64.exe (2284)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[8] ARQ|Explorer.EXE (5752)|CreateFile|IS DIRECTORY|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a",
+                                                          "[8] ARQ|SearchProtocolHost.exe (7108)|CreateFile|SUCCESS|pasta C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip :: Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Open Reparse Point, Attributes: N, ShareMode: Read, Write, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[7] ARQ|7z2606-x64.exe (2284)|CreateFile|SUCCESS|pasta C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Create, Options: Directory, Synchronous IO Non-Alert, Open Reparse Point, Attributes: N, ShareMode: Read, Write, AllocationSize: 0, OpenResult: Created",
+                                                          "[7] ARQ|powershell.exe (8404)|CreateFile|SUCCESS|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[6] ARQ|7z2606-x64.exe (2284)|CreateFile|NAME NOT FOUND|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a",
+                                                          "[6] ARQ|powershell.exe (8404)|CreateFile|SUCCESS|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip :: Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[6] ARQ|powershell.exe (7876)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[6] ARQ|SearchProtocolHost.exe (7108)|FileSystemControl|NOT REPARSE POINT|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Control: FSCTL_GET_REPARSE_POINT",
+                                                          "[6] ARQ|SearchProtocolHost.exe (7108)|CreateFile|SUCCESS|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[6] ARQ|SearchProtocolHost.exe (7108)|FileSystemControl|NOT REPARSE POINT|pasta C:\\Program Files =\u003e C:\\Program Files :: Control: FSCTL_GET_REPARSE_POINT",
+                                                          "[5] ARQ|Explorer.EXE (5752)|CreateFile|SUCCESS|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip :: Desired Access: Read Data/List Directory, Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[5] ARQ|Explorer.EXE (5752)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[5] ARQ|StartMenuExperienceHost.exe (7380)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[5] ARQ|StartMenuExperienceHost.exe (7380)|CreateFile|SUCCESS|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Desired Access: Read Data/List Directory, Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[5] ARQ|StartMenuExperienceHost.exe (7380)|CreateFileMapping|FILE LOCKED WITH ONLY READERS|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\7zFM.exe :: SyncType: SyncTypeCreateSection, PageProtection: PAGE_READONLY",
+                                                          "[5] ARQ|StartMenuExperienceHost.exe (7380)|CreateFileMapping|SUCCESS|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\7zFM.exe :: SyncType: SyncTypeOther",
+                                                          "[5] ARQ|SearchProtocolHost.exe (7108)|CreateFile|NAME NOT FOUND|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\desktop.ini :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a",
+                                                          "[4] ARQ|System (4)|CreateFileMapping|SUCCESS|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk :: SyncType: SyncTypeOther",
+                                                          "[4] ARQ|Explorer.EXE (5752)|CreateFile|NAME NOT FOUND|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\7zFM.VisualElementsManifest.xml :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a",
+                                                          "[4] ARQ|StartMenuExperienceHost.exe (7380)|CreateFile|SUCCESS|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip :: Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Open Reparse Point, Disallow Exclusive, Attributes: N, ShareMode: Read, Write, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[4] ARQ|csrss.exe (7152)|CreateFile|NAME NOT FOUND|dentro de C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip\\pt-BR :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, Impersonating: DF-PORTMSI-QA\\Administrador",
+                                                          "[4] ARQ|SearchProtocolHost.exe (7108)|FileSystemControl|NOT REPARSE POINT|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip :: Control: FSCTL_GET_REPARSE_POINT",
+                                                          "[4] ARQ|SearchProtocolHost.exe (7108)|FileSystemControl|NOT REPARSE POINT|pasta C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip :: Control: FSCTL_GET_REPARSE_POINT",
+                                                          "[3] ARQ|System (4)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Generic Read, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Complete If Oplocked, Attributes: N, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[3] ARQ|System (4)|SetBasicInformationFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: CreationTime: -1, LastAccessTime: -1, LastWriteTime: -1, ChangeTime: -1, FileAttributes: n/a",
+                                                          "[3] ARQ|System (4)|WriteFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Offset: 0, Length: 4.096, I/O Flags: Non-cached, Paging I/O, Synchronous Paging I/O, Priority: Normal",
+                                                          "[3] ARQ|powershell.exe (8404)|CreateFile|SHARING VIOLATION|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk :: Desired Access: Generic Read, Disposition: Open, Options: Synchronous IO Non-Alert, Open Reparse Point, Attributes: n/a, ShareMode: Read, AllocationSize: n/a",
+                                                          "[3] ARQ|SearchProtocolHost.exe (7108)|CreateFile|IS DIRECTORY|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a",
+                                                          "[3] ARQ|SearchProtocolHost.exe (7108)|CreateFile|IS DIRECTORY|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a",
+                                                          "[2] ARQ|7z2606-x64.exe (2284)|FileSystemControl|NOT REPARSE POINT|pasta C:\\Program Files =\u003e C:\\Program Files :: Control: FSCTL_GET_REPARSE_POINT",
+                                                          "[2] ARQ|7z2606-x64.exe (2284)|CreateFile|IS DIRECTORY|pasta C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip :: Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a",
+                                                          "[2] ARQ|7z2606-x64.exe (2284)|FileSystemControl|NOT REPARSE POINT|pasta C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip :: Control: FSCTL_GET_REPARSE_POINT",
+                                                          "[2] ARQ|7z2606-x64.exe (2284)|CreateFile|SUCCESS|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk :: Desired Access: Generic Read/Write, Disposition: OverwriteIf, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: 0, OpenResult: Created",
+                                                          "[2] ARQ|7z2606-x64.exe (2284)|WriteFile|SUCCESS|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk :: Offset: 0, Length: 968, Priority: Normal",
+                                                          "[2] ARQ|MsMpEng.exe (3280)|CreateFileMapping|FILE LOCKED WITH ONLY READERS|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk :: SyncType: SyncTypeCreateSection, PageProtection: PAGE_READONLY",
+                                                          "[2] ARQ|powershell.exe (7876)|CreateFile|SUCCESS|pasta C:\\Program Files =\u003e C:\\Program Files :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[2] ARQ|System (4)|WriteFile|SUCCESS|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk :: Offset: 0, Length: 4.096, I/O Flags: Non-cached, Paging I/O, Priority: Normal",
+                                                          "[2] ARQ|System (4)|SetEndOfFileInformationFile|SUCCESS|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk :: EndOfFile: 973",
+                                                          "[2] ARQ|Explorer.EXE (5752)|CreateFile|SUCCESS|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk :: Desired Access: Generic Read, Disposition: Open, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[2] ARQ|Explorer.EXE (5752)|FileSystemControl|NOT REPARSE POINT|pasta C:\\Program Files =\u003e C:\\Program Files :: Control: FSCTL_GET_REPARSE_POINT",
+                                                          "[2] ARQ|Explorer.EXE (5752)|FileSystemControl|NOT REPARSE POINT|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip :: Control: FSCTL_GET_REPARSE_POINT",
+                                                          "[2] ARQ|StartMenuExperienceHost.exe (7380)|FileSystemControl|NOT REPARSE POINT|pasta C:\\Program Files =\u003e C:\\Program Files :: Control: FSCTL_GET_REPARSE_POINT",
+                                                          "[2] ARQ|StartMenuExperienceHost.exe (7380)|FileSystemControl|NOT REPARSE POINT|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip :: Control: FSCTL_GET_REPARSE_POINT",
+                                                          "[2] ARQ|StartMenuExperienceHost.exe (7380)|FileSystemControl|NOT REPARSE POINT|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs :: Control: FSCTL_GET_REPARSE_POINT",
+                                                          "[2] ARQ|powershell.exe (7876)|CreateFile|SUCCESS|pasta C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip :: Desired Access: Read Attributes, Disposition: Open, Options: Open Reparse Point, Attributes: n/a, ShareMode: Read, Write, Delete, AllocationSize: n/a, OpenResult: Opened",
+                                                          "[2] ARQ|SearchProtocolHost.exe (7108)|FileSystemControl|OPLOCK HANDLE CLOSED|dentro de C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk :: Control: FSCTL_REQUEST_OPLOCK",
+                                                          "[2] ARQ|SearchProtocolHost.exe (7108)|CreateFile|IS DIRECTORY|pasta C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip =\u003e C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip :: Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a",
+                                                          "[2] ARQ|SearchProtocolHost.exe (7108)|CreateFile|IS DIRECTORY|pasta C:\\Program Files\\7-Zip =\u003e C:\\Program Files\\7-Zip :: Desired Access: Read Attributes, Synchronize, Disposition: Open, Options: Synchronous IO Non-Alert, Non-Directory File, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a",
+                                                          "[1] ARQ|VssEstrato.exe (5228)|CreateFile|SUCCESS|pasta C:\\ =\u003e C:\\ :: Desired Access: Synchronize, Disposition: Open, Options: Directory, Synchronous IO Non-Alert, Attributes: n/a, ShareMode: Read, Write, AllocationSize: n/a, OpenResult: Opened"
+                                                      ],
+                                 "trace":  {
+                                               "eventos.pml":  134217728,
+                                               "eventos.xml":  50148662,
+                                               "livreMinimo":  56488370176
+                                           },
+                                 "posCaptura":  {
+                                                    "sobras":  [
+
+                                                               ],
+                                                    "procmonRestante":  [
+
+                                                                        ]
+                                                },
+                                 "etapas":  [
+                                                "10:06:06 Preparando o leitor de eventos do DatFrag.",
+                                                "10:06:09 Iniciando o Process Monitor (Procmon64.exe).",
+                                                "10:06:10 Guardando o estado anterior dos volumes e das configurações de aplicativos.",
+                                                "10:06:11 Protegendo o histórico local anterior à instalação com a conta do Windows.",
+                                                "10:06:11 Abrindo o instalador 7z2606-x64.exe.",
+                                                "10:06:11 Instalador e processos filhos em acompanhamento. Feche os programas que ele abriu para concluir a sessão.",
+                                                "10:06:18 A árvore terminou. Registrando o estado final.",
+                                                "10:06:26 Convertendo o registro do Process Monitor (39 MB). Pode levar até 5 min.",
+                                                "10:06:28 Conferindo autoria e comparando os itens observados.",
+                                                "10:06:32 Cifrando e verificando o histórico local desta instalação."
+                                            ],
+                                 "avisosCaptura":  [
+
+                                                   ],
+                                 "procmonDepois":  {
+                                                       "EulaAccepted":  "1"
+                                                   },
+                                 "depoisDaInstalacao":  {
+                                                            "pasta":  true,
+                                                            "arquivos":  108,
+                                                            "vizinho":  "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+                                                            "codigoProduto":  "7-Zip",
+                                                            "estadoWindowsInstaller":  null,
+                                                            "desinstalacao":  {
+                                                                                  "presente":  true,
+                                                                                  "valores":  {
+                                                                                                  "DisplayIcon":  "C:\\Program Files\\7-Zip\\7zFM.exe",
+                                                                                                  "DisplayName":  "7-Zip 26.06 (x64)",
+                                                                                                  "DisplayVersion":  "26.06",
+                                                                                                  "EstimatedSize":  "5761",
+                                                                                                  "InstallLocation":  "C:\\Program Files\\7-Zip\\",
+                                                                                                  "NoModify":  "1",
+                                                                                                  "NoRepair":  "1",
+                                                                                                  "Publisher":  "Igor Pavlov",
+                                                                                                  "QuietUninstallString":  "\"C:\\Program Files\\7-Zip\\Uninstall.exe\" /S",
+                                                                                                  "UninstallString":  "\"C:\\Program Files\\7-Zip\\Uninstall.exe\"",
+                                                                                                  "VersionMajor":  "26",
+                                                                                                  "VersionMinor":  "6"
+                                                                                              },
+                                                                                  "subchaves":  [
+
+                                                                                                ]
+                                                                              },
+                                                            "software7Zip":  {
+                                                                                 "presente":  true,
+                                                                                 "valores":  {
+                                                                                                 "Path":  "C:\\Program Files\\7-Zip\\",
+                                                                                                 "Path64":  "C:\\Program Files\\7-Zip\\"
+                                                                                             },
+                                                                                 "subchaves":  [
+
+                                                                                               ]
+                                                                             },
+                                                            "usuario7Zip":  {
+                                                                                "presente":  true,
+                                                                                "valores":  {
+                                                                                                "Path":  "C:\\Program Files\\7-Zip\\",
+                                                                                                "Path64":  "C:\\Program Files\\7-Zip\\"
+                                                                                            },
+                                                                                "subchaves":  [
+
+                                                                                              ]
+                                                                            },
+                                                            "atalhos":  [
+                                                                            "7-Zip File Manager.lnk",
+                                                                            "7-Zip Help.lnk"
+                                                                        ]
+                                                        },
+                                 "sessao":  {
+                                                "id":  "1cf5159c36254fb18ff87fc96496fc62",
+                                                "integra":  true,
+                                                "saida":  0,
+                                                "traceXmlBytes":  50148662,
+                                                "filtroProcmon":  "0394E9469FD45419826B21B91A5A74AAE135D2C753C48DD3A8EC4536A708E620",
+                                                "cobertura":  "VSS",
+                                                "volumesVSS":  [
+                                                                   "C:\\"
+                                                               ],
+                                                "avisos":  [
+
+                                                           ],
+                                                "processos":  1,
+                                                "modulos":  38,
+                                                "itensObservados":  269,
+                                                "msi":  null,
+                                                "pidTerceiro":  7876
+                                            },
+                                 "resumo":  {
+                                                "total":  23,
+                                                "elegiveis":  23,
+                                                "grupos":  [
+                                                               {
+                                                                   "grupo":  "RegistryKey, Created, True",
+                                                                   "n":  4
+                                                               },
+                                                               {
+                                                                   "grupo":  "RegistryValue, Created, True",
+                                                                   "n":  19
+                                                               }
+                                                           ],
+                                                "motivosDeBloqueio":  [
+
+                                                                      ]
+                                            },
+                                 "atividade":  [
+                                                   {
+                                                       "grupo":  "Arquivo, criado, Outro processo modificou o objeto ou um ancestral durante a sessão.",
+                                                       "n":  109,
+                                                       "exemplo":  "C:\\Program Files\\7-Zip\\7-zip.chm",
+                                                       "operacoes":  "criado,alterado,metadados",
+                                                       "conflito":  true,
+                                                       "terceiros":  "System (4)",
+                                                       "observacao":  "",
+                                                       "ioSistema":  "[105] SetEndOfFileInformationFile × 1 antes da sonda; WriteFile com Paging I/O × 1 antes da sonda || [3] SetEndOfFileInformationFile × 1 antes da sonda; WriteFile com Paging I/O × 2 antes da sonda || [1] SetEndOfFileInformationFile × 1 antes da sonda; WriteFile com Paging I/O × 3 antes da sonda"
+                                                   },
+                                                   {
+                                                       "grupo":  "Registro, alterado, Visão WOW64 ou Classes não comprovada pelo rastreamento.",
+                                                       "n":  80,
+                                                       "exemplo":  "HKCU\\Software\\Classes\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}\\(Default)",
+                                                       "operacoes":  "alterado",
+                                                       "conflito":  true,
+                                                       "terceiros":  "",
+                                                       "observacao":  "",
+                                                       "ioSistema":  ""
+                                                   },
+                                                   {
+                                                       "grupo":  "Registro, criado, Visão WOW64 ou Classes não comprovada pelo rastreamento.",
+                                                       "n":  44,
+                                                       "exemplo":  "HKCU\\Software\\Classes\\WOW6432Node\\CLSID\\{23170F69-40C1-278A-1000-000100020000}",
+                                                       "operacoes":  "criado",
+                                                       "conflito":  true,
+                                                       "terceiros":  "",
+                                                       "observacao":  "",
+                                                       "ioSistema":  ""
+                                                   },
+                                                   {
+                                                       "grupo":  "Registro, alterado",
+                                                       "n":  19,
+                                                       "exemplo":  "HKCU\\Software\\7-Zip\\Path64",
+                                                       "operacoes":  "alterado",
+                                                       "conflito":  false,
+                                                       "terceiros":  "",
+                                                       "observacao":  "",
+                                                       "ioSistema":  ""
+                                                   },
+                                                   {
+                                                       "grupo":  "Registro, alterado, Outro processo modificou o objeto ou um ancestral durante a sessão.",
+                                                       "n":  8,
+                                                       "exemplo":  "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap\\ProxyBypass",
+                                                       "operacoes":  "alterado",
+                                                       "conflito":  true,
+                                                       "terceiros":  "powershell.exe (7876)",
+                                                       "observacao":  "",
+                                                       "ioSistema":  ""
+                                                   },
+                                                   {
+                                                       "grupo":  "Registro, criado",
+                                                       "n":  4,
+                                                       "exemplo":  "HKCU\\Software\\7-Zip",
+                                                       "operacoes":  "criado",
+                                                       "conflito":  false,
+                                                       "terceiros":  "",
+                                                       "observacao":  "",
+                                                       "ioSistema":  ""
+                                                   },
+                                                   {
+                                                       "grupo":  "Arquivo, criado, A criação e a identidade do arquivo não puderam ser confirmadas antes e depois da descarga.",
+                                                       "n":  2,
+                                                       "exemplo":  "C:\\Program Files\\7-Zip",
+                                                       "operacoes":  "criado",
+                                                       "conflito":  true,
+                                                       "terceiros":  "System (4)",
+                                                       "observacao":  "",
+                                                       "ioSistema":  "[2] WriteFile com Paging I/O × 1 após a sonda"
+                                                   },
+                                                   {
+                                                       "grupo":  "Registro, alterado, Nome padrão exibido pelo Procmon é ambíguo com um nome literal.",
+                                                       "n":  2,
+                                                       "exemplo":  "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe\\(Default)",
+                                                       "operacoes":  "alterado",
+                                                       "conflito":  true,
+                                                       "terceiros":  "",
+                                                       "observacao":  "",
+                                                       "ioSistema":  ""
+                                                   },
+                                                   {
+                                                       "grupo":  "Arquivo, criado, Atributos de arquivo não cobertos: NotContentIndexed (0x00002000).",
+                                                       "n":  1,
+                                                       "exemplo":  "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip",
+                                                       "operacoes":  "criado",
+                                                       "conflito":  false,
+                                                       "terceiros":  "",
+                                                       "observacao":  "",
+                                                       "ioSistema":  ""
+                                                   }
+                                               ],
+                                 "falhasEtapa":  0,
+                                 "codigoReabrir":  0,
+                                 "limpeza":  {
+                                                 "pid":  5544,
+                                                 "integra":  true,
+                                                 "erro":  null,
+                                                 "contagem":  [
+                                                                  {
+                                                                      "status":  "Applied",
+                                                                      "n":  22
+                                                                  },
+                                                                  {
+                                                                      "status":  "Blocked",
+                                                                      "n":  1
+                                                                  }
+                                                              ],
+                                                 "naoBloqueados":  [
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+                                                                           "valor":  "{23170F69-40C1-278A-1000-000100020000}",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+                                                                           "valor":  "{23170F69-40C1-278A-1000-000100020000}",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+                                                                           "valor":  "Path",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "VersionMajor",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "QuietUninstallString",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "EstimatedSize",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "NoModify",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "InstallLocation",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "Publisher",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "NoRepair",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "UninstallString",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "DisplayName",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "DisplayVersion",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "VersionMinor",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "DisplayIcon",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKCU64\\Software\\7-Zip",
+                                                                           "valor":  "Path64",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\7-Zip",
+                                                                           "valor":  "Path64",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKCU64\\Software\\7-Zip",
+                                                                           "valor":  "Path",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\7-Zip",
+                                                                           "valor":  "Path",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryKey",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryKey",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\7-Zip",
+                                                                           "valor":  "",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryKey",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKCU64\\Software\\7-Zip",
+                                                                           "valor":  "",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       }
+                                                                   ],
+                                                 "bloqueadosNoClique":  [
+                                                                            {
+                                                                                "status":  "Blocked",
+                                                                                "tipo":  "RegistryKey",
+                                                                                "acao":  "Created",
+                                                                                "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+                                                                                "valor":  "",
+                                                                                "mensagem":  "Esta chave contém dados ou suas permissões mudaram."
+                                                                            }
+                                                                        ],
+                                                 "motivosDeBloqueio":  [
+                                                                           {
+                                                                               "motivo":  "Esta chave contém dados ou suas permissões mudaram.",
+                                                                               "n":  1
+                                                                           }
+                                                                       ]
+                                             },
+                                 "depoisDaLimpeza":  {
+                                                         "pasta":  true,
+                                                         "arquivos":  108,
+                                                         "vizinho":  "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+                                                         "codigoProduto":  {
+
+                                                                           },
+                                                         "estadoWindowsInstaller":  null,
+                                                         "desinstalacao":  null,
+                                                         "software7Zip":  {
+                                                                              "presente":  false
+                                                                          },
+                                                         "usuario7Zip":  {
+                                                                             "presente":  false
+                                                                         },
+                                                         "atalhos":  [
+                                                                         "7-Zip File Manager.lnk",
+                                                                         "7-Zip Help.lnk"
+                                                                     ]
+                                                     },
+                                 "vizinhoPreservado":  true
+                             }
+                 },
+    "erros":  [
+
+              ],
+    "diagnosticoTrace":  true,
+    "pid":  8404,
+    "volumes":  {
+                    "\\Device\\CdRom0":  [
+                                             "D:\\"
+                                         ],
+                    "\\Device\\CdRom1":  [
+                                             "E:\\"
+                                         ],
+                    "\\Device\\HarddiskVolume1":  [
+
+                                                  ],
+                    "\\Device\\HarddiskVolume3":  [
+                                                      "C:\\"
+                                                  ],
+                    "\\Device\\HarddiskVolume4":  [
+
+                                                  ],
+                    "Volume{3cf18bdf-1faa-4152-b46c-795ad075d7ed}":  [
+
+                                                                     ],
+                    "Volume{55a9dc04-ea4c-44e0-ad68-6c92dc574711}":  [
+                                                                         "C:\\"
+                                                                     ],
+                    "Volume{6615d0ae-6835-4cdd-9bc7-0154d16e4b02}":  [
+
+                                                                     ],
+                    "Volume{7f098f5c-ed86-11f1-88fd-806e6f6e6963}":  [
+                                                                         "D:\\"
+                                                                     ],
+                    "Volume{7f098f5d-ed86-11f1-88fd-806e6f6e6963}":  [
+                                                                         "E:\\"
+                                                                     ]
+                },
+    "fim":  "2026-12-01T10:06:39.4134789-03:00"
+}

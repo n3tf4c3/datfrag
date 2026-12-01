@@ -1,0 +1,678 @@
+{
+    "inicio":  "2026-12-01T09:11:43.4954283-03:00",
+    "cenarios":  {
+                     "Portatil":  {
+                                      "antes":  {
+                                                    "autoruns":  {
+                                                                     "presente":  false
+                                                                 },
+                                                    "processos":  [
+
+                                                                  ]
+                                                },
+                                      "procmonAntes":  null,
+                                      "segundos":  370,
+                                      "trace":  {
+                                                    "eventos.pml":  268435456,
+                                                    "eventos.xml":  283541676,
+                                                    "livreMinimo":  56311709696
+                                                },
+                                      "posCaptura":  {
+                                                         "sobras":  [
+
+                                                                    ],
+                                                         "procmonRestante":  [
+
+                                                                             ]
+                                                     },
+                                      "etapas":  [
+                                                     "09:11:47 Preparando o leitor de eventos do DatFrag.",
+                                                     "09:11:52 Iniciando o Process Monitor (Procmon64.exe).",
+                                                     "09:11:52 Guardando o estado anterior dos volumes e das configurações de aplicativos.",
+                                                     "09:11:56 Protegendo o histórico local anterior à instalação com a conta do Windows.",
+                                                     "09:11:56 Abrindo o instalador Autoruns64.exe.",
+                                                     "09:11:57 Instalador e processos filhos em acompanhamento. Feche os programas que ele abriu para concluir a sessão.",
+                                                     "09:15:43 A árvore terminou. Registrando o estado final.",
+                                                     "09:15:49 Convertendo o registro do Process Monitor (234 MB). Pode levar até 8 min.",
+                                                     "09:15:58 Conferindo autoria e comparando os itens observados.",
+                                                     "09:16:29 Cifrando e verificando o histórico local desta instalação."
+                                                 ],
+                                      "avisosCaptura":  [
+
+                                                        ],
+                                      "procmonDepois":  {
+                                                            "EulaAccepted":  "1"
+                                                        },
+                                      "fechamento":  {
+                                                         "pid":  4228,
+                                                         "janela":  true,
+                                                         "titulo":  "Autoruns",
+                                                         "janelaHora":  "09:12:05",
+                                                         "wmClose":  true,
+                                                         "fecharHora":  "09:13:36",
+                                                         "saiuAoFechar":  false,
+                                                         "encerradoAForca":  true,
+                                                         "forcaHora":  "09:15:36",
+                                                         "filhosRestantes":  [
+
+                                                                             ]
+                                                     },
+                                      "depoisDaInstalacao":  {
+                                                                 "autoruns":  {
+                                                                                  "presente":  true,
+                                                                                  "valores":  {
+                                                                                                  "DatFragQAVizinho":  "valor de terceiro",
+                                                                                                  "EulaAccepted":  "1"
+                                                                                              },
+                                                                                  "subchaves":  [
+
+                                                                                                ]
+                                                                              },
+                                                                 "processos":  [
+
+                                                                               ]
+                                                             },
+                                      "sessao":  {
+                                                     "id":  "db8116de6fc147aaaaa9436dc9d8eaab",
+                                                     "integra":  true,
+                                                     "saida":  -1,
+                                                     "traceXmlBytes":  283541676,
+                                                     "filtroProcmon":  "0394E9469FD45419826B21B91A5A74AAE135D2C753C48DD3A8EC4536A708E620",
+                                                     "cobertura":  "VSS",
+                                                     "volumesVSS":  [
+                                                                        "C:\\"
+                                                                    ],
+                                                     "avisos":  [
+
+                                                                ],
+                                                     "processos":  1,
+                                                     "modulos":  37,
+                                                     "itensObservados":  3,
+                                                     "msi":  null,
+                                                     "pidTerceiro":  1092
+                                                 },
+                                      "resumo":  {
+                                                     "total":  2,
+                                                     "elegiveis":  2,
+                                                     "grupos":  [
+                                                                    {
+                                                                        "grupo":  "RegistryKey, Created, True",
+                                                                        "n":  1
+                                                                    },
+                                                                    {
+                                                                        "grupo":  "RegistryValue, Created, True",
+                                                                        "n":  1
+                                                                    }
+                                                                ],
+                                                     "motivosDeBloqueio":  [
+
+                                                                           ]
+                                                 },
+                                      "codigoReabrir":  0,
+                                      "limpeza":  {
+                                                      "pid":  8636,
+                                                      "integra":  true,
+                                                      "erro":  null,
+                                                      "contagem":  [
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "n":  1
+                                                                       },
+                                                                       {
+                                                                           "status":  "Blocked",
+                                                                           "n":  1
+                                                                       }
+                                                                   ],
+                                                      "naoBloqueados":  [
+                                                                            {
+                                                                                "status":  "Applied",
+                                                                                "tipo":  "RegistryValue",
+                                                                                "acao":  "Created",
+                                                                                "caminho":  "HKCU64\\Software\\Sysinternals\\Autoruns",
+                                                                                "valor":  "EulaAccepted",
+                                                                                "mensagem":  "Alteração revertida."
+                                                                            }
+                                                                        ],
+                                                      "bloqueadosNoClique":  [
+                                                                                 {
+                                                                                     "status":  "Blocked",
+                                                                                     "tipo":  "RegistryKey",
+                                                                                     "acao":  "Created",
+                                                                                     "caminho":  "HKCU64\\Software\\Sysinternals\\Autoruns",
+                                                                                     "valor":  "",
+                                                                                     "mensagem":  "Esta chave contém dados ou suas permissões mudaram."
+                                                                                 }
+                                                                             ],
+                                                      "motivosDeBloqueio":  [
+                                                                                {
+                                                                                    "motivo":  "Esta chave contém dados ou suas permissões mudaram.",
+                                                                                    "n":  1
+                                                                                }
+                                                                            ]
+                                                  },
+                                      "depoisDaLimpeza":  {
+                                                              "autoruns":  {
+                                                                               "presente":  true,
+                                                                               "valores":  {
+                                                                                               "DatFragQAVizinho":  "valor de terceiro"
+                                                                                           },
+                                                                               "subchaves":  [
+
+                                                                                             ]
+                                                                           },
+                                                              "processos":  [
+
+                                                                            ]
+                                                          },
+                                      "vizinhoPreservado":  true
+                                  },
+                     "Exe":  {
+                                 "antes":  {
+                                               "pasta":  false,
+                                               "arquivos":  0,
+                                               "vizinho":  {
+
+                                                           },
+                                               "codigoProduto":  {
+
+                                                                 },
+                                               "estadoWindowsInstaller":  null,
+                                               "desinstalacao":  null,
+                                               "software7Zip":  {
+                                                                    "presente":  false
+                                                                },
+                                               "usuario7Zip":  {
+                                                                   "presente":  false
+                                                               },
+                                               "atalhos":  [
+
+                                                           ]
+                                           },
+                                 "procmonAntes":  {
+                                                      "EulaAccepted":  "1"
+                                                  },
+                                 "segundos":  30,
+                                 "trace":  {
+                                               "eventos.pml":  134217728,
+                                               "eventos.xml":  48440030,
+                                               "livreMinimo":  56483254272
+                                           },
+                                 "posCaptura":  {
+                                                    "sobras":  [
+
+                                                               ],
+                                                    "procmonRestante":  [
+
+                                                                        ]
+                                                },
+                                 "etapas":  [
+                                                "09:18:04 Preparando o leitor de eventos do DatFrag.",
+                                                "09:18:08 Iniciando o Process Monitor (Procmon64.exe).",
+                                                "09:18:09 Guardando o estado anterior dos volumes e das configurações de aplicativos.",
+                                                "09:18:10 Protegendo o histórico local anterior à instalação com a conta do Windows.",
+                                                "09:18:10 Abrindo o instalador 7z2606-x64.exe.",
+                                                "09:18:10 Instalador e processos filhos em acompanhamento. Feche os programas que ele abriu para concluir a sessão.",
+                                                "09:18:17 A árvore terminou. Registrando o estado final.",
+                                                "09:18:26 Convertendo o registro do Process Monitor (37 MB). Pode levar até 5 min.",
+                                                "09:18:28 Conferindo autoria e comparando os itens observados.",
+                                                "09:18:33 Cifrando e verificando o histórico local desta instalação."
+                                            ],
+                                 "avisosCaptura":  [
+
+                                                   ],
+                                 "procmonDepois":  {
+                                                       "EulaAccepted":  "1"
+                                                   },
+                                 "depoisDaInstalacao":  {
+                                                            "pasta":  true,
+                                                            "arquivos":  108,
+                                                            "vizinho":  "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+                                                            "codigoProduto":  "7-Zip",
+                                                            "estadoWindowsInstaller":  null,
+                                                            "desinstalacao":  {
+                                                                                  "presente":  true,
+                                                                                  "valores":  {
+                                                                                                  "DisplayIcon":  "C:\\Program Files\\7-Zip\\7zFM.exe",
+                                                                                                  "DisplayName":  "7-Zip 26.06 (x64)",
+                                                                                                  "DisplayVersion":  "26.06",
+                                                                                                  "EstimatedSize":  "5761",
+                                                                                                  "InstallLocation":  "C:\\Program Files\\7-Zip\\",
+                                                                                                  "NoModify":  "1",
+                                                                                                  "NoRepair":  "1",
+                                                                                                  "Publisher":  "Igor Pavlov",
+                                                                                                  "QuietUninstallString":  "\"C:\\Program Files\\7-Zip\\Uninstall.exe\" /S",
+                                                                                                  "UninstallString":  "\"C:\\Program Files\\7-Zip\\Uninstall.exe\"",
+                                                                                                  "VersionMajor":  "26",
+                                                                                                  "VersionMinor":  "6"
+                                                                                              },
+                                                                                  "subchaves":  [
+
+                                                                                                ]
+                                                                              },
+                                                            "software7Zip":  {
+                                                                                 "presente":  true,
+                                                                                 "valores":  {
+                                                                                                 "Path":  "C:\\Program Files\\7-Zip\\",
+                                                                                                 "Path64":  "C:\\Program Files\\7-Zip\\"
+                                                                                             },
+                                                                                 "subchaves":  [
+
+                                                                                               ]
+                                                                             },
+                                                            "usuario7Zip":  {
+                                                                                "presente":  true,
+                                                                                "valores":  {
+                                                                                                "Path":  "C:\\Program Files\\7-Zip\\",
+                                                                                                "Path64":  "C:\\Program Files\\7-Zip\\"
+                                                                                            },
+                                                                                "subchaves":  [
+
+                                                                                              ]
+                                                                            },
+                                                            "atalhos":  [
+                                                                            "7-Zip File Manager.lnk",
+                                                                            "7-Zip Help.lnk"
+                                                                        ]
+                                                        },
+                                 "sessao":  {
+                                                "id":  "909187483fbe4f74a6546db1cc9f79c6",
+                                                "integra":  true,
+                                                "saida":  0,
+                                                "traceXmlBytes":  48440030,
+                                                "filtroProcmon":  "0394E9469FD45419826B21B91A5A74AAE135D2C753C48DD3A8EC4536A708E620",
+                                                "cobertura":  "VSS",
+                                                "volumesVSS":  [
+                                                                   "C:\\"
+                                                               ],
+                                                "avisos":  [
+
+                                                           ],
+                                                "processos":  1,
+                                                "modulos":  38,
+                                                "itensObservados":  269,
+                                                "msi":  null,
+                                                "pidTerceiro":  5044
+                                            },
+                                 "resumo":  {
+                                                "total":  23,
+                                                "elegiveis":  23,
+                                                "grupos":  [
+                                                               {
+                                                                   "grupo":  "RegistryKey, Created, True",
+                                                                   "n":  4
+                                                               },
+                                                               {
+                                                                   "grupo":  "RegistryValue, Created, True",
+                                                                   "n":  19
+                                                               }
+                                                           ],
+                                                "motivosDeBloqueio":  [
+
+                                                                      ]
+                                            },
+                                 "codigoReabrir":  0,
+                                 "limpeza":  {
+                                                 "pid":  3612,
+                                                 "integra":  true,
+                                                 "erro":  null,
+                                                 "contagem":  [
+                                                                  {
+                                                                      "status":  "Applied",
+                                                                      "n":  22
+                                                                  },
+                                                                  {
+                                                                      "status":  "Blocked",
+                                                                      "n":  1
+                                                                  }
+                                                              ],
+                                                 "naoBloqueados":  [
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+                                                                           "valor":  "{23170F69-40C1-278A-1000-000100020000}",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+                                                                           "valor":  "{23170F69-40C1-278A-1000-000100020000}",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+                                                                           "valor":  "Path",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "VersionMajor",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "QuietUninstallString",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "EstimatedSize",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "NoModify",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "InstallLocation",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "Publisher",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "NoRepair",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "UninstallString",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "DisplayName",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "DisplayVersion",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "VersionMinor",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "DisplayIcon",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKCU64\\Software\\7-Zip",
+                                                                           "valor":  "Path64",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\7-Zip",
+                                                                           "valor":  "Path64",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKCU64\\Software\\7-Zip",
+                                                                           "valor":  "Path",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryValue",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\7-Zip",
+                                                                           "valor":  "Path",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryKey",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+                                                                           "valor":  "",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryKey",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKLM64\\Software\\7-Zip",
+                                                                           "valor":  "",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       },
+                                                                       {
+                                                                           "status":  "Applied",
+                                                                           "tipo":  "RegistryKey",
+                                                                           "acao":  "Created",
+                                                                           "caminho":  "HKCU64\\Software\\7-Zip",
+                                                                           "valor":  "",
+                                                                           "mensagem":  "Alteração revertida."
+                                                                       }
+                                                                   ],
+                                                 "bloqueadosNoClique":  [
+                                                                            {
+                                                                                "status":  "Blocked",
+                                                                                "tipo":  "RegistryKey",
+                                                                                "acao":  "Created",
+                                                                                "caminho":  "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+                                                                                "valor":  "",
+                                                                                "mensagem":  "Esta chave contém dados ou suas permissões mudaram."
+                                                                            }
+                                                                        ],
+                                                 "motivosDeBloqueio":  [
+                                                                           {
+                                                                               "motivo":  "Esta chave contém dados ou suas permissões mudaram.",
+                                                                               "n":  1
+                                                                           }
+                                                                       ]
+                                             },
+                                 "depoisDaLimpeza":  {
+                                                         "pasta":  true,
+                                                         "arquivos":  108,
+                                                         "vizinho":  "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+                                                         "codigoProduto":  {
+
+                                                                           },
+                                                         "estadoWindowsInstaller":  null,
+                                                         "desinstalacao":  null,
+                                                         "software7Zip":  {
+                                                                              "presente":  false
+                                                                          },
+                                                         "usuario7Zip":  {
+                                                                             "presente":  false
+                                                                         },
+                                                         "atalhos":  [
+                                                                         "7-Zip File Manager.lnk",
+                                                                         "7-Zip Help.lnk"
+                                                                     ]
+                                                     },
+                                 "vizinhoPreservado":  true
+                             },
+                     "Msi":  {
+                                 "antes":  {
+                                               "pasta":  false,
+                                               "arquivos":  0,
+                                               "vizinho":  {
+
+                                                           },
+                                               "codigoProduto":  {
+
+                                                                 },
+                                               "estadoWindowsInstaller":  null,
+                                               "desinstalacao":  null,
+                                               "software7Zip":  {
+                                                                    "presente":  false
+                                                                },
+                                               "usuario7Zip":  {
+                                                                   "presente":  false
+                                                               },
+                                               "atalhos":  [
+
+                                                           ]
+                                           },
+                                 "procmonAntes":  {
+                                                      "EulaAccepted":  "1"
+                                                  },
+                                 "segundos":  3,
+                                 "trace":  {
+                                               "eventos.pml":  134217728,
+                                               "livreMinimo":  56527126528
+                                           },
+                                 "posCaptura":  {
+                                                    "sobras":  [
+
+                                                               ],
+                                                    "procmonRestante":  [
+
+                                                                        ]
+                                                },
+                                 "etapas":  [
+                                                "09:18:52 Preparando o leitor de eventos do DatFrag.",
+                                                "09:18:53 Iniciando o Process Monitor (Procmon64.exe).",
+                                                "09:18:54 Guardando o estado anterior dos volumes e das configurações de aplicativos.",
+                                                "09:18:55 Protegendo o histórico local anterior à instalação com a conta do Windows."
+                                            ],
+                                 "avisosCaptura":  [
+
+                                                   ],
+                                 "procmonDepois":  {
+                                                       "EulaAccepted":  "1"
+                                                   },
+                                 "falha":  "O fluxo não era legível. linha 180"
+                             }
+                 },
+    "erros":  [
+                  "O fluxo não era legível. linha 7"
+              ],
+    "pid":  9616,
+    "volumes":  {
+                    "\\Device\\CdRom0":  [
+                                             "D:\\"
+                                         ],
+                    "\\Device\\CdRom1":  [
+                                             "E:\\"
+                                         ],
+                    "\\Device\\HarddiskVolume1":  [
+
+                                                  ],
+                    "\\Device\\HarddiskVolume3":  [
+                                                      "C:\\"
+                                                  ],
+                    "\\Device\\HarddiskVolume4":  [
+
+                                                  ],
+                    "Volume{5b75b00f-0875-4e81-8eec-0cc20d89a0cb}":  [
+
+                                                                     ],
+                    "Volume{a1c6194a-7939-4127-8af8-d7c9e3c598db}":  [
+                                                                         "C:\\"
+                                                                     ],
+                    "Volume{aa1c47e4-4dc7-43bc-8ef0-34ddb4fdb705}":  [
+
+                                                                     ],
+                    "Volume{cb9e6a21-ed7f-11f1-9d19-806e6f6e6963}":  [
+                                                                         "D:\\"
+                                                                     ],
+                    "Volume{cb9e6a22-ed7f-11f1-9d19-806e6f6e6963}":  [
+                                                                         "E:\\"
+                                                                     ]
+                },
+    "fim":  "2026-12-01T09:18:55.7221116-03:00",
+    "remocaoExe":  {
+                       "uninstall":  0,
+                       "depoisDoDesinstalador":  {
+                                                     "pasta":  true,
+                                                     "arquivos":  1,
+                                                     "vizinho":  "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+                                                     "codigoProduto":  {
+
+                                                                       },
+                                                     "estadoWindowsInstaller":  null,
+                                                     "desinstalacao":  null,
+                                                     "software7Zip":  {
+                                                                          "presente":  false
+                                                                      },
+                                                     "usuario7Zip":  {
+                                                                         "presente":  false
+                                                                     },
+                                                     "atalhos":  [
+
+                                                                 ]
+                                                 },
+                       "limpo":  {
+                                     "pasta":  false,
+                                     "arquivos":  0,
+                                     "vizinho":  {
+
+                                                 },
+                                     "codigoProduto":  {
+
+                                                       },
+                                     "estadoWindowsInstaller":  null,
+                                     "desinstalacao":  null,
+                                     "software7Zip":  {
+                                                          "presente":  false
+                                                      },
+                                     "usuario7Zip":  {
+                                                         "presente":  false
+                                                     },
+                                     "atalhos":  [
+
+                                                 ]
+                                 }
+                   }
+}

@@ -51,8 +51,14 @@ try {
     Assert ($appHive.mapa['R|HKCU64\Software\Prova|Valor'].Owned -and $appHive.mapa['R|HKLM64\Software\Prova|Compartilhado'].Foreign) 'Hive privado afetou a autoria ou mascarou um conflito real'
     $unknownHive=Ler $tabela ($ev+(Evento 20 500 user.exe RegLoadKey '\REGISTRY\Auxiliar'))
     Assert (!$unknownHive.mapa['R|HKCU64\Software\Prova|Valor'].Owned) 'Montagem em namespace desconhecido autorizou reversão'
+    function MotivoDoValor($resultado){($resultado.itens|Where-Object chaveEstado -eq 'R|HKCU64\Software\Prova|Valor').motivo}
+    Assert ((MotivoDoValor $unknownHive) -eq 'Uma operação de montagem, substituição ou renomeação afetou a cobertura desta chave: user.exe (500) RegLoadKey \REGISTRY\Auxiliar.') ('O motivo não identificou a montagem: '+(MotivoDoValor $unknownHive))
     $mount=Ler $tabela ($ev+(Evento 20 500 user.exe RegRestoreKey 'HKCU\Software\Prova'))
     Assert ($mount.integra -and !$mount.mapa['R|HKCU64\Software\Prova|Valor'].Owned -and $mount.mapa['F|C:\Prova\criado'].Owned) 'Restauração indireta do Registro não ficou isolada na chave afetada'
+    $renomeada=Ler $tabela ($ev+(Evento 20 500 user.exe RegRenameKey 'HKCU\Software\Prova\Antiga'))
+    Assert ((MotivoDoValor $renomeada) -eq 'Uma operação de montagem, substituição ou renomeação afetou a cobertura desta chave: user.exe (500) RegRenameKey HKCU\Software\Prova\Antiga.') ('O motivo não identificou a renomeação: '+(MotivoDoValor $renomeada))
+    $semCaminho=Ler $tabela ($ev+(Evento 20 500 user.exe RegSetValue ''))
+    Assert (!$semCaminho.mapa['R|HKCU64\Software\Prova|Valor'].Owned -and (MotivoDoValor $semCaminho) -eq 'Uma operação de montagem, substituição ou renomeação afetou a cobertura desta chave: user.exe (500) gravação de Registro sem caminho no rastreamento.') ('Gravação de Registro sem caminho não foi identificada: '+(MotivoDoValor $semCaminho))
     $tFence=$tabela+(Processo 30 $PID 99 9 coletor.exe 10 10000)+(Processo 31 4 99 9 System 10 10000)
     $fp='C:\Prova\programa.exe';$fence='C:\Prova\fim.probe'
     $created=(Evento 10 123 setup.exe CreateFile $fp 'Disposition: Create, OpenResult: Created')
@@ -113,6 +119,31 @@ try {
     foreach($incompleta in $base,$criadoEscrito.Replace('Offset: 0, Length: 16','Offset: 1, Length: 15')){
         Assert (!(Janela ($incompleta+$descarga)).candidatosPacote.ContainsKey($token)) 'Ausência ou lacuna de escrita foi aceita.'
     }
+    # O Process Monitor escreve os inteiros do detalhe com o separador de milhar do idioma do Windows.
+    function Grande([string]$tamanho,[string]$pagina,[string]$fim) {
+        $escritaGrande=Evento 10 123 setup.exe WriteFile $fp ('Offset: 0, Length: '+$tamanho+', Priority: Normal')
+        $paginaGrande=Evento 31 4 System WriteFile $fp ('Offset: 0, Length: '+$pagina+', I/O Flags: Non-cached, Paging I/O, Priority: Normal')
+        $fimGrande=Evento 31 4 System SetEndOfFileInformationFile $fp ('EndOfFile: '+$fim)
+        [pscustomobject]@{
+            Pacote=(Janela ($base.Replace($created,$created+$escritaGrande)+$paginaGrande+$fimGrande+$probe))
+            Congelado=(Janela ($base+$probe+$paginaGrande+$fimGrande))
+        }
+    }
+    $nbsp=[string][char]0xA0;$estreito=[string][char]0x202F
+    foreach($formato in @(@('127444','131072'),@('127,444','131,072'),@('127.444','131.072'),@("127${nbsp}444","131${nbsp}072"),
+        @("127${estreito}444","131${estreito}072"),@("127'444","131'072"),@('1,27,444','1,31,072'))){
+        $r=Grande $formato[0] $formato[1] $formato[0]
+        Assert ($r.Pacote.candidatosPacote[$token].tamanhoDescarga -eq 127444) ('A escrita integral com o número '+$formato[0]+' não virou candidata de pacote.')
+        Assert ($r.Congelado.congelados[$token].tamanhoDescarga -eq 127444) ('A descarga após a sonda com o fim de arquivo '+$formato[0]+' não foi congelada.')
+    }
+    foreach($ambiguo in '127.44','12.7444','127,444.0','127.444,0','1.234,567','127..444','.127444','-127444','0x1F1D4','127 444 ',"١٢٧٤٤٤"){
+        $r=Grande $ambiguo '131,072' $ambiguo
+        Assert (!$r.Pacote.candidatosPacote.ContainsKey($token)) ('O número ambíguo '+$ambiguo+' autorizou um candidato de pacote.')
+        Assert (!$r.Congelado.congelados.ContainsKey($token)) ('O fim de arquivo ambíguo '+$ambiguo+' autorizou a descarga.')
+    }
+    # Um tamanho maior que o escrito continua sem cobrir o arquivo, em qualquer formato.
+    Assert (!(Grande '127.444' '135.168' '127.444').Pacote.candidatosPacote.ContainsKey($token)) 'Uma paginação além do último bloco escrito foi aceita.'
+    Assert (!(Grande '127.444' '131.072' '127.445').Pacote.candidatosPacote.ContainsKey($token)) 'Um fim de arquivo diferente do escrito foi aceito.'
     $r=Janela ($base+$paging+$paging+$probe+$semFlag+$eof)
     Assert ((IoSistema $r) -match 'Paging I/O × 2 antes da sonda' -and (IoSistema $r) -match 'sem indicação de Paging I/O × 1 após a sonda' -and (IoSistema $r) -match 'SetEndOfFileInformationFile × 1 após a sonda') 'Contagens de operações distintas foram misturadas'
     $r=Janela ($base+$probe+$semFlag)
