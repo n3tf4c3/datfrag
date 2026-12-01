@@ -8,6 +8,8 @@ $roteirosPowerShell = @(
     'instalador\tests\Test-Pacote7Zip.ps1'
     'instalador\tests\Test-ApprovedReversao.ps1'
     'instalador\tests\Test-ConversaoProcmon.ps1'
+    'instalador\tests\Test-FiltroProcmon.ps1'
+    'instalador\tests\Test-VolumesSemLetra.ps1'
     'qa\Estados.Arquivos.ps1'
     'qa\DiscoHistorico.ps1'
     'qa\PicosDisco.ps1'

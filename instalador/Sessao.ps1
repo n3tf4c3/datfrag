@@ -75,16 +75,29 @@ function Get-EstratoProcmon([string]$Caminho) {
     return $p
 }
 
-function Invoke-EstratoProcmon([string]$Exe,[string]$ArgsLine,[int]$TimeoutSec) {
+function Invoke-EstratoProcmon([string]$Exe,[string]$ArgsLine,[int]$TimeoutSec,[scriptblock]$Vigia) {
+    # $Vigia roda a cada segundo enquanto o processo não termina. Um texto devolvido encerra o processo
+    # e vira a mensagem da exceção.
     $pi=[Diagnostics.ProcessStartInfo]::new($Exe,$ArgsLine)
     $pi.UseShellExecute=$false
     $p=[Diagnostics.Process]::Start($pi)
     try {
-        if(-not $p.WaitForExit($TimeoutSec*1000)){
+        $relogio=[Diagnostics.Stopwatch]::StartNew()
+        $motivo=$null;$esgotou=$false
+        while(-not $p.WaitForExit(1000)){
+            if($relogio.Elapsed.TotalSeconds -ge $TimeoutSec){$esgotou=$true;break}
+            if($Vigia){$motivo=[string](& $Vigia);if($motivo){break}}
+        }
+        if($esgotou -or $motivo){
             # Uma instância que continua aberta prende o trace e impede a limpeza da área temporária.
             try{$p.Kill()}catch{Write-Verbose $_.Exception.Message}
-            if(-not $p.WaitForExit(30000)){throw "O Process Monitor excedeu o tempo de espera ($TimeoutSec s) e não pôde ser encerrado."}
-            throw "O Process Monitor excedeu o tempo de espera ($TimeoutSec s) e foi encerrado."
+            $encerrado=$p.WaitForExit(30000)
+            if($esgotou){
+                if(-not $encerrado){throw "O Process Monitor excedeu o tempo de espera ($TimeoutSec s) e não pôde ser encerrado."}
+                throw "O Process Monitor excedeu o tempo de espera ($TimeoutSec s) e foi encerrado."
+            }
+            if(-not $encerrado){throw ($motivo+' O Process Monitor não pôde ser encerrado.')}
+            throw $motivo
         }
         if($p.ExitCode -ne 0){throw "Process Monitor retornou $($p.ExitCode)."}
     }finally{$p.Dispose()}
@@ -94,6 +107,185 @@ function Get-EstratoConversionTimeout([long]$Bytes) {
     # A conversão do PML em XML cresce com o trace: 240 s de base e 1 s por MiB, até 2 horas.
     $segundos=240+[Math]::Ceiling([Math]::Max([long]0,$Bytes)/1MB)
     return [int][Math]::Min(7200,$segundos)
+}
+
+function Get-EstratoProcmonArguments {
+    # A captura e a conversão carregam a mesma configuração do DatFrag (New-EstratoProcmonConfig):
+    # a captura descarta as operações que o leitor ignora, e a conversão reaplica o filtro antes de salvar o XML.
+    param(
+        [Parameter(Mandatory)][ValidateSet('Captura','Conversao')][string]$Etapa,
+        [Parameter(Mandatory)][string]$Config,[Parameter(Mandatory)][string]$Pml,[string]$Xml,[switch]$AceitarLicenca
+    )
+    if($Etapa -eq 'Captura'){
+        $linha='/Quiet /Minimized /LoadConfig "'+$Config+'" /BackingFile "'+$Pml+'"'
+        if($AceitarLicenca){$linha='/AcceptEula '+$linha}
+        return $linha
+    }
+    if(!$Xml){throw 'A conversão precisa do caminho do XML.'}
+    return '/Quiet /LoadConfig "'+$Config+'" /OpenLog "'+$Pml+'" /SaveApplyFilter /SaveAs "'+$Xml+'"'
+}
+
+function Start-EstratoProcmonCapture([string]$Exe,[string]$ArgsLine) {
+    return [Diagnostics.Process]::Start([Diagnostics.ProcessStartInfo]::new($Exe,$ArgsLine))
+}
+
+function Get-EstratoTraceLimits {
+    # Aviso e teto valem para a soma dos eventos*.pml; o piso, para o espaço livre do volume da área temporária.
+    # Com o filtro na captura, o XML ficou entre 0,85 e 1 vez o PML (qa/trace-filtrado.md): acima de cerca de
+    # 1,1 GiB de PML, o XML já passa do limite de leitura. O teto deixa o dobro de margem.
+    [pscustomobject]@{AvisoBytes=[long]512MB;TetoBytes=[long]2GB;PisoLivreBytes=[long]4GB}
+}
+
+function Format-EstratoBytes([long]$Bytes) {
+    if($Bytes -ge 1GB){return ('{0:N1} GiB' -f ($Bytes/1GB))}
+    return ('{0:N0} MiB' -f [Math]::Ceiling($Bytes/1MB))
+}
+
+function Measure-EstratoTrace([string]$Directory) {
+    # O Process Monitor divide o trace em eventos.pml, eventos-1.pml e assim por diante.
+    $bytes=[long]0
+    foreach($parte in [IO.Directory]::GetFiles($Directory,'eventos*.pml')){$bytes+=([IO.FileInfo]::new($parte)).Length}
+    $livre=[IO.DriveInfo]::new([IO.Path]::GetPathRoot([IO.Path]::GetFullPath($Directory))).AvailableFreeSpace
+    return [pscustomobject]@{TraceBytes=$bytes;LivreBytes=[long]$livre}
+}
+
+function Get-EstratoTraceGuard([long]$TraceBytes,[long]$LivreBytes,$Limites) {
+    # Continuar, Avisar (uma vez, pela etapa) ou Parar a captura.
+    if($LivreBytes -lt $Limites.PisoLivreBytes){
+        return [pscustomobject]@{Acao='Parar';Motivo=('O disco da área temporária ficou com {0} livres, abaixo do mínimo de {1}. A captura foi interrompida para proteger o Windows.' -f (Format-EstratoBytes $LivreBytes),(Format-EstratoBytes $Limites.PisoLivreBytes))}
+    }
+    if($TraceBytes -ge $Limites.TetoBytes){
+        return [pscustomobject]@{Acao='Parar';Motivo=('O registro do Process Monitor chegou a {0}, acima do limite de {1}, e não caberia na leitura do DatFrag. A captura foi interrompida.' -f (Format-EstratoBytes $TraceBytes),(Format-EstratoBytes $Limites.TetoBytes))}
+    }
+    if($TraceBytes -ge $Limites.AvisoBytes){
+        return [pscustomobject]@{Acao='Avisar';Motivo=('O registro do Process Monitor já ocupa {0}. Feche os programas abertos pelo instalador para concluir a sessão. Com {1}, a captura será interrompida.' -f (Format-EstratoBytes $TraceBytes),(Format-EstratoBytes $Limites.TetoBytes))}
+    }
+    return [pscustomobject]@{Acao='Continuar';Motivo=''}
+}
+
+function Wait-EstratoTree {
+    # Espera a árvore medindo o trace a cada intervalo. Devolve $null ou a decisão que exige parar a captura.
+    param([Parameter(Mandatory)]$Tree,[Parameter(Mandatory)][scriptblock]$Medir,[Parameter(Mandatory)]$Limites,[scriptblock]$Avisar,[int]$IntervaloMs=2000)
+    $avisado=$false
+    while(-not $Tree.AguardarPor($IntervaloMs)){
+        $m=& $Medir
+        $decisao=Get-EstratoTraceGuard $m.TraceBytes $m.LivreBytes $Limites
+        if($decisao.Acao -eq 'Parar'){return $decisao}
+        if($decisao.Acao -eq 'Avisar' -and -not $avisado){
+            $avisado=$true
+            if($Avisar){& $Avisar $decisao.Motivo}
+        }
+    }
+    return $null
+}
+
+function Convert-EstratoProcmonTrace {
+    # Converte o PML em XML com o filtro do DatFrag. Um XML acima do limite do LeitorXml encerra a conversão
+    # e a sessão segue incompleta, com aviso. Um disco abaixo do piso encerra a conversão e a sessão falha.
+    param(
+        [Parameter(Mandatory)][string]$Exe,[Parameter(Mandatory)][string]$Directory,[Parameter(Mandatory)][string]$Config,
+        [Parameter(Mandatory)][string]$Pml,[Parameter(Mandatory)][string]$Xml,[Parameter(Mandatory)]$Limites,
+        [scriptblock]$Informar,[long]$MaxXmlBytes=-1
+    )
+    if($MaxXmlBytes -lt 0){
+        if(-not ('Estrato.Captura.LeitorXml' -as [type])){Initialize-EstratoLeitorXml}
+        $MaxXmlBytes=[Estrato.Captura.LeitorXml]::MaxBytes
+    }
+    $medida=Measure-EstratoTrace $Directory
+    $tempo=Get-EstratoConversionTimeout $medida.TraceBytes
+    if($Informar){& $Informar ('Convertendo o registro do Process Monitor ({0} MB). Pode levar até {1} min.' -f [Math]::Ceiling($medida.TraceBytes/1MB),[Math]::Ceiling($tempo/60))}
+    $estado=@{Excedeu=$false}
+    # Invoke-EstratoProcmon roda a vigia no escopo dele, abaixo deste: $Xml, $MaxXmlBytes, $Limites e $estado vêm daqui.
+    $vigia={
+        $tamanho=if([IO.File]::Exists($Xml)){([IO.FileInfo]::new($Xml)).Length}else{[long]0}
+        if($tamanho -gt $MaxXmlBytes){
+            $estado.Excedeu=$true
+            return ('O XML do Process Monitor passou de {0} durante a conversão, acima do limite de leitura. A conversão foi encerrada, e a sessão ficou sem itens aplicáveis.' -f (Format-EstratoBytes $MaxXmlBytes))
+        }
+        $livre=(Measure-EstratoTrace $Directory).LivreBytes
+        if($livre -lt $Limites.PisoLivreBytes){
+            return ('O disco da área temporária ficou com {0} livres durante a conversão, abaixo do mínimo de {1}. A conversão foi encerrada para proteger o Windows.' -f (Format-EstratoBytes $livre),(Format-EstratoBytes $Limites.PisoLivreBytes))
+        }
+    }
+    try{
+        Invoke-EstratoProcmon $Exe (Get-EstratoProcmonArguments -Etapa Conversao -Config $Config -Pml $Pml -Xml $Xml) $tempo $vigia
+    }catch{
+        if($estado.Excedeu){return [pscustomobject]@{Concluida=$false;Aviso=$_.Exception.Message}}
+        throw
+    }
+    return [pscustomobject]@{Concluida=$true;Aviso=''}
+}
+
+function Save-EstratoProcmonSettings([string]$Chave='Software\Sysinternals\Process Monitor') {
+    # O Process Monitor grava em HKCU a configuração que carregou. A sessão devolve ao usuário a configuração anterior.
+    $k=[Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($Chave)
+    if(!$k){return [pscustomobject]@{Chave=$Chave;Existia=$false;Valores=@()}}
+    try{
+        $valores=@(foreach($n in $k.GetValueNames()){
+            [pscustomobject]@{Nome=$n;Tipo=$k.GetValueKind($n);Dados=$k.GetValue($n,$null,'DoNotExpandEnvironmentNames')}
+        })
+        return [pscustomobject]@{Chave=$Chave;Existia=$true;Valores=$valores}
+    }finally{$k.Dispose()}
+}
+
+function Restore-EstratoProcmonSettings($Anterior) {
+    # Valores criados pela sessão saem e os anteriores voltam. A aceitação da licença, pedida pelo usuário, permanece.
+    if(!$Anterior){return}
+    $k=[Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($Anterior.Chave,$true)
+    if(!$k){
+        if(!$Anterior.Existia){return}
+        $k=[Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($Anterior.Chave)
+    }
+    try{
+        $antes=@{};foreach($v in $Anterior.Valores){$antes[$v.Nome]=$v}
+        foreach($n in $k.GetValueNames()){
+            if($n -eq 'EulaAccepted' -or $antes.ContainsKey($n)){continue}
+            $k.DeleteValue($n,$false)
+        }
+        foreach($v in $Anterior.Valores){$k.SetValue($v.Nome,$v.Dados,$v.Tipo)}
+    }finally{$k.Dispose()}
+}
+
+function New-EstratoProcmonConfig {
+    # Configuração própria do Process Monitor (.pmc), carregada com /LoadConfig na captura e na conversão.
+    # Colunas fixas, sem Sequence (o filtro abre lacunas nela de propósito), modo básico, sem eventos de perfil,
+    # descarte dos eventos filtrados e só regras "Operation is <nome>" com exclusão.
+    # Formato (engenharia reversa da biblioteca procmon-parser): registros concatenados, inteiros little-endian.
+    # Cada registro: u32 tamanho total, u32 0x10, u32 0x10 + bytes do nome, u32 bytes dos dados,
+    # nome em UTF-16LE terminado em NUL e os dados.
+    [CmdletBinding()]param([Parameter(Mandatory)][string]$Path,[string[]]$Excluir)
+    if(-not $PSBoundParameters.ContainsKey('Excluir')){
+        if(-not ('Estrato.Captura.LeitorXml' -as [type])){Initialize-EstratoLeitorXml}
+        $Excluir=[Estrato.Captura.LeitorXml]::OperacoesIgnoradas()
+    }
+    $u32={param([long]$v)[BitConverter]::GetBytes([uint32]$v)}
+    $registro={
+        param([string]$nome,[byte[]]$dados)
+        $n=[Text.Encoding]::Unicode.GetBytes($nome+[char]0)
+        [byte[]]((& $u32 (16+$n.Length+$dados.Length))+(& $u32 16)+(& $u32 (16+$n.Length))+(& $u32 $dados.Length)+$n+$dados)
+    }
+    # Time of Day, Process Name, PID, Operation, Path, Result e Detail, os campos do LeitorXml.
+    $colunas=@(40078,40053,40054,40055,40071,40056,40057)
+    $larguras=@(90,120,60,150,350,110,350)
+    $regras=[Collections.Generic.List[byte]]::new()
+    $regras.Add(1)
+    $regras.AddRange([byte[]](& $u32 $Excluir.Count))
+    foreach($op in $Excluir){
+        if([string]::IsNullOrEmpty($op)){throw 'Operação vazia no filtro do Process Monitor.'}
+        $valor=[Text.Encoding]::Unicode.GetBytes($op+[char]0)
+        # Coluna Operation, relação "is", ação Exclude, valor, inteiro derivado (0) e reservado.
+        $regras.AddRange([byte[]]((& $u32 40055)+(& $u32 0)+[byte[]]@(0)+(& $u32 $valor.Length)+$valor+(& $u32 0)+(& $u32 0)))
+    }
+    $bytes=[Collections.Generic.List[byte]]::new()
+    $bytes.AddRange([byte[]](& $registro 'Columns' ([byte[]]@(foreach($l in $larguras){[BitConverter]::GetBytes([uint16]$l)}))))
+    $bytes.AddRange([byte[]](& $registro 'ColumnCount' (& $u32 $colunas.Count)))
+    $bytes.AddRange([byte[]](& $registro 'ColumnMap' ([byte[]]@(foreach($c in $colunas){& $u32 $c}))))
+    $bytes.AddRange([byte[]](& $registro 'AdvancedMode' (& $u32 0)))
+    $bytes.AddRange([byte[]](& $registro 'Profiling' (& $u32 0)))
+    $bytes.AddRange([byte[]](& $registro 'DestructiveFilter' (& $u32 1)))
+    $bytes.AddRange([byte[]](& $registro 'FilterRules' $regras.ToArray()))
+    [IO.File]::WriteAllBytes($Path,$bytes.ToArray())
+    return $Path
 }
 
 function Write-EstratoProbe([string]$Directory,[string]$Id,[string]$Label) {
@@ -199,7 +391,9 @@ function New-EstratoInstallation {
         [psobject]$PontoWindows,
         [switch]$AcceptProcmonLicense,
         [scriptblock]$BeforeFinish,
-        [scriptblock]$OnStage
+        [scriptblock]$OnStage,
+        # Só para QA: limites da proteção de disco no formato de Get-EstratoTraceLimits.
+        [psobject]$LimitesTrace
     )
     $ErrorActionPreference='Stop'
     # Existing callbacks that take only the text keep their original contract.
@@ -223,11 +417,17 @@ function New-EstratoInstallation {
     $guard=[Threading.Mutex]::new($false,'Global\Estrato.Instalacao.Captura.v1')
     $locked=$false;$temp=$null;$started=$false;$capture=$null;$tree=$null
     $files=$null;$registry=$null;$fence=$null;$pacote=$null;$atalhos=$null;$sondasAtalhos=$null
+    $configuracaoProcmon=$null
+    $limites=if($LimitesTrace){$LimitesTrace}else{Get-EstratoTraceLimits}
     $id=[guid]::NewGuid().ToString('N')
     try{
         try{$locked=$guard.WaitOne(0)}catch [Threading.AbandonedMutexException]{$locked=$true}
         if(-not $locked){throw 'Já existe uma instalação monitorada.'}
         $temp=New-EstratoPrivateTemp
+        $livre=(Measure-EstratoTrace $temp).LivreBytes
+        if($livre -lt $limites.PisoLivreBytes+$limites.AvisoBytes){
+            throw ('O disco da área temporária tem {0} livres. A instalação monitorada precisa de pelo menos {1} para o registro do Process Monitor.' -f (Format-EstratoBytes $livre),(Format-EstratoBytes ($limites.PisoLivreBytes+$limites.AvisoBytes)))
+        }
         $watchApproved=$automatic -or @($RegistryRoots | Where-Object {
             (Test-EstratoDentro 'HKLM64\Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Approved' $_) -or
             (Test-EstratoDentro 'HKLM32\Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Approved' $_)
@@ -242,9 +442,13 @@ function New-EstratoInstallation {
         }
         InformarEtapa 'Iniciando o Process Monitor (Procmon64.exe).'
         $pml=Join-Path $temp 'eventos.pml';$xml=Join-Path $temp 'eventos.xml'
-        $cmd='/Quiet /Minimized /NoFilter /BackingFile "'+$pml+'"'
-        if($AcceptProcmonLicense){$cmd='/AcceptEula '+$cmd}
-        $capture=[Diagnostics.Process]::Start([Diagnostics.ProcessStartInfo]::new($exe,$cmd))
+        $pmc=New-EstratoProcmonConfig -Path (Join-Path $temp 'estrato.pmc')
+        $filtroProcmon=(Get-FileHash -LiteralPath $pmc -Algorithm SHA256).Hash
+        # Toda instância do Process Monitor desta sessão grava a configuração carregada no perfil do usuário.
+        $configuracaoProcmon=Save-EstratoProcmonSettings
+        # Volumes sem letra (EFI, recuperação) chegam ao trace como caminho de dispositivo.
+        $volumesInicio=Get-EstratoVolumes
+        $capture=Start-EstratoProcmonCapture $exe (Get-EstratoProcmonArguments -Etapa Captura -Config $pmc -Pml $pml -AceitarLicenca:$AcceptProcmonLicense)
         $started=$true
         Invoke-EstratoProcmon $exe '/WaitForIdle' 25
         if($capture.HasExited -or -not [IO.File]::Exists($pml)){throw 'O Process Monitor não iniciou a captura.'}
@@ -301,7 +505,17 @@ function New-EstratoInstallation {
         }
         InformarEtapa 'Instalador e processos filhos em acompanhamento. Feche os programas que ele abriu para concluir a sessão.' 'Aberto'
         $rootPid=$tree.Pid;$rootTime=$tree.Inicio
-        $tree.Aguardar()
+        $parada=Wait-EstratoTree -Tree $tree -Limites $limites -Medir {Measure-EstratoTrace $temp} -Avisar {param($texto) InformarEtapa $texto}
+        if($parada){
+            # A sessão fica só com a fotografia anterior, para diagnóstico.
+            try{Invoke-EstratoProcmon $exe '/Terminate /Quiet' 30}catch{Write-Warning $_.Exception.Message}
+            $interrupcao=$parada.Motivo+' Os programas abertos pelo instalador continuam em execução, sem acompanhamento.'
+            try{
+                $key=Get-EstratoVaultKey $id
+                try{$key.SetValue('Interrupcao',$interrupcao);$key.Flush()}finally{$key.Dispose()}
+            }catch{Write-Warning ('O histórico não conseguiu guardar o motivo da interrupção. '+$_.Exception.Message)}
+            throw $interrupcao
+        }
         if($atalhos){$sondasAtalhos=$atalhos.Finish()}
         $code=$tree.Saida;$samples=$tree.Amostras;$peak=$tree.PicoResidente;$priv=$tree.MaxPrivado
         # Preserve the root's exit code even if the post-install capture fails.
@@ -328,15 +542,11 @@ function New-EstratoInstallation {
         Invoke-EstratoProcmon $exe '/Terminate /Quiet' 30
         if(-not $capture.WaitForExit(30000)){throw 'A captura não foi finalizada.'}
         $started=$false
-        # O Process Monitor divide o trace em eventos.pml, eventos-1.pml e assim por diante.
-        $pmlBytes=[long]0
-        foreach($parte in [IO.Directory]::GetFiles($temp,'eventos*.pml')){$pmlBytes+=([IO.FileInfo]::new($parte)).Length}
-        $conversao=Get-EstratoConversionTimeout $pmlBytes
-        InformarEtapa ('Convertendo o registro do Process Monitor ({0} MB). Pode levar até {1} min.' -f [Math]::Ceiling($pmlBytes/1MB),[Math]::Ceiling($conversao/60))
-        Invoke-EstratoProcmon $exe ('/Quiet /OpenLog "'+$pml+'" /SaveAs "'+$xml+'"') $conversao
+        $volumes=[Estrato.Captura.LeitorXml]::VolumesEstaveis($volumesInicio,(Get-EstratoVolumes))
+        $conversao=Convert-EstratoProcmonTrace -Exe $exe -Directory $temp -Config $pmc -Pml $pml -Xml $xml -Limites $limites -Informar {param($texto) InformarEtapa $texto}
         InformarEtapa 'Conferindo autoria e comparando os itens observados.'
         $complete=Test-EstratoProbes $xml $temp $id -WarningVariable probeWarnings -WarningAction SilentlyContinue
-        $e=Get-EstratoEvidencia -Xml $xml -RaizPid $rootPid -RaizNome ([IO.Path]::GetFileName($launcher)) -RaizInicio $rootTime -CapturaIntegral:$complete -FimInventario $fence -SondasAtalhos $sondasAtalhos
+        $e=Get-EstratoEvidencia -Xml $xml -RaizPid $rootPid -RaizNome ([IO.Path]::GetFileName($launcher)) -RaizInicio $rootTime -CapturaIntegral:$complete -FimInventario $fence -SondasAtalhos $sondasAtalhos -Volumes $volumes
         if(@($e.processos | Where-Object {$_.fimFileTime -gt $finalStarted}).Count){
             $e.integra=$false
             $e.avisos+=@('Um processo atribuído ainda estava em execução quando a fotografia final começou.')
@@ -362,6 +572,7 @@ function New-EstratoInstallation {
         if($approvedMarker -and $approvedMarker -notlike 'AB2|*' -and @($changes | Where-Object {$_.Path -like '*\Shell Extensions\Approved'}).Count){
             $warnings+='A auditoria persistente de Approved está indisponível. Esta captura permite revisão de Approved somente no boot atual.'
         }
+        if(-not $conversao.Concluida){$warnings+=$conversao.Aviso}
         if(-not $complete){
             $probeMessages=@(foreach($w in $probeWarnings){$w.Message})
             if(!$probeMessages.Count){$probeMessages=@('Eventos de controle de início/fim ausentes no arquivo ou Registro. A reversão foi bloqueada.')}
@@ -375,6 +586,7 @@ function New-EstratoInstallation {
             Processos=@($e.processos);Modulos=@($e.modulos);Atividade=$activity;PontoWindows=$PontoWindows
             Memoria=[pscustomobject]@{Pid=$rootPid;Amostras=$samples;PeakWorkingSetBytes=$peak;MaiorPrivateBytesObservado=$priv}
             Avisos=$warnings;Antes=$authority;Mudancas=$changes;TraceBytes=(Get-Item -LiteralPath $xml).Length
+            FiltroProcmon=$filtroProcmon
         }
         if($automatic){
             $bundle | Add-Member NoteProperty Modo 'Automatico'
@@ -403,6 +615,10 @@ function New-EstratoInstallation {
         if($registry){Close-EstratoRegistryBaseline -Baseline $registry}
         if($files){Close-EstratoFileBaseline -Baseline $files}
         if($tree){$tree.Dispose()};if($capture){$capture.Dispose()}
+        if($configuracaoProcmon){
+            try{Restore-EstratoProcmonSettings $configuracaoProcmon}
+            catch{Write-Warning ('Não foi possível devolver a configuração anterior do Process Monitor. '+$_.Exception.Message)}
+        }
         $k=[Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\Estrato\Sondas',$true)
         if($k){try{$k.DeleteSubKey($id,$false)}finally{$k.Dispose()}}
         if($locked){$guard.ReleaseMutex()};$guard.Dispose()

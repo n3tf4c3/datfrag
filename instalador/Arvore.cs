@@ -91,23 +91,33 @@ namespace Estrato.Captura {
                 if(value!=IntPtr.Zero)Marshal.FreeHGlobal(value);
             }
         }
-        public void Aguardar() {
+        bool raizEncerrada;
+        public void Aguardar() { while(!AguardarPor(Timeout.Infinite)){} }
+        // Devolve true quando a raiz saiu e o job ficou sem processos; false quando o prazo passa antes.
+        // Permite que o chamador meça o trace entre as esperas sem perder as amostras de memória.
+        public bool AguardarPor(int milissegundos) {
+            var relogio=System.Diagnostics.Stopwatch.StartNew();
+            Func<bool> esgotado=()=>milissegundos!=Timeout.Infinite && relogio.ElapsedMilliseconds>=milissegundos;
             var mem=new Memory { cb=(uint)Marshal.SizeOf(typeof(Memory)) };
-            for(;;) {
+            while(!raizEncerrada) {
                 if(GetProcessMemoryInfo(process,ref mem,(int)mem.cb)) {
                     PicoResidente=Math.Max(PicoResidente,(long)mem.peak.ToUInt64());
                     MaxPrivado=Math.Max(MaxPrivado,(long)mem.privateBytes.ToUInt64());
                     Amostras++;
                 }
                 uint wait=WaitForSingleObject(process,25);
-                if(wait==0)break;
+                if(wait==0) {
+                    uint code;Check(GetExitCodeProcess(process,out code));Saida=unchecked((int)code);
+                    raizEncerrada=true;break;
+                }
                 if(wait!=258)throw new Win32Exception(Marshal.GetLastWin32Error());
+                if(esgotado())return false;
             }
-            uint code;Check(GetExitCodeProcess(process,out code));Saida=unchecked((int)code);
             for(;;) {
                 Accounting counts;
                 Check(QueryInformationJobObject(job,1,out counts,Marshal.SizeOf(typeof(Accounting)),IntPtr.Zero));
-                if(counts.active==0)return;
+                if(counts.active==0)return true;
+                if(esgotado())return false;
                 Thread.Sleep(200);
             }
         }
