@@ -126,9 +126,7 @@ namespace Estrato.Captura {
             sondaVista=true;
         }
         static long NumeroIO(string detalhe,string nome) {
-            long n;
-            return Int64.TryParse(LeitorXml.Parametro(detalhe,nome),NumberStyles.AllowThousands,
-                CultureInfo.InvariantCulture,out n) && n>=0 ? n : -1;
+            return LeitorXml.InteiroDoDetalhe(LeitorXml.Parametro(detalhe,nome));
         }
         public void Registrar(bool proprio,string op,string detalhe,bool paging,bool aposSonda) {
             if(bloqueada)return;
@@ -196,6 +194,9 @@ namespace Estrato.Captura {
         readonly HashSet<string> arvoresExternas = new HashSet<string>(Igual);
         readonly HashSet<string> registroIndireto = new HashSet<string>(Igual);
         bool destinoRegistroIncerto;
+        // A primeira operação que tirou a cobertura de cada ramo, para o motivo exibido no histórico.
+        readonly Dictionary<string,string> origemIndireta = new Dictionary<string,string>(Igual);
+        string origemRegistroIncerto;
         readonly string usuario, sid, nomeRaiz;
         readonly int raizPid;
         readonly long inicioRaiz;
@@ -517,8 +518,8 @@ namespace Estrato.Captura {
                 if(inventarioFechado && !p.selecionado && (sistema||vss)) {
                     flush=paging;
                     if(sistema && op=="SetEndOfFileInformationFile") {
-                        long n;
-                        if(long.TryParse(Parametro(detalhe,"EndOfFile"),NumberStyles.AllowThousands,CultureInfo.InvariantCulture,out n) && n>=0){eof=n;flush=true;}
+                        long n=InteiroDoDetalhe(Parametro(detalhe,"EndOfFile"));
+                        if(n>=0){eof=n;flush=true;}
                     }
                 }
                 string operacao=null;
@@ -678,6 +679,15 @@ namespace Estrato.Captura {
             string flags=Parametro(detalhe,"I/O Flags");
             return flags!=null && flags.Split(',').Any(f=>Mesmo(f.Trim(),"Paging I/O") || Mesmo(f.Trim(),"Synchronous Paging I/O"));
         }
+        // O Process Monitor escreve os inteiros do detalhe com o separador de milhar do idioma do Windows:
+        // 127,444 em inglês, 127.444 em português, 127 444 em francês, 1,27,444 em inglês da Índia.
+        // Nenhum desses campos tem casas decimais. Um só separador, grupos de dois ou três dígitos e o último de três.
+        static readonly Regex InteiroAgrupado = new Regex(@"^(?:[0-9]+|[0-9]{1,3}(?<s>[,.'   ])(?:[0-9]{2,3}\k<s>)*[0-9]{3})$",RegexOptions.CultureInvariant);
+        internal static long InteiroDoDetalhe(string valor) {
+            if(valor==null || !InteiroAgrupado.IsMatch(valor))return -1;
+            long n;
+            return Int64.TryParse(Regex.Replace(valor,"[^0-9]",""),NumberStyles.None,CultureInfo.InvariantCulture,out n) ? n : -1;
+        }
         internal static string Parametro(string detalhe,string nome) {
             // Contadores podem conter separadores de milhar; o próximo campo termina o valor.
             var m=Regex.Match(detalhe,@"(?:^|,\s+)"+Regex.Escape(nome)+@":\s*(.*?)(?=,\s+[A-Za-z][^,:]*:|$)",RegexOptions.IgnoreCase);
@@ -745,7 +755,7 @@ namespace Estrato.Captura {
         }
 
         void RegistrarRegistro(Processo p,string bruto,string kind,string acao,string motivo,string indireta=null) {
-            if(bruto.Length==0){destinoRegistroIncerto=true;return;}
+            if(bruto.Length==0){MarcarIncerto(p,(indireta??"gravação de Registro")+" sem caminho no rastreamento");return;}
             string path=bruto;
             path=Regex.Replace(path,@"^\\REGISTRY\\MACHINE\\|^HKEY_LOCAL_MACHINE\\",@"HKLM\",RegexOptions.IgnoreCase);
             path=Regex.Replace(path,@"^\\REGISTRY\\USER\\|^HKEY_USERS\\",@"HKU\",RegexOptions.IgnoreCase);
@@ -769,7 +779,7 @@ namespace Estrato.Captura {
                 bool hiveDeAplicativo=(indireta=="RegLoadKey" || indireta=="RegUnloadKey") &&
                     (Mesmo(path,@"\REGISTRY\A") || path.StartsWith(@"\REGISTRY\A\",StringComparison.OrdinalIgnoreCase));
                 if(indireta!=null && !hiveDeAplicativo && !path.StartsWith(@"HKU\",StringComparison.OrdinalIgnoreCase))
-                    destinoRegistroIncerto=true;
+                    MarcarIncerto(p,indireta+" "+bruto);
                 if(p.selecionado) {
                     var fora=new Item{kind=kind,alvo="Registro",caminho=bruto,acao=acao,chaveEstado=""};
                     Acumular("fora|"+kind+"|"+bruto,p,fora,"Hive sem correspondência comprovada nos escopos de restauração.");
@@ -788,8 +798,11 @@ namespace Estrato.Captura {
                     int sep=area.LastIndexOf('\\');area=sep<0?"":area.Substring(0,sep);
                 }
                 area=Regex.Replace(area,@"^Software\\Wow6432Node(?=\\|$)","Software",RegexOptions.IgnoreCase);
-                foreach(string vista in new[]{"32","64"})
-                    registroIndireto.Add("K|"+hkey+vista+(area.Length==0?"":"\\"+area));
+                foreach(string vista in new[]{"32","64"}) {
+                    string ramo="K|"+hkey+vista+(area.Length==0?"":"\\"+area);
+                    registroIndireto.Add(ramo);
+                    if(!origemIndireta.ContainsKey(ramo))origemIndireta[ramo]=p.nome+" ("+p.pid+") "+indireta+" "+bruto;
+                }
             }
             if(kind=="value") {
                 int separador=chave.LastIndexOf('\\');
@@ -874,16 +887,21 @@ namespace Estrato.Captura {
             }
             return false;
         }
-        bool RegistroAfetado(Item item) {
-            if(item.alvo!="Registro")return false;
-            if(destinoRegistroIncerto)return true;
+        void MarcarIncerto(Processo p,string descricao) {
+            destinoRegistroIncerto=true;
+            if(origemRegistroIncerto==null)origemRegistroIncerto=p.nome+" ("+p.pid+") "+descricao;
+        }
+        // Devolve a operação que tirou a cobertura da chave, ou null se nenhuma a afetou.
+        string RegistroAfetado(Item item) {
+            if(item.alvo!="Registro")return null;
+            if(destinoRegistroIncerto)return origemRegistroIncerto??"";
             string current="K|"+item.chave;
             while(current.Length>2){
-                if(registroIndireto.Contains(current))return true;
+                if(registroIndireto.Contains(current)){string origem;return origemIndireta.TryGetValue(current,out origem)?origem:"";}
                 int pos=current.LastIndexOf('\\');if(pos<2)break;
                 current=current.Substring(0,pos);
             }
-            return false;
+            return null;
         }
         void Finalizar() {
             if(!integral)Invalidar("O produtor não confirmou a captura integral das operações que a evidência usa, só com o filtro do DatFrag.");
@@ -899,7 +917,9 @@ namespace Estrato.Captura {
                     string.IsNullOrEmpty(e.item.motivo) && !AncestralExterno(e.item);
                 bool pacote=resultado.integra && inventarioFechado && e.escrita!=null && e.escrita.Completa &&
                     String.IsNullOrEmpty(e.item.motivo) && !AncestralExterno(e.item);
-                if(RegistroAfetado(e.item))e.item.motivo="Uma operação de montagem, substituição ou renomeação afetou a cobertura desta chave.";
+                string afetado=RegistroAfetado(e.item);
+                if(afetado!=null)e.item.motivo="Uma operação de montagem, substituição ou renomeação afetou a cobertura desta chave"+
+                    (afetado.Length>0?": "+afetado+".":".");
                 if(e.outro || AncestralExterno(e.item))e.item.motivo="Outro processo modificou o objeto ou um ancestral durante a sessão.";
                 if(string.IsNullOrEmpty(e.item.motivo) && e.item.acao=="metadados")
                     e.item.motivo="Somente metadados foram observados; a autoria de uma alteração de conteúdo não está comprovada.";
