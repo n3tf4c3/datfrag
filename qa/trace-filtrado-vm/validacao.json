@@ -1,0 +1,2544 @@
+{
+  "inicio": "2026-11-30T19:48:10.9925359-08:00",
+  "cenarios": {
+    "Portatil": {
+      "antes": {
+        "autoruns": {
+          "presente": false
+        },
+        "processos": []
+      },
+      "procmonAntes": null,
+      "segundos": 282,
+      "trace": {
+        "eventos.pml": 268435456,
+        "eventos.xml": 162002536,
+        "livreMinimo": 61217767424
+      },
+      "posCaptura": {
+        "sobras": [],
+        "procmonRestante": []
+      },
+      "etapas": [
+        "19:48:19 Preparando o leitor de eventos do DatFrag.",
+        "19:48:31 Iniciando o Process Monitor (Procmon64.exe).",
+        "19:48:32 Guardando o estado anterior dos volumes e das configurações de aplicativos.",
+        "19:48:44 Protegendo o histórico local anterior à instalação com a conta do Windows.",
+        "19:48:45 Abrindo o instalador Autoruns64.exe.",
+        "19:48:45 Instalador e processos filhos em acompanhamento. Feche os programas que ele abriu para concluir a sessão.",
+        "19:52:31 A árvore terminou. Registrando o estado final.",
+        "19:52:37 Convertendo o registro do Process Monitor (139 MB). Pode levar até 7 min.",
+        "19:52:43 Conferindo autoria e comparando os itens observados.",
+        "19:53:00 Cifrando e verificando o histórico local desta instalação."
+      ],
+      "avisosCaptura": [],
+      "procmonDepois": {
+        "EulaAccepted": "1"
+      },
+      "fechamento": {
+        "pid": 4668,
+        "janela": true,
+        "titulo": "Autoruns",
+        "janelaHora": "19:48:53",
+        "wmClose": true,
+        "fecharHora": "19:50:24",
+        "saiuAoFechar": false,
+        "encerradoAForca": true,
+        "forcaHora": "19:52:24",
+        "filhosRestantes": []
+      },
+      "depoisDaInstalacao": {
+        "autoruns": {
+          "presente": true,
+          "valores": {
+            "DatFragQAVizinho": "valor de terceiro",
+            "EulaAccepted": "1"
+          },
+          "subchaves": []
+        },
+        "processos": []
+      },
+      "sessao": {
+        "id": "134ce2cc0c3147efa9bd64ec4d4a9f8b",
+        "integra": false,
+        "saida": -1,
+        "traceXmlBytes": 162002536,
+        "filtroProcmon": "0394E9469FD45419826B21B91A5A74AAE135D2C753C48DD3A8EC4536A708E620",
+        "cobertura": "VSS",
+        "volumesVSS": [
+          "C:\\"
+        ],
+        "avisos": [
+          "Alias de volume ou destino relativo que não pôde ser correlacionado."
+        ],
+        "processos": 1,
+        "modulos": 41,
+        "itensObservados": 5,
+        "msi": null,
+        "pidTerceiro": 6576
+      },
+      "resumo": {
+        "total": 0,
+        "elegiveis": 0,
+        "grupos": [],
+        "motivosDeBloqueio": []
+      },
+      "codigoReabrir": 0,
+      "limpeza": {
+        "pid": 2904,
+        "integra": false,
+        "erro": "A sessão não tem evidência suficiente para aplicar a reversão.",
+        "contagem": [],
+        "naoBloqueados": [],
+        "bloqueadosNoClique": [],
+        "motivosDeBloqueio": []
+      },
+      "depoisDaLimpeza": {
+        "autoruns": {
+          "presente": true,
+          "valores": {
+            "DatFragQAVizinho": "valor de terceiro",
+            "EulaAccepted": "1"
+          },
+          "subchaves": []
+        },
+        "processos": []
+      },
+      "vizinhoPreservado": true
+    },
+    "Exe": {
+      "antes": {
+        "pasta": false,
+        "arquivos": 0,
+        "vizinho": {},
+        "codigoProduto": {},
+        "estadoWindowsInstaller": null,
+        "desinstalacao": null,
+        "software7Zip": {
+          "presente": false
+        },
+        "usuario7Zip": {
+          "presente": false
+        },
+        "atalhos": []
+      },
+      "procmonAntes": {
+        "EulaAccepted": "1"
+      },
+      "segundos": 39,
+      "trace": {
+        "eventos.pml": 134217728,
+        "eventos.xml": 85291549,
+        "livreMinimo": 64695140352
+      },
+      "posCaptura": {
+        "sobras": [],
+        "procmonRestante": []
+      },
+      "etapas": [
+        "19:53:06 Preparando o leitor de eventos do DatFrag.",
+        "19:53:10 Iniciando o Process Monitor (Procmon64.exe).",
+        "19:53:10 Guardando o estado anterior dos volumes e das configurações de aplicativos.",
+        "19:53:12 Protegendo o histórico local anterior à instalação com a conta do Windows.",
+        "19:53:12 Abrindo o instalador 7z2606-x64.exe.",
+        "19:53:12 Instalador e processos filhos em acompanhamento. Feche os programas que ele abriu para concluir a sessão.",
+        "19:53:23 A árvore terminou. Registrando o estado final.",
+        "19:53:31 Convertendo o registro do Process Monitor (59 MB). Pode levar até 5 min.",
+        "19:53:33 Conferindo autoria e comparando os itens observados.",
+        "19:53:44 Cifrando e verificando o histórico local desta instalação."
+      ],
+      "avisosCaptura": [],
+      "procmonDepois": {
+        "EulaAccepted": "1"
+      },
+      "depoisDaInstalacao": {
+        "pasta": true,
+        "arquivos": 108,
+        "vizinho": "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+        "codigoProduto": "7-Zip",
+        "estadoWindowsInstaller": null,
+        "desinstalacao": {
+          "presente": true,
+          "valores": {
+            "DisplayIcon": "C:\\Program Files\\7-Zip\\7zFM.exe",
+            "DisplayName": "7-Zip 26.06 (x64)",
+            "DisplayVersion": "26.06",
+            "EstimatedSize": "5761",
+            "InstallLocation": "C:\\Program Files\\7-Zip\\",
+            "NoModify": "1",
+            "NoRepair": "1",
+            "Publisher": "Igor Pavlov",
+            "QuietUninstallString": "\"C:\\Program Files\\7-Zip\\Uninstall.exe\" /S",
+            "UninstallString": "\"C:\\Program Files\\7-Zip\\Uninstall.exe\"",
+            "VersionMajor": "26",
+            "VersionMinor": "6"
+          },
+          "subchaves": []
+        },
+        "software7Zip": {
+          "presente": true,
+          "valores": {
+            "Path": "C:\\Program Files\\7-Zip\\",
+            "Path64": "C:\\Program Files\\7-Zip\\"
+          },
+          "subchaves": []
+        },
+        "usuario7Zip": {
+          "presente": true,
+          "valores": {
+            "Path": "C:\\Program Files\\7-Zip\\",
+            "Path64": "C:\\Program Files\\7-Zip\\"
+          },
+          "subchaves": []
+        },
+        "atalhos": [
+          "7-Zip File Manager.lnk",
+          "7-Zip Help.lnk"
+        ]
+      },
+      "sessao": {
+        "id": "26fda723401a471e99a9a77c9341c427",
+        "integra": true,
+        "saida": 0,
+        "traceXmlBytes": 85291549,
+        "filtroProcmon": "0394E9469FD45419826B21B91A5A74AAE135D2C753C48DD3A8EC4536A708E620",
+        "cobertura": "VSS",
+        "volumesVSS": [
+          "C:\\"
+        ],
+        "avisos": [],
+        "processos": 1,
+        "modulos": 37,
+        "itensObservados": 262,
+        "msi": null,
+        "pidTerceiro": 4256
+      },
+      "resumo": {
+        "total": 132,
+        "elegiveis": 132,
+        "grupos": [
+          {
+            "grupo": "File, Created, True",
+            "n": 109
+          },
+          {
+            "grupo": "RegistryKey, Created, True",
+            "n": 4
+          },
+          {
+            "grupo": "RegistryValue, Created, True",
+            "n": 19
+          }
+        ],
+        "motivosDeBloqueio": []
+      },
+      "codigoReabrir": 0,
+      "limpeza": {
+        "pid": 4356,
+        "integra": true,
+        "erro": null,
+        "contagem": [
+          {
+            "status": "Applied",
+            "n": 131
+          },
+          {
+            "status": "Blocked",
+            "n": 1
+          }
+        ],
+        "naoBloqueados": [
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM32\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+            "valor": "{23170F69-40C1-278A-1000-000100020000}",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Approved",
+            "valor": "{23170F69-40C1-278A-1000-000100020000}",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+            "valor": "Path",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+            "valor": "NoRepair",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+            "valor": "DisplayVersion",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+            "valor": "DisplayName",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+            "valor": "EstimatedSize",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+            "valor": "UninstallString",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+            "valor": "VersionMinor",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+            "valor": "VersionMajor",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+            "valor": "Publisher",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+            "valor": "NoModify",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+            "valor": "DisplayIcon",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+            "valor": "InstallLocation",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+            "valor": "QuietUninstallString",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\uz-cyrl.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\sr-spc.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ku-ckb.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\sr-spl.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\pt-br.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\zh-tw.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\pa-in.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\zh-cn.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Uninstall.exe",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\mng2.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ast.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ext.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\kaa.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\descript.ion",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\mng.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\lij.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\fur.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\kab.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\si.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\el.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\af.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\cs.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ps.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\sl.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\sk.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ka.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\be.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\pl.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\de.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\yo.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ro.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\hy.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\bg.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\mr.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ga.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\nb.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ta.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\fr.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\eo.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\hr.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ko.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\lt.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ku.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\da.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\tk.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\gu.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\co.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\mn.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ug.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\eu.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\fi.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ne.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\uk.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\hi.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\th.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\id.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\en.ttt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\io.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\fa.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\License.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\tg.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\tt.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\nn.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ar.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\tr.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\sa.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\fy.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\vi.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\va.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ja.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\an.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\sv.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\hu.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\nl.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\pt.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\sw.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\bn.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\is.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\lv.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ms.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ba.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\History.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\he.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\it.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\kk.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ca.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ky.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\az.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\es.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\gl.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\sq.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\uz.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\br.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\et.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\cy.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\mk.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\Lang\\ru.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\7-zip32.dll",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\readme.txt",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\7-zip.chm",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\7-zip.dll",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\7zCon.sfx",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\7zFM.exe",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\7zG.exe",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\7z.dll",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\7z.sfx",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "File",
+            "acao": "Created",
+            "caminho": "C:\\Program Files\\7-Zip\\7z.exe",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\7-Zip",
+            "valor": "Path64",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\7-Zip",
+            "valor": "Path",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKCU64\\Software\\7-Zip",
+            "valor": "Path",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryValue",
+            "acao": "Created",
+            "caminho": "HKCU64\\Software\\7-Zip",
+            "valor": "Path64",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryKey",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryKey",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\7-Zip",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          },
+          {
+            "status": "Applied",
+            "tipo": "RegistryKey",
+            "acao": "Created",
+            "caminho": "HKCU64\\Software\\7-Zip",
+            "valor": "",
+            "mensagem": "Alteração revertida."
+          }
+        ],
+        "bloqueadosNoClique": [
+          {
+            "status": "Blocked",
+            "tipo": "RegistryKey",
+            "acao": "Created",
+            "caminho": "HKLM64\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",
+            "valor": "",
+            "mensagem": "Esta chave contém dados ou suas permissões mudaram."
+          }
+        ],
+        "motivosDeBloqueio": [
+          {
+            "motivo": "Esta chave contém dados ou suas permissões mudaram.",
+            "n": 1
+          }
+        ]
+      },
+      "depoisDaLimpeza": {
+        "pasta": true,
+        "arquivos": 1,
+        "vizinho": "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+        "codigoProduto": {},
+        "estadoWindowsInstaller": null,
+        "desinstalacao": null,
+        "software7Zip": {
+          "presente": false
+        },
+        "usuario7Zip": {
+          "presente": false
+        },
+        "atalhos": []
+      },
+      "vizinhoPreservado": true
+    },
+    "Msi": {
+      "antes": {
+        "pasta": false,
+        "arquivos": 0,
+        "vizinho": {},
+        "codigoProduto": {},
+        "estadoWindowsInstaller": null,
+        "desinstalacao": null,
+        "software7Zip": {
+          "presente": false
+        },
+        "usuario7Zip": {
+          "presente": false
+        },
+        "atalhos": []
+      },
+      "procmonAntes": {
+        "EulaAccepted": "1"
+      },
+      "segundos": 34,
+      "trace": {
+        "eventos.pml": 134217728,
+        "eventos.xml": 87594470,
+        "livreMinimo": 64677302272
+      },
+      "posCaptura": {
+        "sobras": [],
+        "procmonRestante": []
+      },
+      "etapas": [
+        "19:53:54 Preparando o leitor de eventos do DatFrag.",
+        "19:53:55 Iniciando o Process Monitor (Procmon64.exe).",
+        "19:53:55 Guardando o estado anterior dos volumes e das configurações de aplicativos.",
+        "19:53:56 Protegendo o histórico local anterior à instalação com a conta do Windows.",
+        "19:53:56 Abrindo o instalador 7z2606-x64.msi.",
+        "19:53:56 Instalador e processos filhos em acompanhamento. Feche os programas que ele abriu para concluir a sessão.",
+        "19:54:06 A árvore terminou. Registrando o estado final.",
+        "19:54:13 Convertendo o registro do Process Monitor (61 MB). Pode levar até 6 min.",
+        "19:54:16 Conferindo autoria e comparando os itens observados.",
+        "19:54:27 Cifrando e verificando o histórico local desta instalação."
+      ],
+      "avisosCaptura": [],
+      "procmonDepois": {
+        "EulaAccepted": "1"
+      },
+      "depoisDaInstalacao": {
+        "pasta": true,
+        "arquivos": 107,
+        "vizinho": "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+        "codigoProduto": "{23170F69-40C1-2702-2606-000001000000}",
+        "estadoWindowsInstaller": 5,
+        "desinstalacao": {
+          "presente": true,
+          "valores": {
+            "AuthorizedCDFPrefix": "",
+            "Comments": "",
+            "Contact": "",
+            "DisplayName": "7-Zip 26.06 (x64 edition)",
+            "DisplayVersion": "26.06.00.0",
+            "EstimatedSize": "5947",
+            "HelpLink": "http://www.7-zip.org/support.html",
+            "HelpTelephone": "",
+            "InstallDate": "20261130",
+            "InstallLocation": "",
+            "InstallSource": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\datfrag-trace-b1c64d1c46a74c3e89749327251b9495\\",
+            "Language": "1033",
+            "ModifyPath": "MsiExec.exe /I{23170F69-40C1-2702-2606-000001000000}",
+            "Publisher": "Igor Pavlov",
+            "Readme": "",
+            "Size": "",
+            "UninstallString": "MsiExec.exe /I{23170F69-40C1-2702-2606-000001000000}",
+            "URLInfoAbout": "http://www.7-zip.org/",
+            "URLUpdateInfo": "http://www.7-zip.org/download.html",
+            "Version": "436600832",
+            "VersionMajor": "26",
+            "VersionMinor": "6",
+            "WindowsInstaller": "1"
+          },
+          "subchaves": []
+        },
+        "software7Zip": {
+          "presente": true,
+          "valores": {
+            "Path": "C:\\Program Files\\7-Zip\\",
+            "Path64": "C:\\Program Files\\7-Zip\\"
+          },
+          "subchaves": []
+        },
+        "usuario7Zip": {
+          "presente": true,
+          "valores": {
+            "Path": "C:\\Program Files\\7-Zip\\",
+            "Path64": "C:\\Program Files\\7-Zip\\"
+          },
+          "subchaves": []
+        },
+        "atalhos": [
+          "7-Zip File Manager.lnk",
+          "7-Zip Help.lnk"
+        ]
+      },
+      "sessao": {
+        "id": "3dd791644c9e41d2aaeb4a774d7e2ab4",
+        "integra": true,
+        "saida": 0,
+        "traceXmlBytes": 87594470,
+        "filtroProcmon": "0394E9469FD45419826B21B91A5A74AAE135D2C753C48DD3A8EC4536A708E620",
+        "cobertura": "VSS",
+        "volumesVSS": [
+          "C:\\"
+        ],
+        "avisos": [
+          "O serviço Windows Installer gravou 446 item(ns) na transação pedida por esta sessão. Eles aparecem como não elegíveis: o registro do produto no Windows Installer fica fora do catálogo, e desfazer só uma parte deixaria o produto registrado pela metade. Para remover o produto, use o desinstalador do Windows."
+        ],
+        "processos": 1,
+        "modulos": 38,
+        "itensObservados": 448,
+        "msi": {
+          "Estado": "Vinculada",
+          "Motivo": "Transação pedida pela árvore (cliente PID 5048).",
+          "ClientePids": [
+            5048
+          ],
+          "Servico": [
+            6692
+          ],
+          "Transacoes": [
+            {
+              "Id": 1040,
+              "Registro": 31,
+              "Utc": 134405708373333360,
+              "ClientePid": 5048,
+              "Pacote": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\datfrag-trace-b1c64d1c46a74c3e89749327251b9495\\7z2606-x64.msi",
+              "Escritor": 6692
+            },
+            {
+              "Id": 1042,
+              "Registro": 35,
+              "Utc": 134405708400980590,
+              "ClientePid": 5048,
+              "Pacote": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\datfrag-trace-b1c64d1c46a74c3e89749327251b9495\\7z2606-x64.msi",
+              "Escritor": 6692
+            }
+          ],
+          "Itens": 446,
+          "Diferencas": 138,
+          "Produtos": [
+            {
+              "Codigo": "{23170F69-40C1-2702-2606-000001000000}",
+              "Nome": "7-Zip 26.06 (x64 edition)"
+            }
+          ],
+          "Aviso": "O serviço Windows Installer gravou 446 item(ns) na transação pedida por esta sessão. Eles aparecem como não elegíveis: o registro do produto no Windows Installer fica fora do catálogo, e desfazer só uma parte deixaria o produto registrado pela metade. Para remover o produto, use o desinstalador do Windows."
+        },
+        "pidTerceiro": 6652
+      },
+      "resumo": {
+        "total": 138,
+        "elegiveis": 0,
+        "grupos": [
+          {
+            "grupo": "Directory, Created, False",
+            "n": 2
+          },
+          {
+            "grupo": "File, Created, False",
+            "n": 108
+          },
+          {
+            "grupo": "RegistryKey, Created, False",
+            "n": 1
+          },
+          {
+            "grupo": "RegistryValue, Created, False",
+            "n": 27
+          }
+        ],
+        "motivosDeBloqueio": [
+          {
+            "motivo": "Gravado pelo serviço Windows Installer na transação pedida pela árvore (cliente PID 5048). Para remover o produto, use o desinstalador do Windows.",
+            "n": 138,
+            "exemplo": "C:\\Program Files\\7-Zip\\Lang\\sa.txt"
+          }
+        ]
+      },
+      "codigoReabrir": 0,
+      "limpeza": {
+        "pid": 2328,
+        "integra": true,
+        "erro": null,
+        "contagem": [
+          {
+            "status": "Blocked",
+            "n": 138
+          }
+        ],
+        "naoBloqueados": [],
+        "bloqueadosNoClique": [],
+        "motivosDeBloqueio": [
+          {
+            "motivo": "Gravado pelo serviço Windows Installer na transação pedida pela árvore (cliente PID 5048). Para remover o produto, use o desinstalador do Windows.",
+            "n": 138
+          }
+        ]
+      },
+      "depoisDaLimpeza": {
+        "pasta": true,
+        "arquivos": 107,
+        "vizinho": "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+        "codigoProduto": "{23170F69-40C1-2702-2606-000001000000}",
+        "estadoWindowsInstaller": 5,
+        "desinstalacao": {
+          "presente": true,
+          "valores": {
+            "AuthorizedCDFPrefix": "",
+            "Comments": "",
+            "Contact": "",
+            "DisplayName": "7-Zip 26.06 (x64 edition)",
+            "DisplayVersion": "26.06.00.0",
+            "EstimatedSize": "5947",
+            "HelpLink": "http://www.7-zip.org/support.html",
+            "HelpTelephone": "",
+            "InstallDate": "20261130",
+            "InstallLocation": "",
+            "InstallSource": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\datfrag-trace-b1c64d1c46a74c3e89749327251b9495\\",
+            "Language": "1033",
+            "ModifyPath": "MsiExec.exe /I{23170F69-40C1-2702-2606-000001000000}",
+            "Publisher": "Igor Pavlov",
+            "Readme": "",
+            "Size": "",
+            "UninstallString": "MsiExec.exe /I{23170F69-40C1-2702-2606-000001000000}",
+            "URLInfoAbout": "http://www.7-zip.org/",
+            "URLUpdateInfo": "http://www.7-zip.org/download.html",
+            "Version": "436600832",
+            "VersionMajor": "26",
+            "VersionMinor": "6",
+            "WindowsInstaller": "1"
+          },
+          "subchaves": []
+        },
+        "software7Zip": {
+          "presente": true,
+          "valores": {
+            "Path": "C:\\Program Files\\7-Zip\\",
+            "Path64": "C:\\Program Files\\7-Zip\\"
+          },
+          "subchaves": []
+        },
+        "usuario7Zip": {
+          "presente": true,
+          "valores": {
+            "Path": "C:\\Program Files\\7-Zip\\",
+            "Path64": "C:\\Program Files\\7-Zip\\"
+          },
+          "subchaves": []
+        },
+        "atalhos": [
+          "7-Zip File Manager.lnk",
+          "7-Zip Help.lnk"
+        ]
+      },
+      "vizinhoPreservado": true
+    },
+    "Interrupcao": {
+      "antes": {
+        "autoruns": {
+          "presente": true,
+          "valores": {
+            "DatFragQAVizinho": "valor de terceiro",
+            "EulaAccepted": "1"
+          },
+          "subchaves": []
+        },
+        "processos": []
+      },
+      "procmonAntes": {
+        "EulaAccepted": "1"
+      },
+      "segundos": 5,
+      "trace": {
+        "eventos.pml": 134217728,
+        "livreMinimo": 64736403456
+      },
+      "posCaptura": {
+        "sobras": [],
+        "procmonRestante": []
+      },
+      "etapas": [
+        "19:54:35 Preparando o leitor de eventos do DatFrag.",
+        "19:54:36 Iniciando o Process Monitor (Procmon64.exe).",
+        "19:54:36 Guardando o estado anterior dos volumes e das configurações de aplicativos.",
+        "19:54:37 Protegendo o histórico local anterior à instalação com a conta do Windows.",
+        "19:54:38 Abrindo o instalador Autoruns64.exe.",
+        "19:54:38 Instalador e processos filhos em acompanhamento. Feche os programas que ele abriu para concluir a sessão."
+      ],
+      "avisosCaptura": [],
+      "procmonDepois": {
+        "EulaAccepted": "1"
+      },
+      "fechamento": {
+        "pid": 3936,
+        "janela": true,
+        "titulo": "Autoruns",
+        "janelaHora": "19:54:42",
+        "wmClose": true,
+        "fecharHora": "19:56:12",
+        "saiuAoFechar": false,
+        "encerradoAForca": true,
+        "forcaHora": "19:58:12",
+        "filhosRestantes": []
+      },
+      "erro": "O registro do Process Monitor chegou a 128 MiB, acima do limite de 96 MiB, e não caberia na leitura do DatFrag. A captura foi interrompida. Os programas abertos pelo instalador continuam em execução, sem acompanhamento.",
+      "ultimaSessao": {
+        "Id": "45f5190e3c9943818f0de371cd258d3d",
+        "Nome": "Autoruns64.exe",
+        "Inicio": "2026-11-30T19:54:37.9138841-08:00",
+        "Completa": false,
+        "Integra": null,
+        "ExitCode": null
+      },
+      "historico": {
+        "integra": false,
+        "interrupcao": "O registro do Process Monitor chegou a 128 MiB, acima do limite de 96 MiB, e não caberia na leitura do DatFrag. A captura foi interrompida. Os programas abertos pelo instalador continuam em execução, sem acompanhamento.",
+        "avisos": [
+          "Sessão iniciada. A gravação definitiva dos itens atribuídos depende da conclusão da captura.",
+          "O registro do Process Monitor chegou a 128 MiB, acima do limite de 96 MiB, e não caberia na leitura do DatFrag. A captura foi interrompida. Os programas abertos pelo instalador continuam em execução, sem acompanhamento."
+        ],
+        "mudancas": 0
+      }
+    }
+  },
+  "erros": [],
+  "pid": 5624,
+  "fim": "2026-11-30T19:59:04.1215518-08:00",
+  "remocaoExe": {
+    "depoisDoDesinstalador": {
+      "pasta": true,
+      "arquivos": 1,
+      "vizinho": "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+      "codigoProduto": {},
+      "estadoWindowsInstaller": null,
+      "desinstalacao": null,
+      "software7Zip": {
+        "presente": false
+      },
+      "usuario7Zip": {
+        "presente": false
+      },
+      "atalhos": []
+    },
+    "limpo": {
+      "pasta": false,
+      "arquivos": 0,
+      "vizinho": {},
+      "codigoProduto": {},
+      "estadoWindowsInstaller": null,
+      "desinstalacao": null,
+      "software7Zip": {
+        "presente": false
+      },
+      "usuario7Zip": {
+        "presente": false
+      },
+      "atalhos": []
+    }
+  },
+  "remocaoMsi": {
+    "msiexec": 0,
+    "depoisDoDesinstalador": {
+      "pasta": true,
+      "arquivos": 1,
+      "vizinho": "9E2BC7BB766A60684D1E9C8917CC6E7933575ECF2314215DFE59991159EF3CF5",
+      "codigoProduto": {},
+      "estadoWindowsInstaller": null,
+      "desinstalacao": null,
+      "software7Zip": {
+        "presente": false
+      },
+      "usuario7Zip": {
+        "presente": false
+      },
+      "atalhos": []
+    },
+    "limpo": {
+      "pasta": false,
+      "arquivos": 0,
+      "vizinho": {},
+      "codigoProduto": {},
+      "estadoWindowsInstaller": null,
+      "desinstalacao": null,
+      "software7Zip": {
+        "presente": false
+      },
+      "usuario7Zip": {
+        "presente": false
+      },
+      "atalhos": []
+    }
+  },
+  "equivalencia": {
+    "codigo": 0,
+    "resultado": {
+      "inicio": "2026-11-30T19:58:17.1674380-08:00",
+      "cenarios": {
+        "ExeSemFiltro": {
+          "captura": {
+            "comando": "/AcceptEula /Quiet /Minimized /NoFilter /BackingFile \"C:\\medicao\\ExeSemFiltro\\eventos.pml\"",
+            "raiz": {
+              "pid": 5516,
+              "nome": "7z2606-x64.exe",
+              "inicio": "2026-12-01T03:58:20.7218410Z"
+            },
+            "saidaRaiz": 0,
+            "segundos": 5,
+            "pmlBytes": 63762027,
+            "partes": [
+              {
+                "nome": "eventos.pml",
+                "bytes": 63762027
+              }
+            ],
+            "livreMinimo": 68112211968,
+            "chave": [
+              "AdvancedMode",
+              "AlwaysOnTop",
+              "Autoscroll",
+              "BoookmarkFont",
+              "ColumnCount",
+              "ColumnMap",
+              "Columns",
+              "DbgHelpPath",
+              "DestructiveFilter",
+              "EulaAccepted",
+              "FilterRules",
+              "FlightRecorder",
+              "HighlightBG",
+              "HighlightFG",
+              "HighlightRules",
+              "HistoryDepth",
+              "Logfile",
+              "LogFont",
+              "MainWindow",
+              "Profiling",
+              "ResolveAddresses",
+              "RingBufferMin",
+              "RingBufferSize",
+              "SourcePath",
+              "SymbolPath",
+              "Theme"
+            ]
+          },
+          "conversaoCompleta": {
+            "argumentos": "/Quiet /OpenLog \"C:\\medicao\\ExeSemFiltro\\eventos.pml\" /SaveAs \"C:\\medicao\\ExeSemFiltro\\completo.xml\"",
+            "segundos": 2,
+            "erro": null,
+            "xmlBytes": 60501086,
+            "livre": 68116406272,
+            "chave": [
+              "AdvancedMode",
+              "AlwaysOnTop",
+              "Autoscroll",
+              "BoookmarkFont",
+              "ColumnCount",
+              "ColumnMap",
+              "Columns",
+              "DbgHelpPath",
+              "DestructiveFilter",
+              "EulaAccepted",
+              "FilterRules",
+              "FlightRecorder",
+              "HighlightBG",
+              "HighlightFG",
+              "HighlightRules",
+              "HistoryDepth",
+              "Logfile",
+              "LogFont",
+              "MainWindow",
+              "Profiling",
+              "ResolveAddresses",
+              "RingBufferMin",
+              "RingBufferSize",
+              "SourcePath",
+              "SymbolPath",
+              "Theme"
+            ]
+          },
+          "completo": {
+            "eventos": 163965,
+            "bytesAproximados": 57568916,
+            "eventosDeOperacoesIgnoradas": 118982,
+            "processos": 117,
+            "modulos": 5080,
+            "camposDoEvento": [
+              "Detail",
+              "Operation",
+              "Path",
+              "PID",
+              "Process_Name",
+              "ProcessIndex",
+              "Result",
+              "Time_of_Day"
+            ],
+            "porOperacao": [
+              {
+                "op": "CreateFile",
+                "n": 22270,
+                "bytes": 10488001,
+                "ignorada": false
+              },
+              {
+                "op": "CreateFileMapping",
+                "n": 19766,
+                "bytes": 6915212,
+                "ignorada": false
+              },
+              {
+                "op": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION",
+                "n": 19766,
+                "bytes": 6356401,
+                "ignorada": true
+              },
+              {
+                "op": "IRP_MJ_CLOSE",
+                "n": 21524,
+                "bytes": 6235675,
+                "ignorada": true
+              },
+              {
+                "op": "CloseFile",
+                "n": 21356,
+                "bytes": 6126075,
+                "ignorada": true
+              },
+              {
+                "op": "QueryBasicInformationFile",
+                "n": 11020,
+                "bytes": 5143786,
+                "ignorada": true
+              },
+              {
+                "op": "RegOpenKey",
+                "n": 10277,
+                "bytes": 3551741,
+                "ignorada": true
+              },
+              {
+                "op": "QueryOpen",
+                "n": 11032,
+                "bytes": 3268956,
+                "ignorada": true
+              },
+              {
+                "op": "QueryStandardInformationFile",
+                "n": 5502,
+                "bytes": 2258509,
+                "ignorada": true
+              },
+              {
+                "op": "RegQueryKey",
+                "n": 7083,
+                "bytes": 2199676,
+                "ignorada": true
+              },
+              {
+                "op": "RegQueryValue",
+                "n": 5209,
+                "bytes": 1955675,
+                "ignorada": true
+              },
+              {
+                "op": "RegCloseKey",
+                "n": 4563,
+                "bytes": 1401740,
+                "ignorada": true
+              },
+              {
+                "op": "RegCreateKey",
+                "n": 813,
+                "bytes": 295351,
+                "ignorada": false
+              },
+              {
+                "op": "Process Profiling",
+                "n": 571,
+                "bytes": 209883,
+                "ignorada": false
+              },
+              {
+                "op": "ReadFile",
+                "n": 496,
+                "bytes": 171512,
+                "ignorada": true
+              }
+            ],
+            "evidencia": {
+              "integra": true,
+              "avisos": [],
+              "processos": 1,
+              "modulos": 37,
+              "itens": 256,
+              "itensServicoMsi": 0,
+              "mapa": 256,
+              "proprios": 29,
+              "servicoMsi": [
+                6692
+              ],
+              "mutacoesMsiForaDaArvore": 0,
+              "sha": "5FF7FFCA2D8C46106130BC9C17C066564D9F2D78A4A76C370489F0DFEB1C7F66",
+              "segundos": 2
+            }
+          },
+          "conversaoFiltrada": {
+            "argumentos": "/Quiet /LoadConfig \"C:\\medicao\\estrato.pmc\" /OpenLog \"C:\\medicao\\ExeSemFiltro\\eventos.pml\" /SaveApplyFilter /SaveAs \"C:\\medicao\\ExeSemFiltro\\filtrado.xml\"",
+            "segundos": 1,
+            "erro": null,
+            "xmlBytes": 20568405,
+            "livre": 68156207104,
+            "chave": [
+              "AdvancedMode",
+              "AlwaysOnTop",
+              "Autoscroll",
+              "BoookmarkFont",
+              "ColumnCount",
+              "ColumnMap",
+              "Columns",
+              "DbgHelpPath",
+              "DestructiveFilter",
+              "EulaAccepted",
+              "FilterRules",
+              "FlightRecorder",
+              "HighlightBG",
+              "HighlightFG",
+              "HighlightRules",
+              "HistoryDepth",
+              "Logfile",
+              "LogFont",
+              "MainWindow",
+              "Profiling",
+              "ResolveAddresses",
+              "RingBufferMin",
+              "RingBufferSize",
+              "SourcePath",
+              "SymbolPath",
+              "Theme"
+            ]
+          },
+          "filtrado": {
+            "eventos": 44983,
+            "bytesAproximados": 18470905,
+            "eventosDeOperacoesIgnoradas": 0,
+            "processos": 117,
+            "modulos": 5080,
+            "camposDoEvento": [
+              "Detail",
+              "Operation",
+              "Path",
+              "PID",
+              "Process_Name",
+              "ProcessIndex",
+              "Result",
+              "Time_of_Day"
+            ],
+            "porOperacao": [
+              {
+                "op": "CreateFile",
+                "n": 22270,
+                "bytes": 10488001,
+                "ignorada": false
+              },
+              {
+                "op": "CreateFileMapping",
+                "n": 19766,
+                "bytes": 6915212,
+                "ignorada": false
+              },
+              {
+                "op": "RegCreateKey",
+                "n": 813,
+                "bytes": 295351,
+                "ignorada": false
+              },
+              {
+                "op": "Process Profiling",
+                "n": 571,
+                "bytes": 209883,
+                "ignorada": false
+              },
+              {
+                "op": "WriteFile",
+                "n": 447,
+                "bytes": 162435,
+                "ignorada": false
+              },
+              {
+                "op": "FileSystemControl",
+                "n": 344,
+                "bytes": 113358,
+                "ignorada": false
+              },
+              {
+                "op": "SetBasicInformationFile",
+                "n": 214,
+                "bytes": 84778,
+                "ignorada": false
+              },
+              {
+                "op": "RegSetInfoKey",
+                "n": 190,
+                "bytes": 73551,
+                "ignorada": false
+              },
+              {
+                "op": "SetEndOfFileInformationFile",
+                "n": 124,
+                "bytes": 39435,
+                "ignorada": false
+              },
+              {
+                "op": "RegSetValue",
+                "n": 49,
+                "bytes": 19282,
+                "ignorada": false
+              },
+              {
+                "op": "FASTIO_RELEASE_FOR_CC_FLUSH",
+                "n": 39,
+                "bytes": 13816,
+                "ignorada": false
+              },
+              {
+                "op": "FASTIO_ACQUIRE_FOR_CC_FLUSH",
+                "n": 39,
+                "bytes": 13816,
+                "ignorada": false
+              },
+              {
+                "op": "Load Image",
+                "n": 38,
+                "bytes": 12648,
+                "ignorada": false
+              },
+              {
+                "op": "FASTIO_ACQUIRE_FOR_MOD_WRITE",
+                "n": 23,
+                "bytes": 8277,
+                "ignorada": false
+              },
+              {
+                "op": "FASTIO_RELEASE_FOR_MOD_WRITE",
+                "n": 23,
+                "bytes": 7753,
+                "ignorada": false
+              }
+            ],
+            "evidencia": {
+              "integra": true,
+              "avisos": [],
+              "processos": 1,
+              "modulos": 37,
+              "itens": 256,
+              "itensServicoMsi": 0,
+              "mapa": 256,
+              "proprios": 29,
+              "servicoMsi": [
+                6692
+              ],
+              "mutacoesMsiForaDaArvore": 0,
+              "sha": "5FF7FFCA2D8C46106130BC9C17C066564D9F2D78A4A76C370489F0DFEB1C7F66",
+              "segundos": 1
+            }
+          },
+          "processosIguais": {
+            "iguais": true,
+            "soNoPrimeiro": [],
+            "soNoSegundo": []
+          },
+          "evidenciaIgual": {
+            "iguais": true,
+            "soNoPrimeiro": [],
+            "soNoSegundo": []
+          },
+          "livreDepois": 68240461824
+        },
+        "MsiSemFiltro": {
+          "captura": {
+            "comando": "/AcceptEula /Quiet /Minimized /NoFilter /BackingFile \"C:\\medicao\\MsiSemFiltro\\eventos.pml\"",
+            "raiz": {
+              "pid": 1616,
+              "nome": "msiexec.exe",
+              "inicio": "2026-12-01T03:58:46.7716572Z"
+            },
+            "saidaRaiz": 0,
+            "segundos": 5,
+            "pmlBytes": 79142616,
+            "partes": [
+              {
+                "nome": "eventos.pml",
+                "bytes": 79142616
+              }
+            ],
+            "livreMinimo": 68112740352,
+            "chave": [
+              "AdvancedMode",
+              "AlwaysOnTop",
+              "Autoscroll",
+              "BoookmarkFont",
+              "ColumnCount",
+              "ColumnMap",
+              "Columns",
+              "DbgHelpPath",
+              "DestructiveFilter",
+              "EulaAccepted",
+              "FilterRules",
+              "FlightRecorder",
+              "HighlightBG",
+              "HighlightFG",
+              "HighlightRules",
+              "HistoryDepth",
+              "Logfile",
+              "LogFont",
+              "MainWindow",
+              "Profiling",
+              "ResolveAddresses",
+              "RingBufferMin",
+              "RingBufferSize",
+              "SourcePath",
+              "SymbolPath",
+              "Theme"
+            ]
+          },
+          "conversaoCompleta": {
+            "argumentos": "/Quiet /OpenLog \"C:\\medicao\\MsiSemFiltro\\eventos.pml\" /SaveAs \"C:\\medicao\\MsiSemFiltro\\completo.xml\"",
+            "segundos": 2,
+            "erro": null,
+            "xmlBytes": 72462180,
+            "livre": 68087160832,
+            "chave": [
+              "AdvancedMode",
+              "AlwaysOnTop",
+              "Autoscroll",
+              "BoookmarkFont",
+              "ColumnCount",
+              "ColumnMap",
+              "Columns",
+              "DbgHelpPath",
+              "DestructiveFilter",
+              "EulaAccepted",
+              "FilterRules",
+              "FlightRecorder",
+              "HighlightBG",
+              "HighlightFG",
+              "HighlightRules",
+              "HistoryDepth",
+              "Logfile",
+              "LogFont",
+              "MainWindow",
+              "Profiling",
+              "ResolveAddresses",
+              "RingBufferMin",
+              "RingBufferSize",
+              "SourcePath",
+              "SymbolPath",
+              "Theme"
+            ]
+          },
+          "completo": {
+            "eventos": 197340,
+            "bytesAproximados": 69268079,
+            "eventosDeOperacoesIgnoradas": 146288,
+            "processos": 119,
+            "modulos": 5156,
+            "camposDoEvento": [
+              "Detail",
+              "Operation",
+              "Path",
+              "PID",
+              "Process_Name",
+              "ProcessIndex",
+              "Result",
+              "Time_of_Day"
+            ],
+            "porOperacao": [
+              {
+                "op": "CreateFile",
+                "n": 25235,
+                "bytes": 11874182,
+                "ignorada": false
+              },
+              {
+                "op": "CreateFileMapping",
+                "n": 20538,
+                "bytes": 7181340,
+                "ignorada": false
+              },
+              {
+                "op": "IRP_MJ_CLOSE",
+                "n": 23425,
+                "bytes": 6763074,
+                "ignorada": true
+              },
+              {
+                "op": "CloseFile",
+                "n": 23186,
+                "bytes": 6632867,
+                "ignorada": true
+              },
+              {
+                "op": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION",
+                "n": 20538,
+                "bytes": 6600513,
+                "ignorada": true
+              },
+              {
+                "op": "QueryBasicInformationFile",
+                "n": 11755,
+                "bytes": 5484113,
+                "ignorada": true
+              },
+              {
+                "op": "RegOpenKey",
+                "n": 14649,
+                "bytes": 5045622,
+                "ignorada": true
+              },
+              {
+                "op": "QueryOpen",
+                "n": 13163,
+                "bytes": 3891898,
+                "ignorada": true
+              },
+              {
+                "op": "RegQueryKey",
+                "n": 11881,
+                "bytes": 3733652,
+                "ignorada": true
+              },
+              {
+                "op": "RegQueryValue",
+                "n": 8484,
+                "bytes": 3177012,
+                "ignorada": true
+              },
+              {
+                "op": "QueryStandardInformationFile",
+                "n": 5780,
+                "bytes": 2371107,
+                "ignorada": true
+              },
+              {
+                "op": "RegCloseKey",
+                "n": 7037,
+                "bytes": 2176484,
+                "ignorada": true
+              },
+              {
+                "op": "RegEnumValue",
+                "n": 1843,
+                "bytes": 731651,
+                "ignorada": true
+              },
+              {
+                "op": "WriteFile",
+                "n": 1456,
+                "bytes": 485790,
+                "ignorada": false
+              },
+              {
+                "op": "RegCreateKey",
+                "n": 1116,
+                "bytes": 414734,
+                "ignorada": false
+              }
+            ],
+            "evidencia": {
+              "integra": true,
+              "avisos": [],
+              "processos": 1,
+              "modulos": 38,
+              "itens": 479,
+              "itensServicoMsi": 478,
+              "mapa": 479,
+              "proprios": 1,
+              "servicoMsi": [
+                6692
+              ],
+              "mutacoesMsiForaDaArvore": 0,
+              "sha": "CE34373780EF2915A67DC7CD0E7197995F6FEECC113788E81CED49BCF7E64606",
+              "segundos": 2
+            }
+          },
+          "conversaoFiltrada": {
+            "argumentos": "/Quiet /LoadConfig \"C:\\medicao\\estrato.pmc\" /OpenLog \"C:\\medicao\\MsiSemFiltro\\eventos.pml\" /SaveApplyFilter /SaveAs \"C:\\medicao\\MsiSemFiltro\\filtrado.xml\"",
+            "segundos": 1,
+            "erro": null,
+            "xmlBytes": 23095862,
+            "livre": 68136374272,
+            "chave": [
+              "AdvancedMode",
+              "AlwaysOnTop",
+              "Autoscroll",
+              "BoookmarkFont",
+              "ColumnCount",
+              "ColumnMap",
+              "Columns",
+              "DbgHelpPath",
+              "DestructiveFilter",
+              "EulaAccepted",
+              "FilterRules",
+              "FlightRecorder",
+              "HighlightBG",
+              "HighlightFG",
+              "HighlightRules",
+              "HistoryDepth",
+              "Logfile",
+              "LogFont",
+              "MainWindow",
+              "Profiling",
+              "ResolveAddresses",
+              "RingBufferMin",
+              "RingBufferSize",
+              "SourcePath",
+              "SymbolPath",
+              "Theme"
+            ]
+          },
+          "filtrado": {
+            "eventos": 51052,
+            "bytesAproximados": 20928899,
+            "eventosDeOperacoesIgnoradas": 0,
+            "processos": 119,
+            "modulos": 5156,
+            "camposDoEvento": [
+              "Detail",
+              "Operation",
+              "Path",
+              "PID",
+              "Process_Name",
+              "ProcessIndex",
+              "Result",
+              "Time_of_Day"
+            ],
+            "porOperacao": [
+              {
+                "op": "CreateFile",
+                "n": 25235,
+                "bytes": 11874182,
+                "ignorada": false
+              },
+              {
+                "op": "CreateFileMapping",
+                "n": 20538,
+                "bytes": 7181340,
+                "ignorada": false
+              },
+              {
+                "op": "WriteFile",
+                "n": 1456,
+                "bytes": 485790,
+                "ignorada": false
+              },
+              {
+                "op": "RegCreateKey",
+                "n": 1116,
+                "bytes": 414734,
+                "ignorada": false
+              },
+              {
+                "op": "Process Profiling",
+                "n": 686,
+                "bytes": 252155,
+                "ignorada": false
+              },
+              {
+                "op": "FileSystemControl",
+                "n": 461,
+                "bytes": 151764,
+                "ignorada": false
+              },
+              {
+                "op": "RegSetInfoKey",
+                "n": 362,
+                "bytes": 139468,
+                "ignorada": false
+              },
+              {
+                "op": "SetEndOfFileInformationFile",
+                "n": 279,
+                "bytes": 88859,
+                "ignorada": false
+              },
+              {
+                "op": "RegSetValue",
+                "n": 156,
+                "bytes": 65582,
+                "ignorada": false
+              },
+              {
+                "op": "SetBasicInformationFile",
+                "n": 123,
+                "bytes": 53899,
+                "ignorada": false
+              },
+              {
+                "op": "SetAllocationInformationFile",
+                "n": 137,
+                "bytes": 44781,
+                "ignorada": false
+              },
+              {
+                "op": "Load Image",
+                "n": 129,
+                "bytes": 42973,
+                "ignorada": false
+              },
+              {
+                "op": "FASTIO_ACQUIRE_FOR_CC_FLUSH",
+                "n": 76,
+                "bytes": 25272,
+                "ignorada": false
+              },
+              {
+                "op": "FASTIO_RELEASE_FOR_CC_FLUSH",
+                "n": 76,
+                "bytes": 25272,
+                "ignorada": false
+              },
+              {
+                "op": "FASTIO_ACQUIRE_FOR_MOD_WRITE",
+                "n": 58,
+                "bytes": 20495,
+                "ignorada": false
+              }
+            ],
+            "evidencia": {
+              "integra": true,
+              "avisos": [],
+              "processos": 1,
+              "modulos": 38,
+              "itens": 479,
+              "itensServicoMsi": 478,
+              "mapa": 479,
+              "proprios": 1,
+              "servicoMsi": [
+                6692
+              ],
+              "mutacoesMsiForaDaArvore": 0,
+              "sha": "CE34373780EF2915A67DC7CD0E7197995F6FEECC113788E81CED49BCF7E64606",
+              "segundos": 1
+            }
+          },
+          "processosIguais": {
+            "iguais": true,
+            "soNoPrimeiro": [],
+            "soNoSegundo": []
+          },
+          "evidenciaIgual": {
+            "iguais": true,
+            "soNoPrimeiro": [],
+            "soNoSegundo": []
+          },
+          "livreDepois": 68238528512
+        }
+      },
+      "erros": [],
+      "pmc": {
+        "sha": "0394E9469FD45419826B21B91A5A74AAE135D2C753C48DD3A8EC4536A708E620",
+        "bytes": 3936,
+        "regras": 59
+      },
+      "chaveInicial": [
+        "EulaAccepted"
+      ],
+      "livreInicial": 68246851584,
+      "fim": "2026-11-30T19:59:04.0447562-08:00",
+      "desinstalacaoExe": {
+        "saida": 0,
+        "pastaRestante": false
+      },
+      "desinstalacaoMsiSemFiltro": 0,
+      "chaveFinal": [
+        "AdvancedMode",
+        "AlwaysOnTop",
+        "Autoscroll",
+        "BoookmarkFont",
+        "ColumnCount",
+        "ColumnMap",
+        "Columns",
+        "DbgHelpPath",
+        "DestructiveFilter",
+        "EulaAccepted",
+        "FilterRules",
+        "FlightRecorder",
+        "HighlightBG",
+        "HighlightFG",
+        "HighlightRules",
+        "HistoryDepth",
+        "Logfile",
+        "LogFont",
+        "MainWindow",
+        "Profiling",
+        "ResolveAddresses",
+        "RingBufferMin",
+        "RingBufferSize",
+        "SourcePath",
+        "SymbolPath",
+        "Theme"
+      ]
+    }
+  },
+  "observacao": "Validação de ponta a ponta em VM VMware descartável sem rede (Windows Server 2025 Evaluation), 30/11/2026, ensaio b1c64d1c46a74c3e89749327251b9495. Código do worktree com o filtro de 59 operações (configuração .pmc com SHA-256 0394E946...). Cenários: Autoruns 14.3 portátil, EXE e MSI do 7-Zip 26.06 x64, cada um com escritor externo e Undo-EstratoInstallation -All num processo novo (o caminho de Limpar pelo histórico); interrupção forçada com teto de 96 MiB; equivalência do leitor com e sem filtro no mesmo PML."
+}

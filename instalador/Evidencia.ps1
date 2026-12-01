@@ -9,7 +9,9 @@ function Get-EstratoEvidencia {
         [datetime]$RaizInicio,
         [switch]$CapturaIntegral,
         [string]$FimInventario,
-        [Collections.IDictionary]$SondasAtalhos
+        [Collections.IDictionary]$SondasAtalhos,
+        # Volumes estáveis durante a sessão (Get-EstratoVolumes). Sem o mapa, todo caminho de dispositivo invalida a sessão.
+        [Collections.IDictionary]$Volumes
     )
     if (-not ('Estrato.Captura.LeitorXml' -as [type])) {
         Initialize-EstratoLeitorXml
@@ -18,7 +20,7 @@ function Get-EstratoEvidencia {
     $inicio = if ($PSBoundParameters.ContainsKey('RaizInicio')) { $RaizInicio.ToUniversalTime().ToFileTimeUtc() } else { 0L }
     $usuario = [Security.Principal.WindowsIdentity]::GetCurrent()
     try {
-        $resultado = [Estrato.Captura.LeitorXml]::Analisar($arquivo, $RaizPid, $RaizNome, $inicio, [bool]$CapturaIntegral, $usuario.Name, $usuario.User.Value,$FimInventario,$PID,$SondasAtalhos)
+        $resultado = [Estrato.Captura.LeitorXml]::Analisar($arquivo, $RaizPid, $RaizNome, $inicio, [bool]$CapturaIntegral, $usuario.Name, $usuario.User.Value,$FimInventario,$PID,$SondasAtalhos,$Volumes)
         return [pscustomobject]@{
             integra = $resultado.integra; avisos = $resultado.avisos.ToArray()
             processos = $resultado.processos.ToArray(); modulos = $resultado.modulos.ToArray()
@@ -27,6 +29,14 @@ function Get-EstratoEvidencia {
             servicoMsi = $resultado.servicoMsi.ToArray(); mutacoesMsiForaDaArvore = $resultado.mutacoesMsiForaDaArvore
         }
     } finally { $usuario.Dispose() }
+}
+
+# Volumes locais e as pastas em que estão montados. Uma falha devolve $null: a sessão segue com a regra
+# antiga, em que todo caminho de dispositivo invalida a leitura.
+function Get-EstratoVolumes {
+    if (-not ('Estrato.Captura.LeitorXml' -as [type])) { Initialize-EstratoLeitorXml }
+    try { return , [Estrato.Captura.LeitorXml]::VolumesDoSistema() }
+    catch { Write-Verbose ('Os volumes não puderam ser enumerados: ' + $_.Exception.GetBaseException().Message); return $null }
 }
 
 function Initialize-EstratoLeitorXml {
@@ -149,6 +159,31 @@ namespace Estrato.Captura {
         // Também limita a conferência das sondas em Sessao.ps1 (Test-EstratoProbes).
         public const long MaxBytes = 1024L * 1024 * 1024;
         const int MaxProcessos = 32768, MaxModulos = 150000, MaxObjetos = 200000, MaxEventos = 2500000;
+        // Operações que nenhum ramo de LerEvento usa, em qualquer processo e com qualquer resultado.
+        // O filtro do Process Monitor (New-EstratoProcmonConfig, Sessao.ps1) exclui exatamente estes nomes,
+        // nunca prefixos: uma operação desconhecida continua chegando ao leitor.
+        // Test-FiltroProcmon.ps1 confere cada nome contra este leitor. Os nomes vêm do histograma de traces
+        // reais (qa/trace-filtrado.md): leituras do Registro e de arquivos, fechamentos e a liberação que
+        // acompanha CreateFileMapping. Tentativas que falham não entram: são cerca de 3% do que sobra.
+        static readonly string[] Ignoradas = {
+            "ReadFile","CloseFile","IRP_MJ_CLOSE","FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION",
+            "QueryOpen","QueryDirectory","NotifyChangeDirectory","QueryCaseSensitiveInformation",
+            "QueryBasicInformationFile","QueryStandardInformationFile","QueryFileInternalInformationFile",
+            "QueryEaInformationFile","QueryNameInformationFile","QueryPositionInformationFile","QueryAllInformationFile",
+            "QueryStreamInformationFile","QueryCompressionInformationFile","QueryNetworkOpenInformationFile",
+            "QueryAttributeTagFile","QueryIdInformation","QueryNormalizedNameInformationFile","QueryRemoteProtocolInformation",
+            "QueryInformationVolume","QueryLabelInformationVolume","QuerySizeInformationVolume","QueryDeviceInformationVolume",
+            "QueryAttributeInformationVolume","QueryControlInformationVolume","QueryFullSizeInformationVolume",
+            "QueryObjectIdInformationVolume","QuerySecurityFile","QueryEAFile",
+            "LockFile","UnlockFileSingle","UnlockFileAll","UnlockFileByKey","FlushBuffersFile",
+            "DeviceIoControl","InternalDeviceIoControl",
+            "RegOpenKey","RegCloseKey","RegQueryKey","RegQueryValue","RegEnumKey","RegEnumValue",
+            "RegQueryKeySecurity","RegQueryMultipleValueKey","RegFlushKey",
+            "Thread Create","Thread Exit",
+            "TCP Send","TCP Receive","TCP Connect","TCP Disconnect","TCP Reconnect","TCP Accept","TCP Retransmit",
+            "UDP Send","UDP Receive"
+        };
+        public static string[] OperacoesIgnoradas() { return (string[])Ignoradas.Clone(); }
         static readonly StringComparer Igual = StringComparer.OrdinalIgnoreCase;
         static readonly Regex Abertura = new Regex(@"(?:^|,\s*)OpenResult:\s*(Created|Opened|Overwritten|Superseded)(?:,|$)",RegexOptions.IgnoreCase);
         static readonly Regex NomeDestino = new Regex(@"(?:^|,\s*)FileName:\s*(.+)$",RegexOptions.IgnoreCase);
@@ -174,6 +209,8 @@ namespace Estrato.Captura {
         // Processos da árvore vivos no ponto atual do rastreamento (Process Start menos Process Exit).
         int arvoreAtiva;
         System.Collections.IDictionary sondasAtalhos;
+        // Nome do volume (\Device\HarddiskVolumeN ou Volume{guid}) -> pasta DOS que o representa, "" se não tem letra nem pasta.
+        Dictionary<string,string> montagens=new Dictionary<string,string>(Igual);
 
         LeitorXml(int pid, string nome, long inicio, bool integral, string usuario, string sid) {
             this.raizPid=pid; this.nomeRaiz=Path.GetFileName(nome);
@@ -181,10 +218,11 @@ namespace Estrato.Captura {
         }
 
         public static Resultado Analisar(string arquivo,int pid,string nome,long inicio,bool integral,string usuario,string sid,string fim,int coletor,
-            System.Collections.IDictionary sondasAtalhos) {
+            System.Collections.IDictionary sondasAtalhos,System.Collections.IDictionary volumes) {
             var analise=new LeitorXml(pid,nome,inicio,integral,usuario,sid);
             analise.fimInventario=fim;analise.coletor=coletor;
             analise.sondasAtalhos=sondasAtalhos;
+            analise.montagens=Montagens(volumes);
             try { analise.Ler(arquivo); }
             catch (Exception e) {
                 // A análise parcial só serve para diagnóstico. A autorização é derivada ao final.
@@ -403,7 +441,8 @@ namespace Estrato.Captura {
             if(doc["Result"]==null)throw new InvalidDataException("Exportação sem a coluna Result.");
             Entrada aberta=null;
             if(!p.selecionado && (op=="CreateFileMapping" || op=="CreateFile")) {
-                string nome=path.StartsWith(@"\??\",StringComparison.Ordinal) || path.StartsWith(@"\\?\",StringComparison.Ordinal)?path.Substring(4):path;
+                string nome=ComoDos(path);
+                nome=nome.StartsWith(@"\??\",StringComparison.Ordinal) || nome.StartsWith(@"\\?\",StringComparison.Ordinal)?nome.Substring(4):nome;
                 objetos.TryGetValue("F|"+nome,out aberta);
             }
             bool secao=op=="CreateFileMapping" && (Mesmo(status,"SUCCESS") ||
@@ -459,9 +498,10 @@ namespace Estrato.Captura {
                         motivo="Disposição de exclusão sem confirmação no detalhe.";
                 } else if(op.StartsWith("SetRenameInformation",StringComparison.Ordinal)) {
                     var d=NomeDestino.Match(detalhe);
-                    string destino=d.Success?d.Groups[1].Value:"";
-                    RegistrarArquivo(p,path,"renomeado","Renomeação exige validar ambas as pontas.",path,destino);
-                    if(destino.Length>0)RegistrarArquivo(p,destino,"renomeado","Renomeação exige validar ambas as pontas.",path,destino);
+                    string destino=d.Success?ComoDos(d.Groups[1].Value):"";
+                    string origem=ComoDos(path);
+                    RegistrarArquivo(p,origem,"renomeado","Renomeação exige validar ambas as pontas.",origem,destino);
+                    if(destino.Length>0)RegistrarArquivo(p,destino,"renomeado","Renomeação exige validar ambas as pontas.",origem,destino);
                     else Invalidar("Renomeação sem caminho de destino identificável.");
                     return;
                 } else if(OperacaoIncerta.IsMatch(op)) {
@@ -516,6 +556,106 @@ namespace Estrato.Captura {
 
         [DllImport("kernel32.dll",CharSet=CharSet.Unicode)]
         static extern uint QueryDosDevice(string drive,StringBuilder target,int capacity);
+        [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)]
+        static extern IntPtr FindFirstVolume(StringBuilder volume,int capacity);
+        [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)]
+        static extern bool FindNextVolume(IntPtr busca,StringBuilder volume,int capacity);
+        [DllImport("kernel32.dll")]
+        static extern bool FindVolumeClose(IntPtr busca);
+        [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)]
+        static extern bool GetVolumePathNamesForVolumeName(string volume,char[] nomes,int capacidade,out int necessario);
+
+        // Cada volume local com o nome de dispositivo e o Volume{guid}, e as pastas DOS em que está montado
+        // (vazio para EFI e recuperação). O Process Monitor só traduz letras; o resto chega como dispositivo.
+        public static Dictionary<string,string[]> VolumesDoSistema() {
+            var mapa=new Dictionary<string,string[]>(StringComparer.OrdinalIgnoreCase);
+            var nome=new StringBuilder(1024);
+            IntPtr busca=FindFirstVolume(nome,nome.Capacity);
+            if(busca==new IntPtr(-1))throw new System.ComponentModel.Win32Exception();
+            try {
+                do {
+                    string volume=nome.ToString();
+                    var guid=Regex.Match(volume,@"^\\\\\?\\(Volume\{[0-9A-Fa-f-]+\})\\$");
+                    if(!guid.Success)continue;
+                    var dispositivo=new StringBuilder(1024);
+                    if(QueryDosDevice(guid.Groups[1].Value,dispositivo,dispositivo.Capacity)==0)continue;
+                    var pastas=new char[1024];int necessario;
+                    if(!GetVolumePathNamesForVolumeName(volume,pastas,pastas.Length,out necessario)) {
+                        if(necessario<=pastas.Length)continue;
+                        pastas=new char[necessario];
+                        if(!GetVolumePathNamesForVolumeName(volume,pastas,pastas.Length,out necessario))continue;
+                    }
+                    var lista=new string(pastas,0,Math.Max(0,Math.Min(necessario,pastas.Length))).Split(new[]{'\0'},StringSplitOptions.RemoveEmptyEntries);
+                    var ordem=lista.OrderBy(m=>m.Length==3?0:1).ThenBy(m=>m,StringComparer.OrdinalIgnoreCase).ToArray();
+                    mapa[dispositivo.ToString()]=ordem;
+                    mapa[guid.Groups[1].Value]=ordem;
+                } while(FindNextVolume(busca,nome,nome.Capacity));
+            } finally { FindVolumeClose(busca); }
+            return mapa;
+        }
+
+        // Só os volumes com as mesmas pastas no início e no fim da sessão. Um volume montado, desmontado
+        // ou remontado no meio fica de fora e volta à regra antiga: o caminho de dispositivo invalida.
+        public static Dictionary<string,string[]> VolumesEstaveis(System.Collections.IDictionary inicio,System.Collections.IDictionary fim) {
+            var estaveis=new Dictionary<string,string[]>(StringComparer.OrdinalIgnoreCase);
+            if(inicio==null || fim==null)return estaveis;
+            foreach(System.Collections.DictionaryEntry e in inicio) {
+                string nome=e.Key as string;
+                if(nome==null || !fim.Contains(nome))continue;
+                var a=Pastas(e.Value);var b=Pastas(fim[nome]);
+                if(a!=null && b!=null && a.SequenceEqual(b,StringComparer.OrdinalIgnoreCase))estaveis[nome]=a;
+            }
+            return estaveis;
+        }
+
+        static string[] Pastas(object valor) {
+            if(valor==null)return new string[0];
+            var lista=new List<string>();
+            var itens=valor is string ? new object[]{valor} : valor as System.Collections.IEnumerable;
+            if(itens==null)return null;
+            foreach(var v in itens) {
+                string m=v as string;
+                // Letra ou pasta absoluta terminada em barra, como GetVolumePathNamesForVolumeName devolve.
+                if(m==null || !Regex.IsMatch(m,@"^[A-Za-z]:\\(?:(?!\.\.?\\)[^\\]+\\)*$"))return null;
+                lista.Add(m);
+            }
+            return lista.OrderBy(m=>m.Length==3?0:1).ThenBy(m=>m,StringComparer.OrdinalIgnoreCase).ToArray();
+        }
+
+        static Dictionary<string,string> Montagens(System.Collections.IDictionary volumes) {
+            var r=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+            if(volumes==null)return r;
+            foreach(System.Collections.DictionaryEntry e in volumes) {
+                string nome=e.Key as string;
+                if(nome==null || !Regex.IsMatch(nome,@"^(?:\\Device\\[^\\]+|Volume\{[0-9A-Fa-f-]+\})$",RegexOptions.IgnoreCase))continue;
+                var pastas=Pastas(e.Value);
+                // Entrada malformada fica de fora: o caminho continua tratado como dispositivo desconhecido.
+                if(pastas==null)continue;
+                // Letra primeiro. Para volumes com letra o Process Monitor já entrega o caminho DOS;
+                // a pasta de montagem só decide nos volumes sem letra, e sempre a mesma em toda a sessão.
+                r[nome]=pastas.Length>0?pastas[0]:"";
+            }
+            return r;
+        }
+
+        // Caminho DOS de um caminho de dispositivo num volume montado; os demais voltam como vieram.
+        string ComoDos(string path) {
+            string nome=path.StartsWith(@"\??\",StringComparison.Ordinal) || path.StartsWith(@"\\?\",StringComparison.Ordinal)?path.Substring(4):path;
+            string montagem,resto;
+            if(!Regex.IsMatch(nome,@"^[A-Za-z]:\\") && LocalizarVolume(nome,out montagem,out resto) && montagem.Length>0 && resto!=null)
+                return montagem+resto;
+            return path;
+        }
+
+        // Volume do mapa a que o caminho pertence. resto é null quando o caminho é o próprio volume.
+        bool LocalizarVolume(string path,out string montagem,out string resto) {
+            montagem=null;resto=null;
+            int barra=path.IndexOf('\\',path.StartsWith(@"\Device\",StringComparison.OrdinalIgnoreCase)?8:0);
+            string nome=barra<0?path:path.Substring(0,barra);
+            if(!montagens.TryGetValue(nome,out montagem))return false;
+            if(barra>=0)resto=path.Substring(barra+1);
+            return true;
+        }
 
         bool ValorDeExecucaoBam(Processo p,string path) {
             string prefixo=@"HKLM\System\CurrentControlSet\Services\bam\State\UserSettings\"+sid+@"\";
@@ -555,10 +695,23 @@ namespace Estrato.Captura {
                 if(path.StartsWith(@"\Device\NamedPipe\",StringComparison.OrdinalIgnoreCase) ||
                    path.StartsWith(@"\Device\Mailslot\",StringComparison.OrdinalIgnoreCase) ||
                    path.StartsWith(@"\\",StringComparison.Ordinal))return;
-                if(path.StartsWith(@"\Device\HarddiskVolume",StringComparison.OrdinalIgnoreCase) ||
-                    path.StartsWith("Volume{",StringComparison.OrdinalIgnoreCase) || (anterior!=null && destino==bruto))
-                    Invalidar("Alias de volume ou destino relativo que não pôde ser correlacionado.");
-                return;
+                string montagem,resto;
+                if(LocalizarVolume(path,out montagem,out resto)) {
+                    if(montagem.Length>0 && resto!=null) path=montagem+resto;
+                    else {
+                        // Partição EFI, de recuperação ou o próprio volume: nenhum arquivo da árvore tem caminho DOS ali.
+                        // Um objeto da árvore só chegaria a esse volume por um caminho de dispositivo, que invalida aqui.
+                        // A atividade de outros processos (manutenção do Windows, inicialização) não toca a árvore.
+                        if(p.selecionado)Invalidar(resto==null?"O instalador gravou diretamente num volume, fora do que o DatFrag desfaz.":
+                            "O instalador gravou num volume sem letra nem pasta de montagem, que o DatFrag não acompanha.");
+                        return;
+                    }
+                } else {
+                    if(path.StartsWith(@"\Device\HarddiskVolume",StringComparison.OrdinalIgnoreCase) ||
+                        path.StartsWith("Volume{",StringComparison.OrdinalIgnoreCase) || (anterior!=null && destino==bruto))
+                        Invalidar("Alias de volume ou destino relativo que não pôde ser correlacionado.");
+                    return;
+                }
             }
             if(path.IndexOf(':',2)>=0) {
                 path=path.Substring(0,path.IndexOf(':',2));
@@ -733,7 +886,7 @@ namespace Estrato.Captura {
             return false;
         }
         void Finalizar() {
-            if(!integral)Invalidar("O produtor não confirmou captura integral das três categorias, sem descarte ou filtro destrutivo.");
+            if(!integral)Invalidar("O produtor não confirmou a captura integral das operações que a evidência usa, só com o filtro do DatFrag.");
             foreach(var par in objetos) {
                 Entrada e=par.Value;
                 if(!e.proprio) {

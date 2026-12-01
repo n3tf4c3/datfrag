@@ -242,7 +242,7 @@ function MostrarSessao($s){
     foreach($m in $s.Modulos){[void]$processGrid.Rows.Add([object[]]@('Módulo',$m,'','Imagem carregada'))}
     if($s.Memoria){[void]$processGrid.Rows.Add([object[]]@('Memória residente','Pico observado',$s.Memoria.Pid,('{0:N2} MiB · {1} amostras' -f ($s.Memoria.PeakWorkingSetBytes/1MB),$s.Memoria.Amostras)))}
     $captura=if($s.Integra){'captura íntegra'}else{'captura incompleta · limpeza bloqueada'}
-    $desfecho=if($s.ErroAoAbrir){$s.ErroAoAbrir}else{$s.Nome+' · '+(Get-EstratoInstallerOutcome $s.Nome $s.ExitCode)}
+    $desfecho=if($s.ErroAoAbrir){$s.ErroAoAbrir}elseif($s.Interrupcao){$s.Nome+' · '+$s.Interrupcao}else{$s.Nome+' · '+(Get-EstratoInstallerOutcome $s.Nome $s.ExitCode)}
     $info.Text=$desfecho+[Environment]::NewLine+
         $captura+' · '+@($s.Mudancas).Count+' diferenças confirmadas · '+@($s.Atividade).Count+' itens observados'
     $coverage=if($s.Modo -eq 'Automatico'){

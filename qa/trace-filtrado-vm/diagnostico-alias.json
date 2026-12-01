@@ -1,0 +1,41 @@
+{
+  "observacao": "Diagnóstico em VM VMware descartável sem rede (Windows Server 2025 Evaluation), 30/11/2026, ensaio 4ecd2f6b603b4eec9829c43712282a97. Mesmo cenário do Autoruns da validação, com a mensagem de alias do LeitorXml ampliada só na cópia do convidado para dizer processo, operação e caminho.",
+  "sessao": {
+    "id": "15a108077f204eb68f5ca891a2cb70df",
+    "integra": false,
+    "saida": -1,
+    "traceXmlBytes": 156794158,
+    "filtroProcmon": "0394E9469FD45419826B21B91A5A74AAE135D2C753C48DD3A8EC4536A708E620",
+    "itensObservados": 5,
+    "avisos": [
+      "Alias de volume ou destino relativo que não pôde ser correlacionado: TiWorker.exe (3360) arvore=False WriteFile \\Device\\HarddiskVolume1\\EFI\\Microsoft\\Boot\\BCD.LOG |  -> ",
+      "Alias de volume ou destino relativo que não pôde ser correlacionado: System (4) arvore=False WriteFile \\Device\\HarddiskVolume1\\EFI\\Microsoft\\Boot\\BCD.LOG |  -> ",
+      "Alias de volume ou destino relativo que não pôde ser correlacionado: System (4) arvore=False WriteFile \\Device\\HarddiskVolume1 |  -> ",
+      "Alias de volume ou destino relativo que não pôde ser correlacionado: TiWorker.exe (3360) arvore=False WriteFile \\Device\\HarddiskVolume1\\EFI\\Microsoft\\Boot\\BCD |  -> ",
+      "Alias de volume ou destino relativo que não pôde ser correlacionado: TiWorker.exe (3360) arvore=False WriteFile \\Device\\HarddiskVolume1 |  -> ",
+      "Alias de volume ou destino relativo que não pôde ser correlacionado: svchost.exe (4584) arvore=False WriteFile \\Device\\HarddiskVolume1 |  -> "
+    ]
+  },
+  "picoDoTrace": {
+    "eventos.pml": 268435456,
+    "eventos.xml": 156794158,
+    "livreMinimo": 64436592640
+  },
+  "segundos": 270,
+  "fechamentoDoAutoruns": {
+    "pid": 5472,
+    "janela": true,
+    "titulo": "Autoruns",
+    "janelaHora": "20:17:57",
+    "wmClose": true,
+    "fecharHora": "20:19:27",
+    "saiuAoFechar": false,
+    "encerradoAForca": true,
+    "forcaHora": "20:21:27",
+    "filhosRestantes": []
+  },
+  "limpeza": {
+    "codigo": 0,
+    "erro": "A sessão não tem evidência suficiente para aplicar a reversão."
+  }
+}

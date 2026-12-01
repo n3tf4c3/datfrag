@@ -354,6 +354,12 @@ function Read-EstratoBundle([string]$Id,[string]$Directory,[string]$Stage,[switc
                 $bundle | Add-Member NoteProperty ErroAoAbrir ([string]$launchError) -Force
                 if($bundle.Avisos -notcontains $launchError){$bundle.Avisos=@($bundle.Avisos)+@([string]$launchError)}
             }
+            # Captura interrompida pela proteção de disco (New-EstratoInstallation).
+            $interruption=$key.GetValue('Interrupcao')
+            if($interruption){
+                $bundle | Add-Member NoteProperty Interrupcao ([string]$interruption) -Force
+                if($bundle.Avisos -notcontains $interruption){$bundle.Avisos=@($bundle.Avisos)+@([string]$interruption)}
+            }
         }
         $previous=@{}
         foreach($n in $key.GetValueNames()){if($n.StartsWith('Result-')){$previous[$n.Substring(7)]=[string]$key.GetValue($n)}}

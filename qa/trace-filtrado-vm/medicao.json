@@ -1,0 +1,4962 @@
+{
+  "observacao": "Rodada 0 em VM VMware descartável sem rede (Windows Server 2025 Evaluation), 30/11/2026. Captura direta com o Process Monitor 4.13, sem a sessão completa do DatFrag. Filtro com a primeira lista, de 56 operações; a lista final acrescenta IRP_MJ_CLOSE, FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION e QueryCaseSensitiveInformation.",
+  "pmc": {
+    "sha": "BBB887039DE0EE6BA896F610D18430999FB484FD8ECE8F447BCD71436C26B5C0",
+    "bytes": 3701,
+    "regras": 56
+  },
+  "inicio": "2026-11-30T19:16:23.0265731-08:00",
+  "fim": "2026-11-30T19:36:06.9399370-08:00",
+  "registroProcmonInicial": null,
+  "registroProcmonFinal": {
+    "AdvancedMode": "0",
+    "AlwaysOnTop": "0",
+    "Autoscroll": "0",
+    "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+    "ColumnCount": "7",
+    "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+    "Columns": "binario 128 bytes, SHA-256 2245AAB9AFDA5A73A95E0A039E767F0D1765D712B6EACA62FC8F9D1E1557FBF0",
+    "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+    "DestructiveFilter": "1",
+    "EulaAccepted": "1",
+    "FilterRules": "binario 3365 bytes, SHA-256 CA1760A9D6F49A78EC005F6CE5786E0F30ECEE02DD341EC0ECB09C56612B8354",
+    "FlightRecorder": "0",
+    "HighlightBG": "16777088",
+    "HighlightFG": "0",
+    "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+    "HistoryDepth": "18",
+    "Logfile": "C:\\medicao\\MsiComFiltro\\eventos.pml",
+    "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+    "MainWindow": "binario 44 bytes, SHA-256 2177D6ECFD1729945A44B7CA00D76B08C62AE6864BE9ED5D905622D62F3BCDBC",
+    "Profiling": "0",
+    "ResolveAddresses": "1",
+    "RingBufferMin": "0",
+    "RingBufferSize": "0",
+    "SourcePath": "",
+    "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+    "Theme": ""
+  },
+  "desinstalacoes": {
+    "exe": {
+      "saida": 0,
+      "pastaRestante": false
+    },
+    "msi1": 0,
+    "msi2": 0
+  },
+  "cenarios": {
+    "AutorunsSemFiltro": {
+      "captura": {
+        "comando": "/AcceptEula /Quiet /Minimized /NoFilter /BackingFile \"C:\\medicao\\AutorunsSemFiltro\\eventos.pml\"",
+        "raiz": {
+          "pid": 4268,
+          "nome": "Autoruns64.exe",
+          "inicio": "2026-12-01T03:16:31.8850110Z"
+        },
+        "saidaRaiz": -1,
+        "segundos": 235,
+        "pmlBytes": 13117527542,
+        "partes": [
+          {
+            "nome": "eventos-1.pml",
+            "bytes": 5307418608
+          },
+          {
+            "nome": "eventos-2.pml",
+            "bytes": 2767765229
+          },
+          {
+            "nome": "eventos.pml",
+            "bytes": 5042343705
+          }
+        ],
+        "livreMinimo": 55149133824,
+        "registroProcmon": {
+          "AdvancedMode": "0",
+          "AlwaysOnTop": "0",
+          "Autoscroll": "0",
+          "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+          "ColumnCount": "7",
+          "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+          "Columns": "binario 128 bytes, SHA-256 C00DAD6EA9B5D68F946698F7F1928336984E0696856FB1D8B8AA2F271C03E318",
+          "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+          "DestructiveFilter": "0",
+          "EulaAccepted": "1",
+          "FilterRules": "binario 75 bytes, SHA-256 612EAB54FE3FA6471515460F2B6502B42DD447CFBD7B1FDAAF79F70E356D7E45",
+          "FlightRecorder": "0",
+          "HighlightBG": "16777088",
+          "HighlightFG": "0",
+          "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+          "HistoryDepth": "18",
+          "Logfile": "C:\\medicao\\AutorunsSemFiltro\\eventos.pml",
+          "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+          "MainWindow": "binario 44 bytes, SHA-256 2177D6ECFD1729945A44B7CA00D76B08C62AE6864BE9ED5D905622D62F3BCDBC",
+          "Profiling": "0",
+          "ResolveAddresses": "1",
+          "RingBufferMin": "0",
+          "RingBufferSize": "0",
+          "SourcePath": "",
+          "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+          "Theme": ""
+        }
+      },
+      "conversaoSemFiltro": {
+        "argumentos": "/Quiet /OpenLog \"C:\\medicao\\AutorunsSemFiltro\\eventos.pml\" /SaveAs \"C:\\medicao\\AutorunsSemFiltro\\completo.xml\"",
+        "segundos": 351,
+        "xmlBytes": 9621495011,
+        "erro": null,
+        "registroProcmon": {
+          "AdvancedMode": "0",
+          "AlwaysOnTop": "0",
+          "Autoscroll": "0",
+          "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+          "ColumnCount": "7",
+          "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+          "Columns": "binario 128 bytes, SHA-256 C00DAD6EA9B5D68F946698F7F1928336984E0696856FB1D8B8AA2F271C03E318",
+          "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+          "DestructiveFilter": "0",
+          "EulaAccepted": "1",
+          "FilterRules": "binario 75 bytes, SHA-256 612EAB54FE3FA6471515460F2B6502B42DD447CFBD7B1FDAAF79F70E356D7E45",
+          "FlightRecorder": "0",
+          "HighlightBG": "16777088",
+          "HighlightFG": "0",
+          "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+          "HistoryDepth": "18",
+          "Logfile": "C:\\medicao\\AutorunsSemFiltro\\eventos.pml",
+          "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+          "MainWindow": "binario 44 bytes, SHA-256 2177D6ECFD1729945A44B7CA00D76B08C62AE6864BE9ED5D905622D62F3BCDBC",
+          "Profiling": "0",
+          "ResolveAddresses": "1",
+          "RingBufferMin": "0",
+          "RingBufferSize": "0",
+          "SourcePath": "",
+          "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+          "Theme": ""
+        }
+      },
+      "conversaoComFiltro": {
+        "argumentos": "/Quiet /LoadConfig \"C:\\medicao\\estrato.pmc\" /OpenLog \"C:\\medicao\\AutorunsSemFiltro\\eventos.pml\" /SaveApplyFilter /SaveAs \"C:\\medicao\\AutorunsSemFiltro\\filtrado.xml\"",
+        "segundos": 120,
+        "xmlBytes": 159529702,
+        "erro": null,
+        "registroProcmon": {
+          "AdvancedMode": "0",
+          "AlwaysOnTop": "0",
+          "Autoscroll": "0",
+          "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+          "ColumnCount": "7",
+          "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+          "Columns": "binario 128 bytes, SHA-256 C00DAD6EA9B5D68F946698F7F1928336984E0696856FB1D8B8AA2F271C03E318",
+          "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+          "DestructiveFilter": "0",
+          "EulaAccepted": "1",
+          "FilterRules": "binario 75 bytes, SHA-256 612EAB54FE3FA6471515460F2B6502B42DD447CFBD7B1FDAAF79F70E356D7E45",
+          "FlightRecorder": "0",
+          "HighlightBG": "16777088",
+          "HighlightFG": "0",
+          "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+          "HistoryDepth": "18",
+          "Logfile": "C:\\medicao\\AutorunsSemFiltro\\eventos.pml",
+          "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+          "MainWindow": "binario 44 bytes, SHA-256 2177D6ECFD1729945A44B7CA00D76B08C62AE6864BE9ED5D905622D62F3BCDBC",
+          "Profiling": "0",
+          "ResolveAddresses": "1",
+          "RingBufferMin": "0",
+          "RingBufferSize": "0",
+          "SourcePath": "",
+          "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+          "Theme": ""
+        }
+      },
+      "xmlSemFiltro": {
+        "eventos": 21710672,
+        "bytesAproximados": 9463120379,
+        "eventosDeOperacoesIgnoradas": 21321220,
+        "camposDoEvento": [
+          "Detail",
+          "Operation",
+          "Path",
+          "PID",
+          "Process_Name",
+          "ProcessIndex",
+          "Result",
+          "Time_of_Day"
+        ],
+        "processos": 422,
+        "modulos": 18108,
+        "porOperacao": [
+          {
+            "op": "RegEnumValue",
+            "n": 5857366,
+            "bytes": 3029064109,
+            "ignorada": true
+          },
+          {
+            "op": "RegOpenKey",
+            "n": 5654389,
+            "bytes": 2528936626,
+            "ignorada": true
+          },
+          {
+            "op": "RegQueryKey",
+            "n": 5542729,
+            "bytes": 1965269992,
+            "ignorada": true
+          },
+          {
+            "op": "RegCloseKey",
+            "n": 2895994,
+            "bytes": 1202856393,
+            "ignorada": true
+          },
+          {
+            "op": "RegQueryValue",
+            "n": 925599,
+            "bytes": 415080974,
+            "ignorada": true
+          },
+          {
+            "op": "RegEnumKey",
+            "n": 133364,
+            "bytes": 51545314,
+            "ignorada": true
+          },
+          {
+            "op": "CreateFile",
+            "n": 88097,
+            "bytes": 44701230,
+            "ignorada": false
+          },
+          {
+            "op": "ReadFile",
+            "n": 78937,
+            "bytes": 31252369,
+            "ignorada": true
+          },
+          {
+            "op": "IRP_MJ_CLOSE",
+            "n": 85275,
+            "bytes": 27000040,
+            "ignorada": false
+          },
+          {
+            "op": "CloseFile",
+            "n": 81497,
+            "bytes": 25673992,
+            "ignorada": true
+          },
+          {
+            "op": "CreateFileMapping",
+            "n": 47255,
+            "bytes": 17397277,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION",
+            "n": 47255,
+            "bytes": 16295151,
+            "ignorada": false
+          },
+          {
+            "op": "QueryStandardInformationFile",
+            "n": 30230,
+            "bytes": 13577719,
+            "ignorada": true
+          },
+          {
+            "op": "QueryBasicInformationFile",
+            "n": 27007,
+            "bytes": 13222345,
+            "ignorada": true
+          },
+          {
+            "op": "QueryOpen",
+            "n": 34521,
+            "bytes": 11571824,
+            "ignorada": true
+          },
+          {
+            "op": "Process Profiling",
+            "n": 28715,
+            "bytes": 10543105,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetInfoKey",
+            "n": 23820,
+            "bytes": 10515676,
+            "ignorada": false
+          },
+          {
+            "op": "WriteFile",
+            "n": 21778,
+            "bytes": 7536569,
+            "ignorada": false
+          },
+          {
+            "op": "QueryNetworkOpenInformationFile",
+            "n": 7596,
+            "bytes": 4743698,
+            "ignorada": true
+          },
+          {
+            "op": "FileSystemControl",
+            "n": 14053,
+            "bytes": 4735936,
+            "ignorada": false
+          },
+          {
+            "op": "QueryAllInformationFile",
+            "n": 6257,
+            "bytes": 3485612,
+            "ignorada": true
+          },
+          {
+            "op": "QueryInformationVolume",
+            "n": 7175,
+            "bytes": 3177507,
+            "ignorada": true
+          },
+          {
+            "op": "QueryDirectory",
+            "n": 8172,
+            "bytes": 3140129,
+            "ignorada": true
+          },
+          {
+            "op": "RegCreateKey",
+            "n": 8096,
+            "bytes": 3100109,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_MOD_WRITE",
+            "n": 6562,
+            "bytes": 2137111,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_MOD_WRITE",
+            "n": 6562,
+            "bytes": 1963987,
+            "ignorada": false
+          },
+          {
+            "op": "DeviceIoControl",
+            "n": 5024,
+            "bytes": 1599011,
+            "ignorada": true
+          },
+          {
+            "op": "RegSetValue",
+            "n": 3580,
+            "bytes": 1561245,
+            "ignorada": false
+          },
+          {
+            "op": "QuerySecurityFile",
+            "n": 3841,
+            "bytes": 1304086,
+            "ignorada": true
+          },
+          {
+            "op": "LockFile",
+            "n": 3042,
+            "bytes": 1169181,
+            "ignorada": true
+          },
+          {
+            "op": "UnlockFileSingle",
+            "n": 3043,
+            "bytes": 1066716,
+            "ignorada": true
+          },
+          {
+            "op": "QueryIdInformation",
+            "n": 3593,
+            "bytes": 1058783,
+            "ignorada": true
+          },
+          {
+            "op": "QueryNameInformationFile",
+            "n": 2633,
+            "bytes": 890088,
+            "ignorada": true
+          },
+          {
+            "op": "QueryEAFile",
+            "n": 2589,
+            "bytes": 763787,
+            "ignorada": true
+          },
+          {
+            "op": "RegQueryKeySecurity",
+            "n": 2112,
+            "bytes": 675807,
+            "ignorada": true
+          },
+          {
+            "op": "Load Image",
+            "n": 1674,
+            "bytes": 560426,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_CC_FLUSH",
+            "n": 1447,
+            "bytes": 447142,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_CC_FLUSH",
+            "n": 1447,
+            "bytes": 447142,
+            "ignorada": false
+          },
+          {
+            "op": "Thread Exit",
+            "n": 1226,
+            "bytes": 383077,
+            "ignorada": true
+          },
+          {
+            "op": "QueryFileInternalInformationFile",
+            "n": 641,
+            "bytes": 275064,
+            "ignorada": true
+          }
+        ],
+        "porOperacaoEResultado": [
+          {
+            "chave": "RegQueryKey|SUCCESS",
+            "n": 5533415,
+            "bytes": 1960689569
+          },
+          {
+            "chave": "RegEnumValue|SUCCESS",
+            "n": 3483388,
+            "bytes": 1957831464
+          },
+          {
+            "chave": "RegOpenKey|SUCCESS",
+            "n": 2888027,
+            "bytes": 1271977968
+          },
+          {
+            "chave": "RegOpenKey|NAME NOT FOUND",
+            "n": 2756715,
+            "bytes": 1253666127
+          },
+          {
+            "chave": "RegCloseKey|SUCCESS",
+            "n": 2895994,
+            "bytes": 1202856393
+          },
+          {
+            "chave": "RegEnumValue|NO MORE ENTRIES",
+            "n": 2373869,
+            "bytes": 1071192512
+          },
+          {
+            "chave": "RegQueryValue|SUCCESS",
+            "n": 721704,
+            "bytes": 328883241
+          },
+          {
+            "chave": "RegQueryValue|NAME NOT FOUND",
+            "n": 158793,
+            "bytes": 66663056
+          },
+          {
+            "chave": "RegEnumKey|SUCCESS",
+            "n": 131182,
+            "bytes": 50714318
+          },
+          {
+            "chave": "CreateFile|SUCCESS",
+            "n": 81425,
+            "bytes": 41332302
+          },
+          {
+            "chave": "ReadFile|SUCCESS",
+            "n": 78054,
+            "bytes": 30954732
+          },
+          {
+            "chave": "IRP_MJ_CLOSE|SUCCESS",
+            "n": 85275,
+            "bytes": 27000040
+          },
+          {
+            "chave": "CloseFile|SUCCESS",
+            "n": 81497,
+            "bytes": 25673992
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION|SUCCESS",
+            "n": 47255,
+            "bytes": 16295151
+          },
+          {
+            "chave": "QueryStandardInformationFile|SUCCESS",
+            "n": 30168,
+            "bytes": 13558392
+          },
+          {
+            "chave": "QueryBasicInformationFile|SUCCESS",
+            "n": 26898,
+            "bytes": 13189357
+          },
+          {
+            "chave": "QueryOpen|FAST IO DISALLOWED",
+            "n": 34519,
+            "bytes": 11571224
+          },
+          {
+            "chave": "RegQueryValue|BUFFER OVERFLOW",
+            "n": 28296,
+            "bytes": 11085787
+          },
+          {
+            "chave": "Process Profiling|SUCCESS",
+            "n": 28715,
+            "bytes": 10543105
+          },
+          {
+            "chave": "RegSetInfoKey|SUCCESS",
+            "n": 23820,
+            "bytes": 10515676
+          },
+          {
+            "chave": "CreateFileMapping|SUCCESS",
+            "n": 27642,
+            "bytes": 9705027
+          },
+          {
+            "chave": "RegQueryValue|BUFFER TOO SMALL",
+            "n": 16806,
+            "bytes": 8448890
+          },
+          {
+            "chave": "CreateFileMapping|FILE LOCKED WITH ONLY READERS",
+            "n": 19476,
+            "bytes": 7639303
+          },
+          {
+            "chave": "WriteFile|SUCCESS",
+            "n": 21499,
+            "bytes": 7436050
+          },
+          {
+            "chave": "QueryNetworkOpenInformationFile|SUCCESS",
+            "n": 7585,
+            "bytes": 4740276
+          }
+        ],
+        "porProcesso": [
+          {
+            "processo": "TiWorker.exe(3744)",
+            "indice": "9",
+            "n": 20179302
+          },
+          {
+            "processo": "sihost.exe(4644)",
+            "indice": "94",
+            "n": 308314
+          },
+          {
+            "processo": "Procmon64.exe(5540)",
+            "indice": "1",
+            "n": 202328
+          },
+          {
+            "processo": "Explorer.EXE(4372)",
+            "indice": "3",
+            "n": 201115
+          },
+          {
+            "processo": "MsMpEng.exe(2964)",
+            "indice": "68",
+            "n": 141875
+          },
+          {
+            "processo": "svchost.exe(6464)",
+            "indice": "140",
+            "n": 83033
+          },
+          {
+            "processo": "svchost.exe(3380)",
+            "indice": "74",
+            "n": 80975
+          },
+          {
+            "processo": "System(4)",
+            "indice": "5",
+            "n": 56602
+          },
+          {
+            "processo": "wmiprvse.exe(4428)",
+            "indice": "92",
+            "n": 45719
+          },
+          {
+            "processo": "svchost.exe(2976)",
+            "indice": "69",
+            "n": 36014
+          }
+        ]
+      },
+      "evidenciaSemFiltro": null,
+      "xmlComFiltro": {
+        "eventos": 389452,
+        "bytesAproximados": 150436784,
+        "eventosDeOperacoesIgnoradas": 0,
+        "camposDoEvento": [
+          "Detail",
+          "Operation",
+          "Path",
+          "PID",
+          "Process_Name",
+          "ProcessIndex",
+          "Result",
+          "Time_of_Day"
+        ],
+        "processos": 422,
+        "modulos": 18108,
+        "porOperacao": [
+          {
+            "op": "CreateFile",
+            "n": 88097,
+            "bytes": 44701230,
+            "ignorada": false
+          },
+          {
+            "op": "IRP_MJ_CLOSE",
+            "n": 85275,
+            "bytes": 27000040,
+            "ignorada": false
+          },
+          {
+            "op": "CreateFileMapping",
+            "n": 47255,
+            "bytes": 17397277,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION",
+            "n": 47255,
+            "bytes": 16295151,
+            "ignorada": false
+          },
+          {
+            "op": "Process Profiling",
+            "n": 28715,
+            "bytes": 10543105,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetInfoKey",
+            "n": 23820,
+            "bytes": 10515676,
+            "ignorada": false
+          },
+          {
+            "op": "WriteFile",
+            "n": 21778,
+            "bytes": 7536569,
+            "ignorada": false
+          },
+          {
+            "op": "FileSystemControl",
+            "n": 14053,
+            "bytes": 4735936,
+            "ignorada": false
+          },
+          {
+            "op": "RegCreateKey",
+            "n": 8096,
+            "bytes": 3100109,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_MOD_WRITE",
+            "n": 6562,
+            "bytes": 2137111,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_MOD_WRITE",
+            "n": 6562,
+            "bytes": 1963987,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetValue",
+            "n": 3580,
+            "bytes": 1561245,
+            "ignorada": false
+          },
+          {
+            "op": "Load Image",
+            "n": 1674,
+            "bytes": 560426,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_CC_FLUSH",
+            "n": 1447,
+            "bytes": 447142,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_CC_FLUSH",
+            "n": 1447,
+            "bytes": 447142,
+            "ignorada": false
+          },
+          {
+            "op": "RegDeleteValue",
+            "n": 673,
+            "bytes": 266716,
+            "ignorada": false
+          },
+          {
+            "op": "RegLoadKey",
+            "n": 597,
+            "bytes": 265771,
+            "ignorada": false
+          },
+          {
+            "op": "SetEndOfFileInformationFile",
+            "n": 644,
+            "bytes": 213661,
+            "ignorada": false
+          },
+          {
+            "op": "RegDeleteKey",
+            "n": 523,
+            "bytes": 205335,
+            "ignorada": false
+          },
+          {
+            "op": "SetPipeInformation",
+            "n": 484,
+            "bytes": 136062,
+            "ignorada": false
+          },
+          {
+            "op": "SetDispositionInformationEx",
+            "n": 184,
+            "bytes": 78232,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetKeySecurity",
+            "n": 219,
+            "bytes": 75167,
+            "ignorada": false
+          },
+          {
+            "op": "Process Start",
+            "n": 30,
+            "bytes": 57851,
+            "ignorada": false
+          },
+          {
+            "op": "SetBasicInformationFile",
+            "n": 121,
+            "bytes": 55305,
+            "ignorada": false
+          },
+          {
+            "op": "SetSecurityFile",
+            "n": 66,
+            "bytes": 24313,
+            "ignorada": false
+          },
+          {
+            "op": "Process Exit",
+            "n": 41,
+            "bytes": 18168,
+            "ignorada": false
+          },
+          {
+            "op": "SetAllocationInformationFile",
+            "n": 49,
+            "bytes": 17216,
+            "ignorada": false
+          },
+          {
+            "op": "CreatePipe",
+            "n": 34,
+            "bytes": 13588,
+            "ignorada": false
+          },
+          {
+            "op": "Process Create",
+            "n": 30,
+            "bytes": 13357,
+            "ignorada": false
+          },
+          {
+            "op": "SetRenameInformationEx",
+            "n": 19,
+            "bytes": 9946,
+            "ignorada": false
+          },
+          {
+            "op": "SetStorageReservedIdInformation",
+            "n": 28,
+            "bytes": 9763,
+            "ignorada": false
+          },
+          {
+            "op": "SetRenameInformationFile",
+            "n": 20,
+            "bytes": 9582,
+            "ignorada": false
+          },
+          {
+            "op": "SetPositionInformationFile",
+            "n": 21,
+            "bytes": 6763,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_MDL_READ_COMPLETE",
+            "n": 14,
+            "bytes": 5256,
+            "ignorada": false
+          },
+          {
+            "op": "QueryCaseSensitiveInformation",
+            "n": 13,
+            "bytes": 3851,
+            "ignorada": false
+          },
+          {
+            "op": "SetEAFile",
+            "n": 10,
+            "bytes": 3013,
+            "ignorada": false
+          },
+          {
+            "op": "SetValidDataLengthInformationFile",
+            "n": 6,
+            "bytes": 2061,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_MDL_WRITE_COMPLETE",
+            "n": 5,
+            "bytes": 1890,
+            "ignorada": false
+          },
+          {
+            "op": "<Unknown>",
+            "n": 3,
+            "bytes": 830,
+            "ignorada": false
+          },
+          {
+            "op": "SetLinkInformationFile",
+            "n": 1,
+            "bytes": 631,
+            "ignorada": false
+          }
+        ],
+        "porOperacaoEResultado": [
+          {
+            "chave": "CreateFile|SUCCESS",
+            "n": 81425,
+            "bytes": 41332302
+          },
+          {
+            "chave": "IRP_MJ_CLOSE|SUCCESS",
+            "n": 85275,
+            "bytes": 27000040
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION|SUCCESS",
+            "n": 47255,
+            "bytes": 16295151
+          },
+          {
+            "chave": "Process Profiling|SUCCESS",
+            "n": 28715,
+            "bytes": 10543105
+          },
+          {
+            "chave": "RegSetInfoKey|SUCCESS",
+            "n": 23820,
+            "bytes": 10515676
+          },
+          {
+            "chave": "CreateFileMapping|SUCCESS",
+            "n": 27642,
+            "bytes": 9705027
+          },
+          {
+            "chave": "CreateFileMapping|FILE LOCKED WITH ONLY READERS",
+            "n": 19476,
+            "bytes": 7639303
+          },
+          {
+            "chave": "WriteFile|SUCCESS",
+            "n": 21499,
+            "bytes": 7436050
+          },
+          {
+            "chave": "FileSystemControl|SUCCESS",
+            "n": 9998,
+            "bytes": 3318615
+          },
+          {
+            "chave": "RegCreateKey|SUCCESS",
+            "n": 7857,
+            "bytes": 3008439
+          },
+          {
+            "chave": "FASTIO_ACQUIRE_FOR_MOD_WRITE|SUCCESS",
+            "n": 6562,
+            "bytes": 2137111
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_MOD_WRITE|SUCCESS",
+            "n": 6562,
+            "bytes": 1963987
+          },
+          {
+            "chave": "RegSetValue|SUCCESS",
+            "n": 3580,
+            "bytes": 1561245
+          },
+          {
+            "chave": "CreateFile|NAME NOT FOUND",
+            "n": 2907,
+            "bytes": 1428417
+          },
+          {
+            "chave": "CreateFile|NAME COLLISION",
+            "n": 2405,
+            "bytes": 1197765
+          },
+          {
+            "chave": "FileSystemControl|OPLOCK HANDLE CLOSED",
+            "n": 3147,
+            "bytes": 1117105
+          },
+          {
+            "chave": "Load Image|SUCCESS",
+            "n": 1674,
+            "bytes": 560426
+          },
+          {
+            "chave": "FASTIO_ACQUIRE_FOR_CC_FLUSH|SUCCESS",
+            "n": 1447,
+            "bytes": 447142
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_CC_FLUSH|SUCCESS",
+            "n": 1447,
+            "bytes": 447142
+          },
+          {
+            "chave": "CreateFile|SHARING VIOLATION",
+            "n": 589,
+            "bytes": 338233
+          },
+          {
+            "chave": "RegLoadKey|SUCCESS",
+            "n": 587,
+            "bytes": 261471
+          },
+          {
+            "chave": "CreateFile|PATH NOT FOUND",
+            "n": 439,
+            "bytes": 243406
+          },
+          {
+            "chave": "SetEndOfFileInformationFile|SUCCESS",
+            "n": 644,
+            "bytes": 213661
+          },
+          {
+            "chave": "RegDeleteKey|SUCCESS",
+            "n": 523,
+            "bytes": 205335
+          },
+          {
+            "chave": "FileSystemControl|NOT FOUND",
+            "n": 485,
+            "bytes": 161990
+          }
+        ],
+        "porProcesso": [
+          {
+            "processo": "Procmon64.exe(5540)",
+            "indice": "1",
+            "n": 107966
+          },
+          {
+            "processo": "MsMpEng.exe(2964)",
+            "indice": "68",
+            "n": 60316
+          },
+          {
+            "processo": "System(4)",
+            "indice": "5",
+            "n": 55279
+          },
+          {
+            "processo": "sihost.exe(4644)",
+            "indice": "94",
+            "n": 33612
+          },
+          {
+            "processo": "TiWorker.exe(3744)",
+            "indice": "9",
+            "n": 17186
+          },
+          {
+            "processo": "powershell.exe(5824)",
+            "indice": "7",
+            "n": 13817
+          },
+          {
+            "processo": "svchost.exe(6464)",
+            "indice": "140",
+            "n": 11174
+          },
+          {
+            "processo": "wmiprvse.exe(4428)",
+            "indice": "92",
+            "n": 10360
+          },
+          {
+            "processo": "svchost.exe(2496)",
+            "indice": "59",
+            "n": 4932
+          },
+          {
+            "processo": "svchost.exe(3388)",
+            "indice": "75",
+            "n": 4421
+          }
+        ]
+      },
+      "evidenciaComFiltro": null,
+      "tabelaDeProcessosIgual": {
+        "iguais": true,
+        "soNoPrimeiro": [],
+        "soNoSegundo": []
+      },
+      "evidenciaIgual": null,
+      "livreDepois": 68267778048
+    },
+    "AutorunsComFiltro": {
+      "captura": {
+        "comando": "/AcceptEula /Quiet /Minimized /LoadConfig \"C:\\medicao\\estrato.pmc\" /BackingFile \"C:\\medicao\\AutorunsComFiltro\\eventos.pml\"",
+        "raiz": {
+          "pid": 1328,
+          "nome": "Autoruns64.exe",
+          "inicio": "2026-12-01T03:30:39.8348835Z"
+        },
+        "saidaRaiz": -1,
+        "segundos": 217,
+        "pmlBytes": 368917468,
+        "partes": [
+          {
+            "nome": "eventos.pml",
+            "bytes": 368917468
+          }
+        ],
+        "livreMinimo": 67594973184,
+        "registroProcmon": {
+          "AdvancedMode": "0",
+          "AlwaysOnTop": "0",
+          "Autoscroll": "0",
+          "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+          "ColumnCount": "7",
+          "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+          "Columns": "binario 128 bytes, SHA-256 97DA39CE0BB5A2776882527EF31980DBB5C39E7C6910F7B81DC6E4AAED241212",
+          "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+          "DestructiveFilter": "1",
+          "EulaAccepted": "1",
+          "FilterRules": "binario 3365 bytes, SHA-256 CA1760A9D6F49A78EC005F6CE5786E0F30ECEE02DD341EC0ECB09C56612B8354",
+          "FlightRecorder": "0",
+          "HighlightBG": "16777088",
+          "HighlightFG": "0",
+          "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+          "HistoryDepth": "18",
+          "Logfile": "C:\\medicao\\AutorunsComFiltro\\eventos.pml",
+          "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+          "MainWindow": "binario 44 bytes, SHA-256 FDAFD87628255424E437C90ACB1A60C0CA2A0D5DE893D679A59893738753BCEB",
+          "Profiling": "0",
+          "ResolveAddresses": "1",
+          "RingBufferMin": "0",
+          "RingBufferSize": "0",
+          "SourcePath": "",
+          "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+          "Theme": ""
+        }
+      },
+      "conversaoSemFiltro": {
+        "argumentos": "/Quiet /OpenLog \"C:\\medicao\\AutorunsComFiltro\\eventos.pml\" /SaveAs \"C:\\medicao\\AutorunsComFiltro\\completo.xml\"",
+        "segundos": 9,
+        "xmlBytes": 311559598,
+        "erro": null,
+        "registroProcmon": {
+          "AdvancedMode": "0",
+          "AlwaysOnTop": "0",
+          "Autoscroll": "0",
+          "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+          "ColumnCount": "7",
+          "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+          "Columns": "binario 128 bytes, SHA-256 97DA39CE0BB5A2776882527EF31980DBB5C39E7C6910F7B81DC6E4AAED241212",
+          "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+          "DestructiveFilter": "1",
+          "EulaAccepted": "1",
+          "FilterRules": "binario 3365 bytes, SHA-256 CA1760A9D6F49A78EC005F6CE5786E0F30ECEE02DD341EC0ECB09C56612B8354",
+          "FlightRecorder": "0",
+          "HighlightBG": "16777088",
+          "HighlightFG": "0",
+          "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+          "HistoryDepth": "18",
+          "Logfile": "C:\\medicao\\AutorunsComFiltro\\eventos.pml",
+          "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+          "MainWindow": "binario 44 bytes, SHA-256 FDAFD87628255424E437C90ACB1A60C0CA2A0D5DE893D679A59893738753BCEB",
+          "Profiling": "0",
+          "ResolveAddresses": "1",
+          "RingBufferMin": "0",
+          "RingBufferSize": "0",
+          "SourcePath": "",
+          "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+          "Theme": ""
+        }
+      },
+      "conversaoComFiltro": {
+        "argumentos": "/Quiet /LoadConfig \"C:\\medicao\\estrato.pmc\" /OpenLog \"C:\\medicao\\AutorunsComFiltro\\eventos.pml\" /SaveApplyFilter /SaveAs \"C:\\medicao\\AutorunsComFiltro\\filtrado.xml\"",
+        "segundos": 9,
+        "xmlBytes": 311559598,
+        "erro": null,
+        "registroProcmon": {
+          "AdvancedMode": "0",
+          "AlwaysOnTop": "0",
+          "Autoscroll": "0",
+          "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+          "ColumnCount": "7",
+          "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+          "Columns": "binario 128 bytes, SHA-256 97DA39CE0BB5A2776882527EF31980DBB5C39E7C6910F7B81DC6E4AAED241212",
+          "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+          "DestructiveFilter": "1",
+          "EulaAccepted": "1",
+          "FilterRules": "binario 3365 bytes, SHA-256 CA1760A9D6F49A78EC005F6CE5786E0F30ECEE02DD341EC0ECB09C56612B8354",
+          "FlightRecorder": "0",
+          "HighlightBG": "16777088",
+          "HighlightFG": "0",
+          "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+          "HistoryDepth": "18",
+          "Logfile": "C:\\medicao\\AutorunsComFiltro\\eventos.pml",
+          "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+          "MainWindow": "binario 44 bytes, SHA-256 FDAFD87628255424E437C90ACB1A60C0CA2A0D5DE893D679A59893738753BCEB",
+          "Profiling": "0",
+          "ResolveAddresses": "1",
+          "RingBufferMin": "0",
+          "RingBufferSize": "0",
+          "SourcePath": "",
+          "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+          "Theme": ""
+        }
+      },
+      "xmlSemFiltro": {
+        "eventos": 773218,
+        "bytesAproximados": 299745883,
+        "eventosDeOperacoesIgnoradas": 0,
+        "camposDoEvento": [
+          "Detail",
+          "Operation",
+          "Path",
+          "PID",
+          "Process_Name",
+          "ProcessIndex",
+          "Result",
+          "Time_of_Day"
+        ],
+        "processos": 416,
+        "modulos": 17617,
+        "porOperacao": [
+          {
+            "op": "CreateFile",
+            "n": 209619,
+            "bytes": 105195918,
+            "ignorada": false
+          },
+          {
+            "op": "IRP_MJ_CLOSE",
+            "n": 185709,
+            "bytes": 57876559,
+            "ignorada": false
+          },
+          {
+            "op": "CreateFileMapping",
+            "n": 109295,
+            "bytes": 40496256,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION",
+            "n": 109295,
+            "bytes": 37451482,
+            "ignorada": false
+          },
+          {
+            "op": "FileSystemControl",
+            "n": 39550,
+            "bytes": 13981311,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetInfoKey",
+            "n": 35078,
+            "bytes": 12695383,
+            "ignorada": false
+          },
+          {
+            "op": "Process Profiling",
+            "n": 25041,
+            "bytes": 9184323,
+            "ignorada": false
+          },
+          {
+            "op": "WriteFile",
+            "n": 18046,
+            "bytes": 6460346,
+            "ignorada": false
+          },
+          {
+            "op": "Load Image",
+            "n": 13902,
+            "bytes": 4834906,
+            "ignorada": false
+          },
+          {
+            "op": "RegCreateKey",
+            "n": 9839,
+            "bytes": 3841643,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetValue",
+            "n": 6994,
+            "bytes": 3398135,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_CC_FLUSH",
+            "n": 2283,
+            "bytes": 721589,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_CC_FLUSH",
+            "n": 2283,
+            "bytes": 721589,
+            "ignorada": false
+          },
+          {
+            "op": "Process Start",
+            "n": 306,
+            "bytes": 585836,
+            "ignorada": false
+          },
+          {
+            "op": "RegDeleteKey",
+            "n": 1373,
+            "bytes": 523247,
+            "ignorada": false
+          },
+          {
+            "op": "SetEndOfFileInformationFile",
+            "n": 627,
+            "bytes": 229462,
+            "ignorada": false
+          },
+          {
+            "op": "SetDispositionInformationEx",
+            "n": 505,
+            "bytes": 195556,
+            "ignorada": false
+          },
+          {
+            "op": "RegDeleteValue",
+            "n": 376,
+            "bytes": 159630,
+            "ignorada": false
+          },
+          {
+            "op": "Process Create",
+            "n": 306,
+            "bytes": 147224,
+            "ignorada": false
+          },
+          {
+            "op": "SetRenameInformationFile",
+            "n": 288,
+            "bytes": 145393,
+            "ignorada": false
+          },
+          {
+            "op": "Process Exit",
+            "n": 307,
+            "bytes": 135417,
+            "ignorada": false
+          },
+          {
+            "op": "SetPipeInformation",
+            "n": 473,
+            "bytes": 133343,
+            "ignorada": false
+          },
+          {
+            "op": "SetBasicInformationFile",
+            "n": 282,
+            "bytes": 119845,
+            "ignorada": false
+          },
+          {
+            "op": "CreatePipe",
+            "n": 289,
+            "bytes": 112730,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_MOD_WRITE",
+            "n": 253,
+            "bytes": 82373,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_MOD_WRITE",
+            "n": 253,
+            "bytes": 76189,
+            "ignorada": false
+          },
+          {
+            "op": "SetEAFile",
+            "n": 160,
+            "bytes": 56490,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_MDL_READ_COMPLETE",
+            "n": 136,
+            "bytes": 53514,
+            "ignorada": false
+          },
+          {
+            "op": "SetAllocationInformationFile",
+            "n": 116,
+            "bytes": 43653,
+            "ignorada": false
+          },
+          {
+            "op": "SetDispositionInformationFile",
+            "n": 89,
+            "bytes": 28297,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetKeySecurity",
+            "n": 60,
+            "bytes": 25814,
+            "ignorada": false
+          },
+          {
+            "op": "SetSecurityFile",
+            "n": 32,
+            "bytes": 12287,
+            "ignorada": false
+          },
+          {
+            "op": "SetStorageReservedIdInformation",
+            "n": 19,
+            "bytes": 6789,
+            "ignorada": false
+          },
+          {
+            "op": "RegLoadKey",
+            "n": 15,
+            "bytes": 5306,
+            "ignorada": false
+          },
+          {
+            "op": "SetRenameInformationEx",
+            "n": 4,
+            "bytes": 2558,
+            "ignorada": false
+          },
+          {
+            "op": "QueryCaseSensitiveInformation",
+            "n": 5,
+            "bytes": 1569,
+            "ignorada": false
+          },
+          {
+            "op": "SetPositionInformationFile",
+            "n": 4,
+            "bytes": 1462,
+            "ignorada": false
+          },
+          {
+            "op": "SetShortNameInformation",
+            "n": 4,
+            "bytes": 1444,
+            "ignorada": false
+          },
+          {
+            "op": "SetLinkInformationFile",
+            "n": 1,
+            "bytes": 638,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_MDL_WRITE_COMPLETE",
+            "n": 1,
+            "bytes": 377,
+            "ignorada": false
+          }
+        ],
+        "porOperacaoEResultado": [
+          {
+            "chave": "CreateFile|SUCCESS",
+            "n": 186561,
+            "bytes": 93800747
+          },
+          {
+            "chave": "IRP_MJ_CLOSE|SUCCESS",
+            "n": 185709,
+            "bytes": 57876559
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION|SUCCESS",
+            "n": 109295,
+            "bytes": 37451482
+          },
+          {
+            "chave": "CreateFileMapping|FILE LOCKED WITH ONLY READERS",
+            "n": 53317,
+            "bytes": 21355841
+          },
+          {
+            "chave": "CreateFileMapping|SUCCESS",
+            "n": 55644,
+            "bytes": 18992161
+          },
+          {
+            "chave": "RegSetInfoKey|SUCCESS",
+            "n": 35078,
+            "bytes": 12695383
+          },
+          {
+            "chave": "CreateFile|NAME NOT FOUND",
+            "n": 19087,
+            "bytes": 9352420
+          },
+          {
+            "chave": "Process Profiling|SUCCESS",
+            "n": 25041,
+            "bytes": 9184323
+          },
+          {
+            "chave": "FileSystemControl|SUCCESS",
+            "n": 23371,
+            "bytes": 8277898
+          },
+          {
+            "chave": "WriteFile|SUCCESS",
+            "n": 17234,
+            "bytes": 6159205
+          },
+          {
+            "chave": "FileSystemControl|OPLOCK HANDLE CLOSED",
+            "n": 15156,
+            "bytes": 5338382
+          },
+          {
+            "chave": "Load Image|SUCCESS",
+            "n": 13902,
+            "bytes": 4834906
+          },
+          {
+            "chave": "RegCreateKey|SUCCESS",
+            "n": 9677,
+            "bytes": 3775680
+          },
+          {
+            "chave": "RegSetValue|SUCCESS",
+            "n": 6994,
+            "bytes": 3398135
+          },
+          {
+            "chave": "CreateFile|PATH NOT FOUND",
+            "n": 2234,
+            "bytes": 1153024
+          },
+          {
+            "chave": "FASTIO_ACQUIRE_FOR_CC_FLUSH|SUCCESS",
+            "n": 2283,
+            "bytes": 721589
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_CC_FLUSH|SUCCESS",
+            "n": 2283,
+            "bytes": 721589
+          },
+          {
+            "chave": "CreateFile|SHARING VIOLATION",
+            "n": 1156,
+            "bytes": 595932
+          },
+          {
+            "chave": "Process Start|SUCCESS",
+            "n": 306,
+            "bytes": 585836
+          },
+          {
+            "chave": "RegDeleteKey|SUCCESS",
+            "n": 1373,
+            "bytes": 523247
+          },
+          {
+            "chave": "WriteFile|FAST IO DISALLOWED",
+            "n": 812,
+            "bytes": 301141
+          },
+          {
+            "chave": "CreateFile|NAME COLLISION",
+            "n": 490,
+            "bytes": 246171
+          },
+          {
+            "chave": "SetEndOfFileInformationFile|SUCCESS",
+            "n": 627,
+            "bytes": 229462
+          },
+          {
+            "chave": "SetDispositionInformationEx|SUCCESS",
+            "n": 416,
+            "bytes": 162809
+          },
+          {
+            "chave": "FileSystemControl|NOT FOUND",
+            "n": 473,
+            "bytes": 158455
+          }
+        ],
+        "porProcesso": [
+          {
+            "processo": "Procmon64.exe(6488)",
+            "indice": "169",
+            "n": 285630
+          },
+          {
+            "processo": "MsMpEng.exe(2964)",
+            "indice": "229",
+            "n": 85898
+          },
+          {
+            "processo": "ngen.exe(4332)",
+            "indice": "294",
+            "n": 20239
+          },
+          {
+            "processo": "powershell.exe(5824)",
+            "indice": "250",
+            "n": 13804
+          },
+          {
+            "processo": "System(4)",
+            "indice": "172",
+            "n": 12834
+          },
+          {
+            "processo": "wmiprvse.exe(2536)",
+            "indice": "281",
+            "n": 11647
+          },
+          {
+            "processo": "ngen.exe(6384)",
+            "indice": "293",
+            "n": 11508
+          },
+          {
+            "processo": "ProvTool.exe(6388)",
+            "indice": "286",
+            "n": 8120
+          },
+          {
+            "processo": "svchost.exe(2976)",
+            "indice": "230",
+            "n": 7464
+          },
+          {
+            "processo": "svchost.exe(2312)",
+            "indice": "303",
+            "n": 7142
+          }
+        ]
+      },
+      "evidenciaSemFiltro": {
+        "integra": true,
+        "avisos": [],
+        "processos": 1,
+        "modulos": 41,
+        "itens": 3,
+        "itensServicoMsi": 0,
+        "mapa": 2,
+        "proprios": 2,
+        "servicoMsi": [],
+        "mutacoesMsiForaDaArvore": 0,
+        "sha": "83F20BA94ADF244FFB3CCAA8258EF08E6A4C754F183C29E6E1D615908C204006",
+        "segundos": 9
+      },
+      "xmlComFiltro": {
+        "eventos": 773218,
+        "bytesAproximados": 299745883,
+        "eventosDeOperacoesIgnoradas": 0,
+        "camposDoEvento": [
+          "Detail",
+          "Operation",
+          "Path",
+          "PID",
+          "Process_Name",
+          "ProcessIndex",
+          "Result",
+          "Time_of_Day"
+        ],
+        "processos": 416,
+        "modulos": 17617,
+        "porOperacao": [
+          {
+            "op": "CreateFile",
+            "n": 209619,
+            "bytes": 105195918,
+            "ignorada": false
+          },
+          {
+            "op": "IRP_MJ_CLOSE",
+            "n": 185709,
+            "bytes": 57876559,
+            "ignorada": false
+          },
+          {
+            "op": "CreateFileMapping",
+            "n": 109295,
+            "bytes": 40496256,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION",
+            "n": 109295,
+            "bytes": 37451482,
+            "ignorada": false
+          },
+          {
+            "op": "FileSystemControl",
+            "n": 39550,
+            "bytes": 13981311,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetInfoKey",
+            "n": 35078,
+            "bytes": 12695383,
+            "ignorada": false
+          },
+          {
+            "op": "Process Profiling",
+            "n": 25041,
+            "bytes": 9184323,
+            "ignorada": false
+          },
+          {
+            "op": "WriteFile",
+            "n": 18046,
+            "bytes": 6460346,
+            "ignorada": false
+          },
+          {
+            "op": "Load Image",
+            "n": 13902,
+            "bytes": 4834906,
+            "ignorada": false
+          },
+          {
+            "op": "RegCreateKey",
+            "n": 9839,
+            "bytes": 3841643,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetValue",
+            "n": 6994,
+            "bytes": 3398135,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_CC_FLUSH",
+            "n": 2283,
+            "bytes": 721589,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_CC_FLUSH",
+            "n": 2283,
+            "bytes": 721589,
+            "ignorada": false
+          },
+          {
+            "op": "Process Start",
+            "n": 306,
+            "bytes": 585836,
+            "ignorada": false
+          },
+          {
+            "op": "RegDeleteKey",
+            "n": 1373,
+            "bytes": 523247,
+            "ignorada": false
+          },
+          {
+            "op": "SetEndOfFileInformationFile",
+            "n": 627,
+            "bytes": 229462,
+            "ignorada": false
+          },
+          {
+            "op": "SetDispositionInformationEx",
+            "n": 505,
+            "bytes": 195556,
+            "ignorada": false
+          },
+          {
+            "op": "RegDeleteValue",
+            "n": 376,
+            "bytes": 159630,
+            "ignorada": false
+          },
+          {
+            "op": "Process Create",
+            "n": 306,
+            "bytes": 147224,
+            "ignorada": false
+          },
+          {
+            "op": "SetRenameInformationFile",
+            "n": 288,
+            "bytes": 145393,
+            "ignorada": false
+          },
+          {
+            "op": "Process Exit",
+            "n": 307,
+            "bytes": 135417,
+            "ignorada": false
+          },
+          {
+            "op": "SetPipeInformation",
+            "n": 473,
+            "bytes": 133343,
+            "ignorada": false
+          },
+          {
+            "op": "SetBasicInformationFile",
+            "n": 282,
+            "bytes": 119845,
+            "ignorada": false
+          },
+          {
+            "op": "CreatePipe",
+            "n": 289,
+            "bytes": 112730,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_MOD_WRITE",
+            "n": 253,
+            "bytes": 82373,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_MOD_WRITE",
+            "n": 253,
+            "bytes": 76189,
+            "ignorada": false
+          },
+          {
+            "op": "SetEAFile",
+            "n": 160,
+            "bytes": 56490,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_MDL_READ_COMPLETE",
+            "n": 136,
+            "bytes": 53514,
+            "ignorada": false
+          },
+          {
+            "op": "SetAllocationInformationFile",
+            "n": 116,
+            "bytes": 43653,
+            "ignorada": false
+          },
+          {
+            "op": "SetDispositionInformationFile",
+            "n": 89,
+            "bytes": 28297,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetKeySecurity",
+            "n": 60,
+            "bytes": 25814,
+            "ignorada": false
+          },
+          {
+            "op": "SetSecurityFile",
+            "n": 32,
+            "bytes": 12287,
+            "ignorada": false
+          },
+          {
+            "op": "SetStorageReservedIdInformation",
+            "n": 19,
+            "bytes": 6789,
+            "ignorada": false
+          },
+          {
+            "op": "RegLoadKey",
+            "n": 15,
+            "bytes": 5306,
+            "ignorada": false
+          },
+          {
+            "op": "SetRenameInformationEx",
+            "n": 4,
+            "bytes": 2558,
+            "ignorada": false
+          },
+          {
+            "op": "QueryCaseSensitiveInformation",
+            "n": 5,
+            "bytes": 1569,
+            "ignorada": false
+          },
+          {
+            "op": "SetPositionInformationFile",
+            "n": 4,
+            "bytes": 1462,
+            "ignorada": false
+          },
+          {
+            "op": "SetShortNameInformation",
+            "n": 4,
+            "bytes": 1444,
+            "ignorada": false
+          },
+          {
+            "op": "SetLinkInformationFile",
+            "n": 1,
+            "bytes": 638,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_MDL_WRITE_COMPLETE",
+            "n": 1,
+            "bytes": 377,
+            "ignorada": false
+          }
+        ],
+        "porOperacaoEResultado": [
+          {
+            "chave": "CreateFile|SUCCESS",
+            "n": 186561,
+            "bytes": 93800747
+          },
+          {
+            "chave": "IRP_MJ_CLOSE|SUCCESS",
+            "n": 185709,
+            "bytes": 57876559
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION|SUCCESS",
+            "n": 109295,
+            "bytes": 37451482
+          },
+          {
+            "chave": "CreateFileMapping|FILE LOCKED WITH ONLY READERS",
+            "n": 53317,
+            "bytes": 21355841
+          },
+          {
+            "chave": "CreateFileMapping|SUCCESS",
+            "n": 55644,
+            "bytes": 18992161
+          },
+          {
+            "chave": "RegSetInfoKey|SUCCESS",
+            "n": 35078,
+            "bytes": 12695383
+          },
+          {
+            "chave": "CreateFile|NAME NOT FOUND",
+            "n": 19087,
+            "bytes": 9352420
+          },
+          {
+            "chave": "Process Profiling|SUCCESS",
+            "n": 25041,
+            "bytes": 9184323
+          },
+          {
+            "chave": "FileSystemControl|SUCCESS",
+            "n": 23371,
+            "bytes": 8277898
+          },
+          {
+            "chave": "WriteFile|SUCCESS",
+            "n": 17234,
+            "bytes": 6159205
+          },
+          {
+            "chave": "FileSystemControl|OPLOCK HANDLE CLOSED",
+            "n": 15156,
+            "bytes": 5338382
+          },
+          {
+            "chave": "Load Image|SUCCESS",
+            "n": 13902,
+            "bytes": 4834906
+          },
+          {
+            "chave": "RegCreateKey|SUCCESS",
+            "n": 9677,
+            "bytes": 3775680
+          },
+          {
+            "chave": "RegSetValue|SUCCESS",
+            "n": 6994,
+            "bytes": 3398135
+          },
+          {
+            "chave": "CreateFile|PATH NOT FOUND",
+            "n": 2234,
+            "bytes": 1153024
+          },
+          {
+            "chave": "FASTIO_ACQUIRE_FOR_CC_FLUSH|SUCCESS",
+            "n": 2283,
+            "bytes": 721589
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_CC_FLUSH|SUCCESS",
+            "n": 2283,
+            "bytes": 721589
+          },
+          {
+            "chave": "CreateFile|SHARING VIOLATION",
+            "n": 1156,
+            "bytes": 595932
+          },
+          {
+            "chave": "Process Start|SUCCESS",
+            "n": 306,
+            "bytes": 585836
+          },
+          {
+            "chave": "RegDeleteKey|SUCCESS",
+            "n": 1373,
+            "bytes": 523247
+          },
+          {
+            "chave": "WriteFile|FAST IO DISALLOWED",
+            "n": 812,
+            "bytes": 301141
+          },
+          {
+            "chave": "CreateFile|NAME COLLISION",
+            "n": 490,
+            "bytes": 246171
+          },
+          {
+            "chave": "SetEndOfFileInformationFile|SUCCESS",
+            "n": 627,
+            "bytes": 229462
+          },
+          {
+            "chave": "SetDispositionInformationEx|SUCCESS",
+            "n": 416,
+            "bytes": 162809
+          },
+          {
+            "chave": "FileSystemControl|NOT FOUND",
+            "n": 473,
+            "bytes": 158455
+          }
+        ],
+        "porProcesso": [
+          {
+            "processo": "Procmon64.exe(6488)",
+            "indice": "169",
+            "n": 285630
+          },
+          {
+            "processo": "MsMpEng.exe(2964)",
+            "indice": "229",
+            "n": 85898
+          },
+          {
+            "processo": "ngen.exe(4332)",
+            "indice": "294",
+            "n": 20239
+          },
+          {
+            "processo": "powershell.exe(5824)",
+            "indice": "250",
+            "n": 13804
+          },
+          {
+            "processo": "System(4)",
+            "indice": "172",
+            "n": 12834
+          },
+          {
+            "processo": "wmiprvse.exe(2536)",
+            "indice": "281",
+            "n": 11647
+          },
+          {
+            "processo": "ngen.exe(6384)",
+            "indice": "293",
+            "n": 11508
+          },
+          {
+            "processo": "ProvTool.exe(6388)",
+            "indice": "286",
+            "n": 8120
+          },
+          {
+            "processo": "svchost.exe(2976)",
+            "indice": "230",
+            "n": 7464
+          },
+          {
+            "processo": "svchost.exe(2312)",
+            "indice": "303",
+            "n": 7142
+          }
+        ]
+      },
+      "evidenciaComFiltro": {
+        "integra": true,
+        "avisos": [],
+        "processos": 1,
+        "modulos": 41,
+        "itens": 3,
+        "itensServicoMsi": 0,
+        "mapa": 2,
+        "proprios": 2,
+        "servicoMsi": [],
+        "mutacoesMsiForaDaArvore": 0,
+        "sha": "83F20BA94ADF244FFB3CCAA8258EF08E6A4C754F183C29E6E1D615908C204006",
+        "segundos": 9
+      },
+      "tabelaDeProcessosIgual": {
+        "iguais": true,
+        "soNoPrimeiro": [],
+        "soNoSegundo": []
+      },
+      "evidenciaIgual": {
+        "iguais": true,
+        "soNoPrimeiro": [],
+        "soNoSegundo": []
+      },
+      "livreDepois": 68144103424
+    },
+    "ExeSemFiltro": {
+      "captura": {
+        "comando": "/AcceptEula /Quiet /Minimized /NoFilter /BackingFile \"C:\\medicao\\ExeSemFiltro\\eventos.pml\"",
+        "raiz": {
+          "pid": 5692,
+          "nome": "7z2606-x64.exe",
+          "inicio": "2026-12-01T03:35:06.8153774Z"
+        },
+        "saidaRaiz": 0,
+        "segundos": 5,
+        "pmlBytes": 61155979,
+        "partes": [
+          {
+            "nome": "eventos.pml",
+            "bytes": 61155979
+          }
+        ],
+        "livreMinimo": 68009254912,
+        "registroProcmon": {
+          "AdvancedMode": "0",
+          "AlwaysOnTop": "0",
+          "Autoscroll": "0",
+          "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+          "ColumnCount": "7",
+          "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+          "Columns": "binario 128 bytes, SHA-256 97DA39CE0BB5A2776882527EF31980DBB5C39E7C6910F7B81DC6E4AAED241212",
+          "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+          "DestructiveFilter": "1",
+          "EulaAccepted": "1",
+          "FilterRules": "binario 75 bytes, SHA-256 612EAB54FE3FA6471515460F2B6502B42DD447CFBD7B1FDAAF79F70E356D7E45",
+          "FlightRecorder": "0",
+          "HighlightBG": "16777088",
+          "HighlightFG": "0",
+          "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+          "HistoryDepth": "18",
+          "Logfile": "C:\\medicao\\ExeSemFiltro\\eventos.pml",
+          "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+          "MainWindow": "binario 44 bytes, SHA-256 446B6C5B2C83F9D02DBE5EC42C00C52C98C0F667A954D320D29CA125BCDA9BF8",
+          "Profiling": "0",
+          "ResolveAddresses": "1",
+          "RingBufferMin": "0",
+          "RingBufferSize": "0",
+          "SourcePath": "",
+          "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+          "Theme": ""
+        }
+      },
+      "conversaoSemFiltro": {
+        "argumentos": "/Quiet /OpenLog \"C:\\medicao\\ExeSemFiltro\\eventos.pml\" /SaveAs \"C:\\medicao\\ExeSemFiltro\\completo.xml\"",
+        "segundos": 2,
+        "xmlBytes": 58037183,
+        "erro": null,
+        "registroProcmon": {
+          "AdvancedMode": "0",
+          "AlwaysOnTop": "0",
+          "Autoscroll": "0",
+          "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+          "ColumnCount": "7",
+          "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+          "Columns": "binario 128 bytes, SHA-256 97DA39CE0BB5A2776882527EF31980DBB5C39E7C6910F7B81DC6E4AAED241212",
+          "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+          "DestructiveFilter": "1",
+          "EulaAccepted": "1",
+          "FilterRules": "binario 75 bytes, SHA-256 612EAB54FE3FA6471515460F2B6502B42DD447CFBD7B1FDAAF79F70E356D7E45",
+          "FlightRecorder": "0",
+          "HighlightBG": "16777088",
+          "HighlightFG": "0",
+          "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+          "HistoryDepth": "18",
+          "Logfile": "C:\\medicao\\ExeSemFiltro\\eventos.pml",
+          "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+          "MainWindow": "binario 44 bytes, SHA-256 446B6C5B2C83F9D02DBE5EC42C00C52C98C0F667A954D320D29CA125BCDA9BF8",
+          "Profiling": "0",
+          "ResolveAddresses": "1",
+          "RingBufferMin": "0",
+          "RingBufferSize": "0",
+          "SourcePath": "",
+          "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+          "Theme": ""
+        }
+      },
+      "conversaoComFiltro": {
+        "argumentos": "/Quiet /LoadConfig \"C:\\medicao\\estrato.pmc\" /OpenLog \"C:\\medicao\\ExeSemFiltro\\eventos.pml\" /SaveApplyFilter /SaveAs \"C:\\medicao\\ExeSemFiltro\\filtrado.xml\"",
+        "segundos": 1,
+        "xmlBytes": 31008445,
+        "erro": null,
+        "registroProcmon": {
+          "AdvancedMode": "0",
+          "AlwaysOnTop": "0",
+          "Autoscroll": "0",
+          "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+          "ColumnCount": "7",
+          "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+          "Columns": "binario 128 bytes, SHA-256 97DA39CE0BB5A2776882527EF31980DBB5C39E7C6910F7B81DC6E4AAED241212",
+          "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+          "DestructiveFilter": "1",
+          "EulaAccepted": "1",
+          "FilterRules": "binario 75 bytes, SHA-256 612EAB54FE3FA6471515460F2B6502B42DD447CFBD7B1FDAAF79F70E356D7E45",
+          "FlightRecorder": "0",
+          "HighlightBG": "16777088",
+          "HighlightFG": "0",
+          "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+          "HistoryDepth": "18",
+          "Logfile": "C:\\medicao\\ExeSemFiltro\\eventos.pml",
+          "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+          "MainWindow": "binario 44 bytes, SHA-256 446B6C5B2C83F9D02DBE5EC42C00C52C98C0F667A954D320D29CA125BCDA9BF8",
+          "Profiling": "0",
+          "ResolveAddresses": "1",
+          "RingBufferMin": "0",
+          "RingBufferSize": "0",
+          "SourcePath": "",
+          "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+          "Theme": ""
+        }
+      },
+      "xmlSemFiltro": {
+        "eventos": 157395,
+        "bytesAproximados": 55302781,
+        "eventosDeOperacoesIgnoradas": 77264,
+        "camposDoEvento": [
+          "Detail",
+          "Operation",
+          "Path",
+          "PID",
+          "Process_Name",
+          "ProcessIndex",
+          "Result",
+          "Time_of_Day"
+        ],
+        "processos": 110,
+        "modulos": 4644,
+        "porOperacao": [
+          {
+            "op": "CreateFile",
+            "n": 20701,
+            "bytes": 9747499,
+            "ignorada": false
+          },
+          {
+            "op": "CreateFileMapping",
+            "n": 18506,
+            "bytes": 6466051,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION",
+            "n": 18506,
+            "bytes": 5942788,
+            "ignorada": false
+          },
+          {
+            "op": "IRP_MJ_CLOSE",
+            "n": 19944,
+            "bytes": 5766541,
+            "ignorada": false
+          },
+          {
+            "op": "CloseFile",
+            "n": 19823,
+            "bytes": 5678448,
+            "ignorada": true
+          },
+          {
+            "op": "QueryBasicInformationFile",
+            "n": 10094,
+            "bytes": 4708767,
+            "ignorada": true
+          },
+          {
+            "op": "RegOpenKey",
+            "n": 10277,
+            "bytes": 3555198,
+            "ignorada": true
+          },
+          {
+            "op": "QueryOpen",
+            "n": 10115,
+            "bytes": 2995292,
+            "ignorada": true
+          },
+          {
+            "op": "RegQueryKey",
+            "n": 7227,
+            "bytes": 2243469,
+            "ignorada": true
+          },
+          {
+            "op": "QueryStandardInformationFile",
+            "n": 5155,
+            "bytes": 2112882,
+            "ignorada": true
+          },
+          {
+            "op": "RegQueryValue",
+            "n": 5335,
+            "bytes": 2009868,
+            "ignorada": true
+          },
+          {
+            "op": "RegCloseKey",
+            "n": 4847,
+            "bytes": 1493120,
+            "ignorada": true
+          },
+          {
+            "op": "ReadFile",
+            "n": 2884,
+            "bytes": 1136799,
+            "ignorada": true
+          },
+          {
+            "op": "RegCreateKey",
+            "n": 831,
+            "bytes": 302653,
+            "ignorada": false
+          },
+          {
+            "op": "WriteFile",
+            "n": 509,
+            "bytes": 187012,
+            "ignorada": false
+          },
+          {
+            "op": "FileSystemControl",
+            "n": 281,
+            "bytes": 93397,
+            "ignorada": false
+          },
+          {
+            "op": "SetBasicInformationFile",
+            "n": 222,
+            "bytes": 88090,
+            "ignorada": false
+          },
+          {
+            "op": "LockFile",
+            "n": 216,
+            "bytes": 81223,
+            "ignorada": true
+          },
+          {
+            "op": "UnlockFileSingle",
+            "n": 216,
+            "bytes": 73885,
+            "ignorada": true
+          },
+          {
+            "op": "RegSetInfoKey",
+            "n": 180,
+            "bytes": 68775,
+            "ignorada": false
+          },
+          {
+            "op": "QueryDirectory",
+            "n": 179,
+            "bytes": 67740,
+            "ignorada": true
+          },
+          {
+            "op": "RegEnumKey",
+            "n": 160,
+            "bytes": 57996,
+            "ignorada": true
+          },
+          {
+            "op": "DeviceIoControl",
+            "n": 126,
+            "bytes": 40234,
+            "ignorada": true
+          },
+          {
+            "op": "SetEndOfFileInformationFile",
+            "n": 120,
+            "bytes": 37855,
+            "ignorada": false
+          },
+          {
+            "op": "QueryAllInformationFile",
+            "n": 67,
+            "bytes": 35976,
+            "ignorada": true
+          },
+          {
+            "op": "RegEnumValue",
+            "n": 97,
+            "bytes": 35713,
+            "ignorada": true
+          },
+          {
+            "op": "QueryInformationVolume",
+            "n": 74,
+            "bytes": 30710,
+            "ignorada": true
+          },
+          {
+            "op": "RegSetValue",
+            "n": 68,
+            "bytes": 27574,
+            "ignorada": false
+          },
+          {
+            "op": "QueryNameInformationFile",
+            "n": 72,
+            "bytes": 26248,
+            "ignorada": true
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_CC_FLUSH",
+            "n": 58,
+            "bytes": 19344,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_CC_FLUSH",
+            "n": 58,
+            "bytes": 19344,
+            "ignorada": false
+          },
+          {
+            "op": "QueryNetworkOpenInformationFile",
+            "n": 27,
+            "bytes": 13932,
+            "ignorada": true
+          },
+          {
+            "op": "Load Image",
+            "n": 40,
+            "bytes": 13304,
+            "ignorada": false
+          },
+          {
+            "op": "QueryEAFile",
+            "n": 42,
+            "bytes": 13165,
+            "ignorada": true
+          },
+          {
+            "op": "QueryRemoteProtocolInformation",
+            "n": 41,
+            "bytes": 13019,
+            "ignorada": true
+          },
+          {
+            "op": "QueryIdInformation",
+            "n": 42,
+            "bytes": 12958,
+            "ignorada": true
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_MOD_WRITE",
+            "n": 40,
+            "bytes": 12669,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_MOD_WRITE",
+            "n": 40,
+            "bytes": 11893,
+            "ignorada": false
+          },
+          {
+            "op": "Thread Create",
+            "n": 40,
+            "bytes": 10727,
+            "ignorada": true
+          },
+          {
+            "op": "QuerySecurityFile",
+            "n": 28,
+            "bytes": 9627,
+            "ignorada": true
+          }
+        ],
+        "porOperacaoEResultado": [
+          {
+            "chave": "CreateFile|SUCCESS",
+            "n": 19847,
+            "bytes": 9326560
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION|SUCCESS",
+            "n": 18506,
+            "bytes": 5942788
+          },
+          {
+            "chave": "IRP_MJ_CLOSE|SUCCESS",
+            "n": 19944,
+            "bytes": 5766541
+          },
+          {
+            "chave": "CloseFile|SUCCESS",
+            "n": 19823,
+            "bytes": 5678448
+          },
+          {
+            "chave": "QueryBasicInformationFile|SUCCESS",
+            "n": 10070,
+            "bytes": 4701863
+          },
+          {
+            "chave": "CreateFileMapping|FILE LOCKED WITH ONLY READERS",
+            "n": 9174,
+            "bytes": 3487310
+          },
+          {
+            "chave": "QueryOpen|FAST IO DISALLOWED",
+            "n": 10115,
+            "bytes": 2995292
+          },
+          {
+            "chave": "CreateFileMapping|SUCCESS",
+            "n": 9320,
+            "bytes": 2973778
+          },
+          {
+            "chave": "RegQueryKey|SUCCESS",
+            "n": 7227,
+            "bytes": 2243469
+          },
+          {
+            "chave": "QueryStandardInformationFile|SUCCESS",
+            "n": 5155,
+            "bytes": 2112882
+          },
+          {
+            "chave": "RegOpenKey|NAME NOT FOUND",
+            "n": 5831,
+            "bytes": 2036967
+          },
+          {
+            "chave": "RegCloseKey|SUCCESS",
+            "n": 4847,
+            "bytes": 1493120
+          },
+          {
+            "chave": "RegOpenKey|SUCCESS",
+            "n": 4012,
+            "bytes": 1372708
+          },
+          {
+            "chave": "ReadFile|SUCCESS",
+            "n": 2876,
+            "bytes": 1133704
+          },
+          {
+            "chave": "RegQueryValue|NAME NOT FOUND",
+            "n": 2773,
+            "bytes": 992029
+          },
+          {
+            "chave": "RegQueryValue|SUCCESS",
+            "n": 2024,
+            "bytes": 813998
+          },
+          {
+            "chave": "CreateFile|NAME NOT FOUND",
+            "n": 647,
+            "bytes": 317576
+          },
+          {
+            "chave": "RegCreateKey|SUCCESS",
+            "n": 828,
+            "bytes": 301656
+          },
+          {
+            "chave": "RegQueryValue|BUFFER OVERFLOW",
+            "n": 531,
+            "bytes": 201544
+          },
+          {
+            "chave": "WriteFile|SUCCESS",
+            "n": 495,
+            "bytes": 181440
+          },
+          {
+            "chave": "RegOpenKey|REPARSE",
+            "n": 430,
+            "bytes": 144091
+          },
+          {
+            "chave": "SetBasicInformationFile|SUCCESS",
+            "n": 222,
+            "bytes": 88090
+          },
+          {
+            "chave": "LockFile|SUCCESS",
+            "n": 216,
+            "bytes": 81223
+          },
+          {
+            "chave": "UnlockFileSingle|SUCCESS",
+            "n": 216,
+            "bytes": 73885
+          },
+          {
+            "chave": "FileSystemControl|SUCCESS",
+            "n": 212,
+            "bytes": 70533
+          }
+        ],
+        "porProcesso": [
+          {
+            "processo": "Procmon64.exe(3808)",
+            "indice": "590",
+            "n": 122924
+          },
+          {
+            "processo": "Explorer.EXE(4372)",
+            "indice": "589",
+            "n": 12530
+          },
+          {
+            "processo": "svchost.exe(2976)",
+            "indice": "649",
+            "n": 6887
+          },
+          {
+            "processo": "7z2606-x64.exe(5692)",
+            "indice": "702",
+            "n": 5337
+          },
+          {
+            "processo": "MsMpEng.exe(2964)",
+            "indice": "648",
+            "n": 2050
+          },
+          {
+            "processo": "SearchHost.exe(2552)",
+            "indice": "676",
+            "n": 1205
+          },
+          {
+            "processo": "StartMenuExperienceHost.exe(1344)",
+            "indice": "677",
+            "n": 1189
+          },
+          {
+            "processo": "wmiprvse.exe(2536)",
+            "indice": "698",
+            "n": 947
+          },
+          {
+            "processo": "System(4)",
+            "indice": "593",
+            "n": 893
+          },
+          {
+            "processo": "svchost.exe(2820)",
+            "indice": "643",
+            "n": 631
+          }
+        ]
+      },
+      "evidenciaSemFiltro": {
+        "integra": true,
+        "avisos": [],
+        "processos": 1,
+        "modulos": 37,
+        "itens": 266,
+        "itensServicoMsi": 0,
+        "mapa": 266,
+        "proprios": 30,
+        "servicoMsi": [],
+        "mutacoesMsiForaDaArvore": 0,
+        "sha": "8AD788AFDB337344909F5A16D1448E9DF37577F999C9F54A963AC41D95DF3AB3",
+        "segundos": 2
+      },
+      "xmlComFiltro": {
+        "eventos": 80131,
+        "bytesAproximados": 28816693,
+        "eventosDeOperacoesIgnoradas": 0,
+        "camposDoEvento": [
+          "Detail",
+          "Operation",
+          "Path",
+          "PID",
+          "Process_Name",
+          "ProcessIndex",
+          "Result",
+          "Time_of_Day"
+        ],
+        "processos": 110,
+        "modulos": 4644,
+        "porOperacao": [
+          {
+            "op": "CreateFile",
+            "n": 20701,
+            "bytes": 9747499,
+            "ignorada": false
+          },
+          {
+            "op": "CreateFileMapping",
+            "n": 18506,
+            "bytes": 6466051,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION",
+            "n": 18506,
+            "bytes": 5942788,
+            "ignorada": false
+          },
+          {
+            "op": "IRP_MJ_CLOSE",
+            "n": 19944,
+            "bytes": 5766541,
+            "ignorada": false
+          },
+          {
+            "op": "RegCreateKey",
+            "n": 831,
+            "bytes": 302653,
+            "ignorada": false
+          },
+          {
+            "op": "WriteFile",
+            "n": 509,
+            "bytes": 187012,
+            "ignorada": false
+          },
+          {
+            "op": "FileSystemControl",
+            "n": 281,
+            "bytes": 93397,
+            "ignorada": false
+          },
+          {
+            "op": "SetBasicInformationFile",
+            "n": 222,
+            "bytes": 88090,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetInfoKey",
+            "n": 180,
+            "bytes": 68775,
+            "ignorada": false
+          },
+          {
+            "op": "SetEndOfFileInformationFile",
+            "n": 120,
+            "bytes": 37855,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetValue",
+            "n": 68,
+            "bytes": 27574,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_CC_FLUSH",
+            "n": 58,
+            "bytes": 19344,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_CC_FLUSH",
+            "n": 58,
+            "bytes": 19344,
+            "ignorada": false
+          },
+          {
+            "op": "Load Image",
+            "n": 40,
+            "bytes": 13304,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_MOD_WRITE",
+            "n": 40,
+            "bytes": 12669,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_MOD_WRITE",
+            "n": 40,
+            "bytes": 11893,
+            "ignorada": false
+          },
+          {
+            "op": "SetStorageReservedIdInformation",
+            "n": 8,
+            "bytes": 2804,
+            "ignorada": false
+          },
+          {
+            "op": "Process Start",
+            "n": 1,
+            "bytes": 2179,
+            "ignorada": false
+          },
+          {
+            "op": "SetAllocationInformationFile",
+            "n": 4,
+            "bytes": 1644,
+            "ignorada": false
+          },
+          {
+            "op": "RegDeleteValue",
+            "n": 3,
+            "bytes": 1061,
+            "ignorada": false
+          },
+          {
+            "op": "QueryCaseSensitiveInformation",
+            "n": 3,
+            "bytes": 963,
+            "ignorada": false
+          },
+          {
+            "op": "Process Exit",
+            "n": 2,
+            "bytes": 881,
+            "ignorada": false
+          },
+          {
+            "op": "RegDeleteKey",
+            "n": 2,
+            "bytes": 720,
+            "ignorada": false
+          },
+          {
+            "op": "RegLoadKey",
+            "n": 2,
+            "bytes": 702,
+            "ignorada": false
+          },
+          {
+            "op": "Process Create",
+            "n": 1,
+            "bytes": 492,
+            "ignorada": false
+          },
+          {
+            "op": "SetDispositionInformationEx",
+            "n": 1,
+            "bytes": 458,
+            "ignorada": false
+          }
+        ],
+        "porOperacaoEResultado": [
+          {
+            "chave": "CreateFile|SUCCESS",
+            "n": 19847,
+            "bytes": 9326560
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION|SUCCESS",
+            "n": 18506,
+            "bytes": 5942788
+          },
+          {
+            "chave": "IRP_MJ_CLOSE|SUCCESS",
+            "n": 19944,
+            "bytes": 5766541
+          },
+          {
+            "chave": "CreateFileMapping|FILE LOCKED WITH ONLY READERS",
+            "n": 9174,
+            "bytes": 3487310
+          },
+          {
+            "chave": "CreateFileMapping|SUCCESS",
+            "n": 9320,
+            "bytes": 2973778
+          },
+          {
+            "chave": "CreateFile|NAME NOT FOUND",
+            "n": 647,
+            "bytes": 317576
+          },
+          {
+            "chave": "RegCreateKey|SUCCESS",
+            "n": 828,
+            "bytes": 301656
+          },
+          {
+            "chave": "WriteFile|SUCCESS",
+            "n": 495,
+            "bytes": 181440
+          },
+          {
+            "chave": "SetBasicInformationFile|SUCCESS",
+            "n": 222,
+            "bytes": 88090
+          },
+          {
+            "chave": "FileSystemControl|SUCCESS",
+            "n": 212,
+            "bytes": 70533
+          },
+          {
+            "chave": "RegSetInfoKey|SUCCESS",
+            "n": 180,
+            "bytes": 68775
+          },
+          {
+            "chave": "CreateFile|NAME COLLISION",
+            "n": 111,
+            "bytes": 53950
+          },
+          {
+            "chave": "CreateFile|PATH NOT FOUND",
+            "n": 87,
+            "bytes": 45098
+          },
+          {
+            "chave": "SetEndOfFileInformationFile|SUCCESS",
+            "n": 120,
+            "bytes": 37855
+          },
+          {
+            "chave": "RegSetValue|SUCCESS",
+            "n": 68,
+            "bytes": 27574
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_CC_FLUSH|SUCCESS",
+            "n": 58,
+            "bytes": 19344
+          },
+          {
+            "chave": "FASTIO_ACQUIRE_FOR_CC_FLUSH|SUCCESS",
+            "n": 58,
+            "bytes": 19344
+          },
+          {
+            "chave": "FileSystemControl|OPLOCK HANDLE CLOSED",
+            "n": 52,
+            "bytes": 17242
+          },
+          {
+            "chave": "Load Image|SUCCESS",
+            "n": 40,
+            "bytes": 13304
+          },
+          {
+            "chave": "FASTIO_ACQUIRE_FOR_MOD_WRITE|SUCCESS",
+            "n": 40,
+            "bytes": 12669
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_MOD_WRITE|SUCCESS",
+            "n": 40,
+            "bytes": 11893
+          },
+          {
+            "chave": "WriteFile|FAST IO DISALLOWED",
+            "n": 14,
+            "bytes": 5572
+          },
+          {
+            "chave": "CreateFileMapping|FILE LOCKED WITH WRITERS",
+            "n": 12,
+            "bytes": 4963
+          },
+          {
+            "chave": "FileSystemControl|NOT REPARSE POINT",
+            "n": 14,
+            "bytes": 4680
+          },
+          {
+            "chave": "CreateFile|IS DIRECTORY",
+            "n": 8,
+            "bytes": 3751
+          }
+        ],
+        "porProcesso": [
+          {
+            "processo": "Procmon64.exe(3808)",
+            "indice": "590",
+            "n": 75088
+          },
+          {
+            "processo": "7z2606-x64.exe(5692)",
+            "indice": "702",
+            "n": 1305
+          },
+          {
+            "processo": "System(4)",
+            "indice": "593",
+            "n": 874
+          },
+          {
+            "processo": "svchost.exe(2976)",
+            "indice": "649",
+            "n": 756
+          },
+          {
+            "processo": "Explorer.EXE(4372)",
+            "indice": "589",
+            "n": 667
+          },
+          {
+            "processo": "MsMpEng.exe(2964)",
+            "indice": "648",
+            "n": 389
+          },
+          {
+            "processo": "powershell.exe(5824)",
+            "indice": "669",
+            "n": 285
+          },
+          {
+            "processo": "SearchHost.exe(2552)",
+            "indice": "676",
+            "n": 221
+          },
+          {
+            "processo": "wmiprvse.exe(2536)",
+            "indice": "698",
+            "n": 212
+          },
+          {
+            "processo": "svchost.exe(2820)",
+            "indice": "643",
+            "n": 148
+          }
+        ]
+      },
+      "evidenciaComFiltro": {
+        "integra": true,
+        "avisos": [],
+        "processos": 1,
+        "modulos": 37,
+        "itens": 266,
+        "itensServicoMsi": 0,
+        "mapa": 266,
+        "proprios": 30,
+        "servicoMsi": [],
+        "mutacoesMsiForaDaArvore": 0,
+        "sha": "8AD788AFDB337344909F5A16D1448E9DF37577F999C9F54A963AC41D95DF3AB3",
+        "segundos": 1
+      },
+      "tabelaDeProcessosIgual": {
+        "iguais": true,
+        "soNoPrimeiro": [],
+        "soNoSegundo": []
+      },
+      "evidenciaIgual": {
+        "iguais": true,
+        "soNoPrimeiro": [],
+        "soNoSegundo": []
+      },
+      "livreDepois": 68137766912
+    },
+    "MsiSemFiltro": {
+      "captura": {
+        "comando": "/AcceptEula /Quiet /Minimized /NoFilter /BackingFile \"C:\\medicao\\MsiSemFiltro\\eventos.pml\"",
+        "raiz": {
+          "pid": 5684,
+          "nome": "msiexec.exe",
+          "inicio": "2026-12-01T03:35:32.7590049Z"
+        },
+        "saidaRaiz": 0,
+        "segundos": 6,
+        "pmlBytes": 91387046,
+        "partes": [
+          {
+            "nome": "eventos.pml",
+            "bytes": 91387046
+          }
+        ],
+        "livreMinimo": 68009627648,
+        "registroProcmon": {
+          "AdvancedMode": "0",
+          "AlwaysOnTop": "0",
+          "Autoscroll": "0",
+          "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+          "ColumnCount": "7",
+          "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+          "Columns": "binario 128 bytes, SHA-256 97DA39CE0BB5A2776882527EF31980DBB5C39E7C6910F7B81DC6E4AAED241212",
+          "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+          "DestructiveFilter": "1",
+          "EulaAccepted": "1",
+          "FilterRules": "binario 75 bytes, SHA-256 612EAB54FE3FA6471515460F2B6502B42DD447CFBD7B1FDAAF79F70E356D7E45",
+          "FlightRecorder": "0",
+          "HighlightBG": "16777088",
+          "HighlightFG": "0",
+          "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+          "HistoryDepth": "18",
+          "Logfile": "C:\\medicao\\MsiSemFiltro\\eventos.pml",
+          "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+          "MainWindow": "binario 44 bytes, SHA-256 0642D36738821560A8011050C40C6D5D1FB2758904B9CDEB503D0F1A02423589",
+          "Profiling": "0",
+          "ResolveAddresses": "1",
+          "RingBufferMin": "0",
+          "RingBufferSize": "0",
+          "SourcePath": "",
+          "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+          "Theme": ""
+        }
+      },
+      "conversaoSemFiltro": {
+        "argumentos": "/Quiet /OpenLog \"C:\\medicao\\MsiSemFiltro\\eventos.pml\" /SaveAs \"C:\\medicao\\MsiSemFiltro\\completo.xml\"",
+        "segundos": 2,
+        "xmlBytes": 81557505,
+        "erro": null,
+        "registroProcmon": {
+          "AdvancedMode": "0",
+          "AlwaysOnTop": "0",
+          "Autoscroll": "0",
+          "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+          "ColumnCount": "7",
+          "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+          "Columns": "binario 128 bytes, SHA-256 97DA39CE0BB5A2776882527EF31980DBB5C39E7C6910F7B81DC6E4AAED241212",
+          "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+          "DestructiveFilter": "1",
+          "EulaAccepted": "1",
+          "FilterRules": "binario 75 bytes, SHA-256 612EAB54FE3FA6471515460F2B6502B42DD447CFBD7B1FDAAF79F70E356D7E45",
+          "FlightRecorder": "0",
+          "HighlightBG": "16777088",
+          "HighlightFG": "0",
+          "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+          "HistoryDepth": "18",
+          "Logfile": "C:\\medicao\\MsiSemFiltro\\eventos.pml",
+          "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+          "MainWindow": "binario 44 bytes, SHA-256 0642D36738821560A8011050C40C6D5D1FB2758904B9CDEB503D0F1A02423589",
+          "Profiling": "0",
+          "ResolveAddresses": "1",
+          "RingBufferMin": "0",
+          "RingBufferSize": "0",
+          "SourcePath": "",
+          "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+          "Theme": ""
+        }
+      },
+      "conversaoComFiltro": {
+        "argumentos": "/Quiet /LoadConfig \"C:\\medicao\\estrato.pmc\" /OpenLog \"C:\\medicao\\MsiSemFiltro\\eventos.pml\" /SaveApplyFilter /SaveAs \"C:\\medicao\\MsiSemFiltro\\filtrado.xml\"",
+        "segundos": 2,
+        "xmlBytes": 37720303,
+        "erro": null,
+        "registroProcmon": {
+          "AdvancedMode": "0",
+          "AlwaysOnTop": "0",
+          "Autoscroll": "0",
+          "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+          "ColumnCount": "7",
+          "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+          "Columns": "binario 128 bytes, SHA-256 97DA39CE0BB5A2776882527EF31980DBB5C39E7C6910F7B81DC6E4AAED241212",
+          "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+          "DestructiveFilter": "1",
+          "EulaAccepted": "1",
+          "FilterRules": "binario 75 bytes, SHA-256 612EAB54FE3FA6471515460F2B6502B42DD447CFBD7B1FDAAF79F70E356D7E45",
+          "FlightRecorder": "0",
+          "HighlightBG": "16777088",
+          "HighlightFG": "0",
+          "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+          "HistoryDepth": "18",
+          "Logfile": "C:\\medicao\\MsiSemFiltro\\eventos.pml",
+          "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+          "MainWindow": "binario 44 bytes, SHA-256 0642D36738821560A8011050C40C6D5D1FB2758904B9CDEB503D0F1A02423589",
+          "Profiling": "0",
+          "ResolveAddresses": "1",
+          "RingBufferMin": "0",
+          "RingBufferSize": "0",
+          "SourcePath": "",
+          "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+          "Theme": ""
+        }
+      },
+      "xmlSemFiltro": {
+        "eventos": 222220,
+        "bytesAproximados": 78311850,
+        "eventosDeOperacoesIgnoradas": 124975,
+        "camposDoEvento": [
+          "Detail",
+          "Operation",
+          "Path",
+          "PID",
+          "Process_Name",
+          "ProcessIndex",
+          "Result",
+          "Time_of_Day"
+        ],
+        "processos": 113,
+        "modulos": 4806,
+        "porOperacao": [
+          {
+            "op": "CreateFile",
+            "n": 26738,
+            "bytes": 12690575,
+            "ignorada": false
+          },
+          {
+            "op": "IRP_MJ_CLOSE",
+            "n": 24413,
+            "bytes": 7058574,
+            "ignorada": false
+          },
+          {
+            "op": "CloseFile",
+            "n": 24266,
+            "bytes": 6951013,
+            "ignorada": true
+          },
+          {
+            "op": "CreateFileMapping",
+            "n": 19741,
+            "bytes": 6902897,
+            "ignorada": false
+          },
+          {
+            "op": "RegOpenKey",
+            "n": 18654,
+            "bytes": 6412947,
+            "ignorada": true
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION",
+            "n": 19741,
+            "bytes": 6345796,
+            "ignorada": false
+          },
+          {
+            "op": "QueryBasicInformationFile",
+            "n": 11265,
+            "bytes": 5253726,
+            "ignorada": true
+          },
+          {
+            "op": "RegQueryKey",
+            "n": 15959,
+            "bytes": 5013312,
+            "ignorada": true
+          },
+          {
+            "op": "RegQueryValue",
+            "n": 11166,
+            "bytes": 4182697,
+            "ignorada": true
+          },
+          {
+            "op": "QueryOpen",
+            "n": 12935,
+            "bytes": 3844649,
+            "ignorada": true
+          },
+          {
+            "op": "RegCloseKey",
+            "n": 9957,
+            "bytes": 3081206,
+            "ignorada": true
+          },
+          {
+            "op": "QueryStandardInformationFile",
+            "n": 5882,
+            "bytes": 2421645,
+            "ignorada": true
+          },
+          {
+            "op": "ReadFile",
+            "n": 5404,
+            "bytes": 2111158,
+            "ignorada": true
+          },
+          {
+            "op": "RegEnumValue",
+            "n": 2024,
+            "bytes": 795898,
+            "ignorada": true
+          },
+          {
+            "op": "WriteFile",
+            "n": 1557,
+            "bytes": 524100,
+            "ignorada": false
+          },
+          {
+            "op": "FileSystemControl",
+            "n": 1455,
+            "bytes": 486482,
+            "ignorada": false
+          },
+          {
+            "op": "RegCreateKey",
+            "n": 1237,
+            "bytes": 462730,
+            "ignorada": false
+          },
+          {
+            "op": "QueryAllInformationFile",
+            "n": 739,
+            "bytes": 392216,
+            "ignorada": true
+          },
+          {
+            "op": "QueryNameInformationFile",
+            "n": 1071,
+            "bytes": 374898,
+            "ignorada": true
+          },
+          {
+            "op": "QueryNetworkOpenInformationFile",
+            "n": 688,
+            "bytes": 350056,
+            "ignorada": true
+          },
+          {
+            "op": "QueryDirectory",
+            "n": 760,
+            "bytes": 318997,
+            "ignorada": true
+          },
+          {
+            "op": "QueryInformationVolume",
+            "n": 747,
+            "bytes": 308613,
+            "ignorada": true
+          },
+          {
+            "op": "RegSetValue",
+            "n": 641,
+            "bytes": 272449,
+            "ignorada": false
+          },
+          {
+            "op": "RegEnumKey",
+            "n": 694,
+            "bytes": 249463,
+            "ignorada": true
+          },
+          {
+            "op": "RegSetInfoKey",
+            "n": 486,
+            "bytes": 186557,
+            "ignorada": false
+          },
+          {
+            "op": "QueryEAFile",
+            "n": 538,
+            "bytes": 158502,
+            "ignorada": true
+          },
+          {
+            "op": "DeviceIoControl",
+            "n": 452,
+            "bytes": 148577,
+            "ignorada": true
+          },
+          {
+            "op": "QueryIdInformation",
+            "n": 407,
+            "bytes": 122341,
+            "ignorada": true
+          },
+          {
+            "op": "LockFile",
+            "n": 321,
+            "bytes": 120974,
+            "ignorada": true
+          },
+          {
+            "op": "UnlockFileSingle",
+            "n": 318,
+            "bytes": 109153,
+            "ignorada": true
+          },
+          {
+            "op": "SetEndOfFileInformationFile",
+            "n": 286,
+            "bytes": 91077,
+            "ignorada": false
+          },
+          {
+            "op": "QuerySecurityFile",
+            "n": 287,
+            "bytes": 90556,
+            "ignorada": true
+          },
+          {
+            "op": "Load Image",
+            "n": 208,
+            "bytes": 68990,
+            "ignorada": false
+          },
+          {
+            "op": "SetBasicInformationFile",
+            "n": 139,
+            "bytes": 60519,
+            "ignorada": false
+          },
+          {
+            "op": "SetAllocationInformationFile",
+            "n": 137,
+            "bytes": 44783,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_CC_FLUSH",
+            "n": 129,
+            "bytes": 41097,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_CC_FLUSH",
+            "n": 129,
+            "bytes": 41097,
+            "ignorada": false
+          },
+          {
+            "op": "QuerySizeInformationVolume",
+            "n": 58,
+            "bytes": 23446,
+            "ignorada": true
+          },
+          {
+            "op": "RegQueryKeySecurity",
+            "n": 69,
+            "bytes": 21708,
+            "ignorada": true
+          },
+          {
+            "op": "Thread Create",
+            "n": 75,
+            "bytes": 20084,
+            "ignorada": true
+          }
+        ],
+        "porOperacaoEResultado": [
+          {
+            "chave": "CreateFile|SUCCESS",
+            "n": 24296,
+            "bytes": 11510824
+          },
+          {
+            "chave": "IRP_MJ_CLOSE|SUCCESS",
+            "n": 24413,
+            "bytes": 7058574
+          },
+          {
+            "chave": "CloseFile|SUCCESS",
+            "n": 24266,
+            "bytes": 6951013
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION|SUCCESS",
+            "n": 19741,
+            "bytes": 6345796
+          },
+          {
+            "chave": "QueryBasicInformationFile|SUCCESS",
+            "n": 11226,
+            "bytes": 5242410
+          },
+          {
+            "chave": "RegQueryKey|SUCCESS",
+            "n": 15958,
+            "bytes": 5012991
+          },
+          {
+            "chave": "QueryOpen|FAST IO DISALLOWED",
+            "n": 12935,
+            "bytes": 3844649
+          },
+          {
+            "chave": "CreateFileMapping|FILE LOCKED WITH ONLY READERS",
+            "n": 9750,
+            "bytes": 3708918
+          },
+          {
+            "chave": "CreateFileMapping|SUCCESS",
+            "n": 9957,
+            "bytes": 3180525
+          },
+          {
+            "chave": "RegOpenKey|NAME NOT FOUND",
+            "n": 8773,
+            "bytes": 3081884
+          },
+          {
+            "chave": "RegCloseKey|SUCCESS",
+            "n": 9957,
+            "bytes": 3081206
+          },
+          {
+            "chave": "RegOpenKey|SUCCESS",
+            "n": 8787,
+            "bytes": 2970639
+          },
+          {
+            "chave": "QueryStandardInformationFile|SUCCESS",
+            "n": 5878,
+            "bytes": 2420287
+          },
+          {
+            "chave": "ReadFile|SUCCESS",
+            "n": 5145,
+            "bytes": 2026543
+          },
+          {
+            "chave": "RegQueryValue|NAME NOT FOUND",
+            "n": 5509,
+            "bytes": 1973589
+          },
+          {
+            "chave": "RegQueryValue|SUCCESS",
+            "n": 4270,
+            "bytes": 1706160
+          },
+          {
+            "chave": "RegEnumValue|SUCCESS",
+            "n": 2015,
+            "bytes": 792761
+          },
+          {
+            "chave": "CreateFile|NAME NOT FOUND",
+            "n": 1634,
+            "bytes": 772722
+          },
+          {
+            "chave": "WriteFile|SUCCESS",
+            "n": 1502,
+            "bytes": 505037
+          },
+          {
+            "chave": "RegQueryValue|BUFFER OVERFLOW",
+            "n": 1371,
+            "bytes": 497375
+          },
+          {
+            "chave": "RegCreateKey|SUCCESS",
+            "n": 1224,
+            "bytes": 457932
+          },
+          {
+            "chave": "QueryAllInformationFile|BUFFER OVERFLOW",
+            "n": 739,
+            "bytes": 392216
+          },
+          {
+            "chave": "QueryNameInformationFile|SUCCESS",
+            "n": 1064,
+            "bytes": 371599
+          },
+          {
+            "chave": "RegOpenKey|REPARSE",
+            "n": 1090,
+            "bytes": 358992
+          },
+          {
+            "chave": "QueryNetworkOpenInformationFile|SUCCESS",
+            "n": 672,
+            "bytes": 345282
+          }
+        ],
+        "porProcesso": [
+          {
+            "processo": "Procmon64.exe(7036)",
+            "indice": "704",
+            "n": 126854
+          },
+          {
+            "processo": "msiexec.exe(5664)",
+            "indice": "818",
+            "n": 23281
+          },
+          {
+            "processo": "MsMpEng.exe(2964)",
+            "indice": "763",
+            "n": 21651
+          },
+          {
+            "processo": "Explorer.EXE(4372)",
+            "indice": "708",
+            "n": 16694
+          },
+          {
+            "processo": "compattelrunner.exe(4056)",
+            "indice": "819",
+            "n": 11172
+          },
+          {
+            "processo": "svchost.exe(2976)",
+            "indice": "764",
+            "n": 6759
+          },
+          {
+            "processo": "System(4)",
+            "indice": "706",
+            "n": 1816
+          },
+          {
+            "processo": "msiexec.exe(5684)",
+            "indice": "817",
+            "n": 1488
+          },
+          {
+            "processo": "svchost.exe(352)",
+            "indice": "803",
+            "n": 1427
+          },
+          {
+            "processo": "wmiprvse.exe(2536)",
+            "indice": "813",
+            "n": 1094
+          }
+        ]
+      },
+      "evidenciaSemFiltro": {
+        "integra": true,
+        "avisos": [],
+        "processos": 1,
+        "modulos": 38,
+        "itens": 482,
+        "itensServicoMsi": 480,
+        "mapa": 482,
+        "proprios": 1,
+        "servicoMsi": [
+          5664
+        ],
+        "mutacoesMsiForaDaArvore": 0,
+        "sha": "06977491ABAAA33CEDE85B078CAA9AF1A6C073C995DABCC76BAC158F0717B44C",
+        "segundos": 2
+      },
+      "xmlComFiltro": {
+        "eventos": 97245,
+        "bytesAproximados": 35352559,
+        "eventosDeOperacoesIgnoradas": 0,
+        "camposDoEvento": [
+          "Detail",
+          "Operation",
+          "Path",
+          "PID",
+          "Process_Name",
+          "ProcessIndex",
+          "Result",
+          "Time_of_Day"
+        ],
+        "processos": 113,
+        "modulos": 4806,
+        "porOperacao": [
+          {
+            "op": "CreateFile",
+            "n": 26738,
+            "bytes": 12690575,
+            "ignorada": false
+          },
+          {
+            "op": "IRP_MJ_CLOSE",
+            "n": 24413,
+            "bytes": 7058574,
+            "ignorada": false
+          },
+          {
+            "op": "CreateFileMapping",
+            "n": 19741,
+            "bytes": 6902897,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION",
+            "n": 19741,
+            "bytes": 6345796,
+            "ignorada": false
+          },
+          {
+            "op": "WriteFile",
+            "n": 1557,
+            "bytes": 524100,
+            "ignorada": false
+          },
+          {
+            "op": "FileSystemControl",
+            "n": 1455,
+            "bytes": 486482,
+            "ignorada": false
+          },
+          {
+            "op": "RegCreateKey",
+            "n": 1237,
+            "bytes": 462730,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetValue",
+            "n": 641,
+            "bytes": 272449,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetInfoKey",
+            "n": 486,
+            "bytes": 186557,
+            "ignorada": false
+          },
+          {
+            "op": "SetEndOfFileInformationFile",
+            "n": 286,
+            "bytes": 91077,
+            "ignorada": false
+          },
+          {
+            "op": "Load Image",
+            "n": 208,
+            "bytes": 68990,
+            "ignorada": false
+          },
+          {
+            "op": "SetBasicInformationFile",
+            "n": 139,
+            "bytes": 60519,
+            "ignorada": false
+          },
+          {
+            "op": "SetAllocationInformationFile",
+            "n": 137,
+            "bytes": 44783,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_CC_FLUSH",
+            "n": 129,
+            "bytes": 41097,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_CC_FLUSH",
+            "n": 129,
+            "bytes": 41097,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_MOD_WRITE",
+            "n": 47,
+            "bytes": 15103,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_MOD_WRITE",
+            "n": 47,
+            "bytes": 13994,
+            "ignorada": false
+          },
+          {
+            "op": "Process Start",
+            "n": 4,
+            "bytes": 7543,
+            "ignorada": false
+          },
+          {
+            "op": "RegDeleteValue",
+            "n": 20,
+            "bytes": 6701,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetKeySecurity",
+            "n": 16,
+            "bytes": 5617,
+            "ignorada": false
+          },
+          {
+            "op": "RegDeleteKey",
+            "n": 15,
+            "bytes": 5205,
+            "ignorada": false
+          },
+          {
+            "op": "SetStorageReservedIdInformation",
+            "n": 14,
+            "bytes": 4909,
+            "ignorada": false
+          },
+          {
+            "op": "RegLoadKey",
+            "n": 11,
+            "bytes": 3898,
+            "ignorada": false
+          },
+          {
+            "op": "SetDispositionInformationEx",
+            "n": 9,
+            "bytes": 3303,
+            "ignorada": false
+          },
+          {
+            "op": "SetSecurityFile",
+            "n": 8,
+            "bytes": 2385,
+            "ignorada": false
+          },
+          {
+            "op": "Process Exit",
+            "n": 4,
+            "bytes": 1763,
+            "ignorada": false
+          },
+          {
+            "op": "Process Create",
+            "n": 4,
+            "bytes": 1579,
+            "ignorada": false
+          },
+          {
+            "op": "QueryCaseSensitiveInformation",
+            "n": 5,
+            "bytes": 1569,
+            "ignorada": false
+          },
+          {
+            "op": "SetDispositionInformationFile",
+            "n": 3,
+            "bytes": 957,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_MDL_READ_COMPLETE",
+            "n": 1,
+            "bytes": 310,
+            "ignorada": false
+          }
+        ],
+        "porOperacaoEResultado": [
+          {
+            "chave": "CreateFile|SUCCESS",
+            "n": 24296,
+            "bytes": 11510824
+          },
+          {
+            "chave": "IRP_MJ_CLOSE|SUCCESS",
+            "n": 24413,
+            "bytes": 7058574
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION|SUCCESS",
+            "n": 19741,
+            "bytes": 6345796
+          },
+          {
+            "chave": "CreateFileMapping|FILE LOCKED WITH ONLY READERS",
+            "n": 9750,
+            "bytes": 3708918
+          },
+          {
+            "chave": "CreateFileMapping|SUCCESS",
+            "n": 9957,
+            "bytes": 3180525
+          },
+          {
+            "chave": "CreateFile|NAME NOT FOUND",
+            "n": 1634,
+            "bytes": 772722
+          },
+          {
+            "chave": "WriteFile|SUCCESS",
+            "n": 1502,
+            "bytes": 505037
+          },
+          {
+            "chave": "RegCreateKey|SUCCESS",
+            "n": 1224,
+            "bytes": 457932
+          },
+          {
+            "chave": "CreateFile|PATH NOT FOUND",
+            "n": 558,
+            "bytes": 286326
+          },
+          {
+            "chave": "RegSetValue|SUCCESS",
+            "n": 641,
+            "bytes": 272449
+          },
+          {
+            "chave": "FileSystemControl|SUCCESS",
+            "n": 723,
+            "bytes": 243401
+          },
+          {
+            "chave": "RegSetInfoKey|SUCCESS",
+            "n": 486,
+            "bytes": 186557
+          },
+          {
+            "chave": "FileSystemControl|OPLOCK HANDLE CLOSED",
+            "n": 465,
+            "bytes": 157409
+          },
+          {
+            "chave": "SetEndOfFileInformationFile|SUCCESS",
+            "n": 286,
+            "bytes": 91077
+          },
+          {
+            "chave": "FileSystemControl|NOT REPARSE POINT",
+            "n": 246,
+            "bytes": 78670
+          },
+          {
+            "chave": "Load Image|SUCCESS",
+            "n": 208,
+            "bytes": 68990
+          },
+          {
+            "chave": "SetBasicInformationFile|SUCCESS",
+            "n": 139,
+            "bytes": 60519
+          },
+          {
+            "chave": "CreateFile|IS DIRECTORY",
+            "n": 124,
+            "bytes": 56783
+          },
+          {
+            "chave": "SetAllocationInformationFile|SUCCESS",
+            "n": 137,
+            "bytes": 44783
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_CC_FLUSH|SUCCESS",
+            "n": 129,
+            "bytes": 41097
+          },
+          {
+            "chave": "FASTIO_ACQUIRE_FOR_CC_FLUSH|SUCCESS",
+            "n": 129,
+            "bytes": 41097
+          },
+          {
+            "chave": "CreateFile|NAME COLLISION",
+            "n": 56,
+            "bytes": 28133
+          },
+          {
+            "chave": "CreateFile|NOT A DIRECTORY",
+            "n": 47,
+            "bytes": 24136
+          },
+          {
+            "chave": "WriteFile|FAST IO DISALLOWED",
+            "n": 55,
+            "bytes": 19063
+          },
+          {
+            "chave": "FASTIO_ACQUIRE_FOR_MOD_WRITE|SUCCESS",
+            "n": 47,
+            "bytes": 15103
+          }
+        ],
+        "porProcesso": [
+          {
+            "processo": "Procmon64.exe(7036)",
+            "indice": "704",
+            "n": 77407
+          },
+          {
+            "processo": "msiexec.exe(5664)",
+            "indice": "818",
+            "n": 6351
+          },
+          {
+            "processo": "MsMpEng.exe(2964)",
+            "indice": "763",
+            "n": 5984
+          },
+          {
+            "processo": "compattelrunner.exe(4056)",
+            "indice": "819",
+            "n": 2103
+          },
+          {
+            "processo": "System(4)",
+            "indice": "706",
+            "n": 1431
+          },
+          {
+            "processo": "Explorer.EXE(4372)",
+            "indice": "708",
+            "n": 756
+          },
+          {
+            "processo": "svchost.exe(2976)",
+            "indice": "764",
+            "n": 736
+          },
+          {
+            "processo": "svchost.exe(352)",
+            "indice": "803",
+            "n": 397
+          },
+          {
+            "processo": "powershell.exe(5824)",
+            "indice": "784",
+            "n": 380
+          },
+          {
+            "processo": "msiexec.exe(5684)",
+            "indice": "817",
+            "n": 308
+          }
+        ]
+      },
+      "evidenciaComFiltro": {
+        "integra": true,
+        "avisos": [],
+        "processos": 1,
+        "modulos": 38,
+        "itens": 482,
+        "itensServicoMsi": 480,
+        "mapa": 482,
+        "proprios": 1,
+        "servicoMsi": [
+          5664
+        ],
+        "mutacoesMsiForaDaArvore": 0,
+        "sha": "06977491ABAAA33CEDE85B078CAA9AF1A6C073C995DABCC76BAC158F0717B44C",
+        "segundos": 2
+      },
+      "tabelaDeProcessosIgual": {
+        "iguais": true,
+        "soNoPrimeiro": [],
+        "soNoSegundo": []
+      },
+      "evidenciaIgual": {
+        "iguais": true,
+        "soNoPrimeiro": [],
+        "soNoSegundo": []
+      },
+      "livreDepois": 68134055936
+    },
+    "MsiComFiltro": {
+      "captura": {
+        "comando": "/AcceptEula /Quiet /Minimized /LoadConfig \"C:\\medicao\\estrato.pmc\" /BackingFile \"C:\\medicao\\MsiComFiltro\\eventos.pml\"",
+        "raiz": {
+          "pid": 872,
+          "nome": "msiexec.exe",
+          "inicio": "2026-12-01T03:35:52.5456155Z"
+        },
+        "saidaRaiz": 0,
+        "segundos": 5,
+        "pmlBytes": 33546260,
+        "partes": [
+          {
+            "nome": "eventos.pml",
+            "bytes": 33546260
+          }
+        ],
+        "livreMinimo": 67999551488,
+        "registroProcmon": {
+          "AdvancedMode": "0",
+          "AlwaysOnTop": "0",
+          "Autoscroll": "0",
+          "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+          "ColumnCount": "7",
+          "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+          "Columns": "binario 128 bytes, SHA-256 2245AAB9AFDA5A73A95E0A039E767F0D1765D712B6EACA62FC8F9D1E1557FBF0",
+          "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+          "DestructiveFilter": "1",
+          "EulaAccepted": "1",
+          "FilterRules": "binario 3365 bytes, SHA-256 CA1760A9D6F49A78EC005F6CE5786E0F30ECEE02DD341EC0ECB09C56612B8354",
+          "FlightRecorder": "0",
+          "HighlightBG": "16777088",
+          "HighlightFG": "0",
+          "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+          "HistoryDepth": "18",
+          "Logfile": "C:\\medicao\\MsiComFiltro\\eventos.pml",
+          "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+          "MainWindow": "binario 44 bytes, SHA-256 2177D6ECFD1729945A44B7CA00D76B08C62AE6864BE9ED5D905622D62F3BCDBC",
+          "Profiling": "0",
+          "ResolveAddresses": "1",
+          "RingBufferMin": "0",
+          "RingBufferSize": "0",
+          "SourcePath": "",
+          "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+          "Theme": ""
+        }
+      },
+      "conversaoSemFiltro": {
+        "argumentos": "/Quiet /OpenLog \"C:\\medicao\\MsiComFiltro\\eventos.pml\" /SaveAs \"C:\\medicao\\MsiComFiltro\\completo.xml\"",
+        "segundos": 1,
+        "xmlBytes": 34452993,
+        "erro": null,
+        "registroProcmon": {
+          "AdvancedMode": "0",
+          "AlwaysOnTop": "0",
+          "Autoscroll": "0",
+          "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+          "ColumnCount": "7",
+          "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+          "Columns": "binario 128 bytes, SHA-256 2245AAB9AFDA5A73A95E0A039E767F0D1765D712B6EACA62FC8F9D1E1557FBF0",
+          "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+          "DestructiveFilter": "1",
+          "EulaAccepted": "1",
+          "FilterRules": "binario 3365 bytes, SHA-256 CA1760A9D6F49A78EC005F6CE5786E0F30ECEE02DD341EC0ECB09C56612B8354",
+          "FlightRecorder": "0",
+          "HighlightBG": "16777088",
+          "HighlightFG": "0",
+          "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+          "HistoryDepth": "18",
+          "Logfile": "C:\\medicao\\MsiComFiltro\\eventos.pml",
+          "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+          "MainWindow": "binario 44 bytes, SHA-256 2177D6ECFD1729945A44B7CA00D76B08C62AE6864BE9ED5D905622D62F3BCDBC",
+          "Profiling": "0",
+          "ResolveAddresses": "1",
+          "RingBufferMin": "0",
+          "RingBufferSize": "0",
+          "SourcePath": "",
+          "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+          "Theme": ""
+        }
+      },
+      "conversaoComFiltro": {
+        "argumentos": "/Quiet /LoadConfig \"C:\\medicao\\estrato.pmc\" /OpenLog \"C:\\medicao\\MsiComFiltro\\eventos.pml\" /SaveApplyFilter /SaveAs \"C:\\medicao\\MsiComFiltro\\filtrado.xml\"",
+        "segundos": 1,
+        "xmlBytes": 34452993,
+        "erro": null,
+        "registroProcmon": {
+          "AdvancedMode": "0",
+          "AlwaysOnTop": "0",
+          "Autoscroll": "0",
+          "BoookmarkFont": "binario 92 bytes, SHA-256 E28FA343AE26020259A5C1835A2D5F7291D1AA324BC9CCE5DEED492B132540F2",
+          "ColumnCount": "7",
+          "ColumnMap": "binario 256 bytes, SHA-256 C681CC10E00813B49885D78E7960BB5E60F730259D03DCE76928B0A97F67E812",
+          "Columns": "binario 128 bytes, SHA-256 2245AAB9AFDA5A73A95E0A039E767F0D1765D712B6EACA62FC8F9D1E1557FBF0",
+          "DbgHelpPath": "C:\\WINDOWS\\SYSTEM32\\dbghelp.dll",
+          "DestructiveFilter": "1",
+          "EulaAccepted": "1",
+          "FilterRules": "binario 3365 bytes, SHA-256 CA1760A9D6F49A78EC005F6CE5786E0F30ECEE02DD341EC0ECB09C56612B8354",
+          "FlightRecorder": "0",
+          "HighlightBG": "16777088",
+          "HighlightFG": "0",
+          "HighlightRules": "binario 5 bytes, SHA-256 957B88B12730E646E0F33D3618B77DFA579E8231E3C59C7104BE7165611C8027",
+          "HistoryDepth": "18",
+          "Logfile": "C:\\medicao\\MsiComFiltro\\eventos.pml",
+          "LogFont": "binario 92 bytes, SHA-256 8825FC808B2ABADFFE2A6661354275DD83FC6A9DBA94536C152DD802EB95EC0B",
+          "MainWindow": "binario 44 bytes, SHA-256 2177D6ECFD1729945A44B7CA00D76B08C62AE6864BE9ED5D905622D62F3BCDBC",
+          "Profiling": "0",
+          "ResolveAddresses": "1",
+          "RingBufferMin": "0",
+          "RingBufferSize": "0",
+          "SourcePath": "",
+          "SymbolPath": "srv*https://msdl.microsoft.com/download/symbols",
+          "Theme": ""
+        }
+      },
+      "xmlSemFiltro": {
+        "eventos": 89276,
+        "bytesAproximados": 32126449,
+        "eventosDeOperacoesIgnoradas": 0,
+        "camposDoEvento": [
+          "Detail",
+          "Operation",
+          "Path",
+          "PID",
+          "Process_Name",
+          "ProcessIndex",
+          "Result",
+          "Time_of_Day"
+        ],
+        "processos": 114,
+        "modulos": 4849,
+        "porOperacao": [
+          {
+            "op": "CreateFile",
+            "n": 23747,
+            "bytes": 11156493,
+            "ignorada": false
+          },
+          {
+            "op": "CreateFileMapping",
+            "n": 19624,
+            "bytes": 6847838,
+            "ignorada": false
+          },
+          {
+            "op": "IRP_MJ_CLOSE",
+            "n": 22214,
+            "bytes": 6400865,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION",
+            "n": 19624,
+            "bytes": 6297175,
+            "ignorada": false
+          },
+          {
+            "op": "RegCreateKey",
+            "n": 926,
+            "bytes": 340180,
+            "ignorada": false
+          },
+          {
+            "op": "WriteFile",
+            "n": 1043,
+            "bytes": 332745,
+            "ignorada": false
+          },
+          {
+            "op": "Process Profiling",
+            "n": 557,
+            "bytes": 204298,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetInfoKey",
+            "n": 333,
+            "bytes": 127990,
+            "ignorada": false
+          },
+          {
+            "op": "FileSystemControl",
+            "n": 303,
+            "bytes": 99731,
+            "ignorada": false
+          },
+          {
+            "op": "SetEndOfFileInformationFile",
+            "n": 276,
+            "bytes": 87477,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetValue",
+            "n": 130,
+            "bytes": 54515,
+            "ignorada": false
+          },
+          {
+            "op": "SetBasicInformationFile",
+            "n": 119,
+            "bytes": 52218,
+            "ignorada": false
+          },
+          {
+            "op": "SetAllocationInformationFile",
+            "n": 132,
+            "bytes": 42787,
+            "ignorada": false
+          },
+          {
+            "op": "Load Image",
+            "n": 55,
+            "bytes": 18112,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_CC_FLUSH",
+            "n": 31,
+            "bytes": 9717,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_CC_FLUSH",
+            "n": 31,
+            "bytes": 9717,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_MOD_WRITE",
+            "n": 23,
+            "bytes": 7368,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_MOD_WRITE",
+            "n": 23,
+            "bytes": 6911,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetKeySecurity",
+            "n": 16,
+            "bytes": 5617,
+            "ignorada": false
+          },
+          {
+            "op": "SetStorageReservedIdInformation",
+            "n": 12,
+            "bytes": 4206,
+            "ignorada": false
+          },
+          {
+            "op": "SetPipeInformation",
+            "n": 12,
+            "bytes": 3381,
+            "ignorada": false
+          },
+          {
+            "op": "SetDispositionInformationEx",
+            "n": 9,
+            "bytes": 3303,
+            "ignorada": false
+          },
+          {
+            "op": "RegDeleteValue",
+            "n": 8,
+            "bytes": 2685,
+            "ignorada": false
+          },
+          {
+            "op": "SetSecurityFile",
+            "n": 8,
+            "bytes": 2385,
+            "ignorada": false
+          },
+          {
+            "op": "Process Start",
+            "n": 1,
+            "bytes": 2155,
+            "ignorada": false
+          },
+          {
+            "op": "QueryCaseSensitiveInformation",
+            "n": 5,
+            "bytes": 1569,
+            "ignorada": false
+          },
+          {
+            "op": "RegDeleteKey",
+            "n": 4,
+            "bytes": 1247,
+            "ignorada": false
+          },
+          {
+            "op": "SetDispositionInformationFile",
+            "n": 3,
+            "bytes": 957,
+            "ignorada": false
+          },
+          {
+            "op": "Process Exit",
+            "n": 2,
+            "bytes": 879,
+            "ignorada": false
+          },
+          {
+            "op": "CreatePipe",
+            "n": 2,
+            "bytes": 800,
+            "ignorada": false
+          },
+          {
+            "op": "Process Create",
+            "n": 1,
+            "bytes": 468,
+            "ignorada": false
+          },
+          {
+            "op": "RegLoadKey",
+            "n": 1,
+            "bytes": 350,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_MDL_READ_COMPLETE",
+            "n": 1,
+            "bytes": 310,
+            "ignorada": false
+          }
+        ],
+        "porOperacaoEResultado": [
+          {
+            "chave": "CreateFile|SUCCESS",
+            "n": 21765,
+            "bytes": 10212498
+          },
+          {
+            "chave": "IRP_MJ_CLOSE|SUCCESS",
+            "n": 22214,
+            "bytes": 6400865
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION|SUCCESS",
+            "n": 19624,
+            "bytes": 6297175
+          },
+          {
+            "chave": "CreateFileMapping|FILE LOCKED WITH ONLY READERS",
+            "n": 9644,
+            "bytes": 3664750
+          },
+          {
+            "chave": "CreateFileMapping|SUCCESS",
+            "n": 9951,
+            "bytes": 3171526
+          },
+          {
+            "chave": "CreateFile|NAME NOT FOUND",
+            "n": 1493,
+            "bytes": 701141
+          },
+          {
+            "chave": "RegCreateKey|SUCCESS",
+            "n": 915,
+            "bytes": 336135
+          },
+          {
+            "chave": "WriteFile|SUCCESS",
+            "n": 1026,
+            "bytes": 327332
+          },
+          {
+            "chave": "CreateFile|PATH NOT FOUND",
+            "n": 448,
+            "bytes": 222123
+          },
+          {
+            "chave": "Process Profiling|SUCCESS",
+            "n": 557,
+            "bytes": 204298
+          },
+          {
+            "chave": "RegSetInfoKey|SUCCESS",
+            "n": 333,
+            "bytes": 127990
+          },
+          {
+            "chave": "SetEndOfFileInformationFile|SUCCESS",
+            "n": 276,
+            "bytes": 87477
+          },
+          {
+            "chave": "FileSystemControl|SUCCESS",
+            "n": 192,
+            "bytes": 62810
+          },
+          {
+            "chave": "RegSetValue|SUCCESS",
+            "n": 130,
+            "bytes": 54515
+          },
+          {
+            "chave": "SetBasicInformationFile|SUCCESS",
+            "n": 119,
+            "bytes": 52218
+          },
+          {
+            "chave": "SetAllocationInformationFile|SUCCESS",
+            "n": 132,
+            "bytes": 42787
+          },
+          {
+            "chave": "FileSystemControl|OPLOCK HANDLE CLOSED",
+            "n": 78,
+            "bytes": 25989
+          },
+          {
+            "chave": "Load Image|SUCCESS",
+            "n": 55,
+            "bytes": 18112
+          },
+          {
+            "chave": "CreateFile|NAME COLLISION",
+            "n": 31,
+            "bytes": 15580
+          },
+          {
+            "chave": "CreateFileMapping|FILE LOCKED WITH WRITERS",
+            "n": 29,
+            "bytes": 11562
+          },
+          {
+            "chave": "FASTIO_ACQUIRE_FOR_CC_FLUSH|SUCCESS",
+            "n": 31,
+            "bytes": 9717
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_CC_FLUSH|SUCCESS",
+            "n": 31,
+            "bytes": 9717
+          },
+          {
+            "chave": "FASTIO_ACQUIRE_FOR_MOD_WRITE|SUCCESS",
+            "n": 23,
+            "bytes": 7368
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_MOD_WRITE|SUCCESS",
+            "n": 23,
+            "bytes": 6911
+          },
+          {
+            "chave": "RegSetKeySecurity|SUCCESS",
+            "n": 16,
+            "bytes": 5617
+          }
+        ],
+        "porProcesso": [
+          {
+            "processo": "Procmon64.exe(6116)",
+            "indice": "824",
+            "n": 78272
+          },
+          {
+            "processo": "msiexec.exe(5664)",
+            "indice": "934",
+            "n": 5831
+          },
+          {
+            "processo": "System(4)",
+            "indice": "826",
+            "n": 1266
+          },
+          {
+            "processo": "Explorer.EXE(4372)",
+            "indice": "822",
+            "n": 829
+          },
+          {
+            "processo": "svchost.exe(2976)",
+            "indice": "883",
+            "n": 741
+          },
+          {
+            "processo": "MsMpEng.exe(2964)",
+            "indice": "882",
+            "n": 487
+          },
+          {
+            "processo": "msiexec.exe(872)",
+            "indice": "939",
+            "n": 319
+          },
+          {
+            "processo": "powershell.exe(5824)",
+            "indice": "903",
+            "n": 290
+          },
+          {
+            "processo": "wmiprvse.exe(2536)",
+            "indice": "931",
+            "n": 237
+          },
+          {
+            "processo": "svchost.exe(352)",
+            "indice": "921",
+            "n": 200
+          }
+        ]
+      },
+      "evidenciaSemFiltro": {
+        "integra": true,
+        "avisos": [],
+        "processos": 1,
+        "modulos": 38,
+        "itens": 491,
+        "itensServicoMsi": 490,
+        "mapa": 491,
+        "proprios": 1,
+        "servicoMsi": [
+          5664
+        ],
+        "mutacoesMsiForaDaArvore": 0,
+        "sha": "2959D29B96CC7C25A2D7F3B92C4303167C38FBCB97F75510485A839900188288",
+        "segundos": 1
+      },
+      "xmlComFiltro": {
+        "eventos": 89276,
+        "bytesAproximados": 32126449,
+        "eventosDeOperacoesIgnoradas": 0,
+        "camposDoEvento": [
+          "Detail",
+          "Operation",
+          "Path",
+          "PID",
+          "Process_Name",
+          "ProcessIndex",
+          "Result",
+          "Time_of_Day"
+        ],
+        "processos": 114,
+        "modulos": 4849,
+        "porOperacao": [
+          {
+            "op": "CreateFile",
+            "n": 23747,
+            "bytes": 11156493,
+            "ignorada": false
+          },
+          {
+            "op": "CreateFileMapping",
+            "n": 19624,
+            "bytes": 6847838,
+            "ignorada": false
+          },
+          {
+            "op": "IRP_MJ_CLOSE",
+            "n": 22214,
+            "bytes": 6400865,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION",
+            "n": 19624,
+            "bytes": 6297175,
+            "ignorada": false
+          },
+          {
+            "op": "RegCreateKey",
+            "n": 926,
+            "bytes": 340180,
+            "ignorada": false
+          },
+          {
+            "op": "WriteFile",
+            "n": 1043,
+            "bytes": 332745,
+            "ignorada": false
+          },
+          {
+            "op": "Process Profiling",
+            "n": 557,
+            "bytes": 204298,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetInfoKey",
+            "n": 333,
+            "bytes": 127990,
+            "ignorada": false
+          },
+          {
+            "op": "FileSystemControl",
+            "n": 303,
+            "bytes": 99731,
+            "ignorada": false
+          },
+          {
+            "op": "SetEndOfFileInformationFile",
+            "n": 276,
+            "bytes": 87477,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetValue",
+            "n": 130,
+            "bytes": 54515,
+            "ignorada": false
+          },
+          {
+            "op": "SetBasicInformationFile",
+            "n": 119,
+            "bytes": 52218,
+            "ignorada": false
+          },
+          {
+            "op": "SetAllocationInformationFile",
+            "n": 132,
+            "bytes": 42787,
+            "ignorada": false
+          },
+          {
+            "op": "Load Image",
+            "n": 55,
+            "bytes": 18112,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_CC_FLUSH",
+            "n": 31,
+            "bytes": 9717,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_CC_FLUSH",
+            "n": 31,
+            "bytes": 9717,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_ACQUIRE_FOR_MOD_WRITE",
+            "n": 23,
+            "bytes": 7368,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_RELEASE_FOR_MOD_WRITE",
+            "n": 23,
+            "bytes": 6911,
+            "ignorada": false
+          },
+          {
+            "op": "RegSetKeySecurity",
+            "n": 16,
+            "bytes": 5617,
+            "ignorada": false
+          },
+          {
+            "op": "SetStorageReservedIdInformation",
+            "n": 12,
+            "bytes": 4206,
+            "ignorada": false
+          },
+          {
+            "op": "SetPipeInformation",
+            "n": 12,
+            "bytes": 3381,
+            "ignorada": false
+          },
+          {
+            "op": "SetDispositionInformationEx",
+            "n": 9,
+            "bytes": 3303,
+            "ignorada": false
+          },
+          {
+            "op": "RegDeleteValue",
+            "n": 8,
+            "bytes": 2685,
+            "ignorada": false
+          },
+          {
+            "op": "SetSecurityFile",
+            "n": 8,
+            "bytes": 2385,
+            "ignorada": false
+          },
+          {
+            "op": "Process Start",
+            "n": 1,
+            "bytes": 2155,
+            "ignorada": false
+          },
+          {
+            "op": "QueryCaseSensitiveInformation",
+            "n": 5,
+            "bytes": 1569,
+            "ignorada": false
+          },
+          {
+            "op": "RegDeleteKey",
+            "n": 4,
+            "bytes": 1247,
+            "ignorada": false
+          },
+          {
+            "op": "SetDispositionInformationFile",
+            "n": 3,
+            "bytes": 957,
+            "ignorada": false
+          },
+          {
+            "op": "Process Exit",
+            "n": 2,
+            "bytes": 879,
+            "ignorada": false
+          },
+          {
+            "op": "CreatePipe",
+            "n": 2,
+            "bytes": 800,
+            "ignorada": false
+          },
+          {
+            "op": "Process Create",
+            "n": 1,
+            "bytes": 468,
+            "ignorada": false
+          },
+          {
+            "op": "RegLoadKey",
+            "n": 1,
+            "bytes": 350,
+            "ignorada": false
+          },
+          {
+            "op": "FASTIO_MDL_READ_COMPLETE",
+            "n": 1,
+            "bytes": 310,
+            "ignorada": false
+          }
+        ],
+        "porOperacaoEResultado": [
+          {
+            "chave": "CreateFile|SUCCESS",
+            "n": 21765,
+            "bytes": 10212498
+          },
+          {
+            "chave": "IRP_MJ_CLOSE|SUCCESS",
+            "n": 22214,
+            "bytes": 6400865
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION|SUCCESS",
+            "n": 19624,
+            "bytes": 6297175
+          },
+          {
+            "chave": "CreateFileMapping|FILE LOCKED WITH ONLY READERS",
+            "n": 9644,
+            "bytes": 3664750
+          },
+          {
+            "chave": "CreateFileMapping|SUCCESS",
+            "n": 9951,
+            "bytes": 3171526
+          },
+          {
+            "chave": "CreateFile|NAME NOT FOUND",
+            "n": 1493,
+            "bytes": 701141
+          },
+          {
+            "chave": "RegCreateKey|SUCCESS",
+            "n": 915,
+            "bytes": 336135
+          },
+          {
+            "chave": "WriteFile|SUCCESS",
+            "n": 1026,
+            "bytes": 327332
+          },
+          {
+            "chave": "CreateFile|PATH NOT FOUND",
+            "n": 448,
+            "bytes": 222123
+          },
+          {
+            "chave": "Process Profiling|SUCCESS",
+            "n": 557,
+            "bytes": 204298
+          },
+          {
+            "chave": "RegSetInfoKey|SUCCESS",
+            "n": 333,
+            "bytes": 127990
+          },
+          {
+            "chave": "SetEndOfFileInformationFile|SUCCESS",
+            "n": 276,
+            "bytes": 87477
+          },
+          {
+            "chave": "FileSystemControl|SUCCESS",
+            "n": 192,
+            "bytes": 62810
+          },
+          {
+            "chave": "RegSetValue|SUCCESS",
+            "n": 130,
+            "bytes": 54515
+          },
+          {
+            "chave": "SetBasicInformationFile|SUCCESS",
+            "n": 119,
+            "bytes": 52218
+          },
+          {
+            "chave": "SetAllocationInformationFile|SUCCESS",
+            "n": 132,
+            "bytes": 42787
+          },
+          {
+            "chave": "FileSystemControl|OPLOCK HANDLE CLOSED",
+            "n": 78,
+            "bytes": 25989
+          },
+          {
+            "chave": "Load Image|SUCCESS",
+            "n": 55,
+            "bytes": 18112
+          },
+          {
+            "chave": "CreateFile|NAME COLLISION",
+            "n": 31,
+            "bytes": 15580
+          },
+          {
+            "chave": "CreateFileMapping|FILE LOCKED WITH WRITERS",
+            "n": 29,
+            "bytes": 11562
+          },
+          {
+            "chave": "FASTIO_ACQUIRE_FOR_CC_FLUSH|SUCCESS",
+            "n": 31,
+            "bytes": 9717
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_CC_FLUSH|SUCCESS",
+            "n": 31,
+            "bytes": 9717
+          },
+          {
+            "chave": "FASTIO_ACQUIRE_FOR_MOD_WRITE|SUCCESS",
+            "n": 23,
+            "bytes": 7368
+          },
+          {
+            "chave": "FASTIO_RELEASE_FOR_MOD_WRITE|SUCCESS",
+            "n": 23,
+            "bytes": 6911
+          },
+          {
+            "chave": "RegSetKeySecurity|SUCCESS",
+            "n": 16,
+            "bytes": 5617
+          }
+        ],
+        "porProcesso": [
+          {
+            "processo": "Procmon64.exe(6116)",
+            "indice": "824",
+            "n": 78272
+          },
+          {
+            "processo": "msiexec.exe(5664)",
+            "indice": "934",
+            "n": 5831
+          },
+          {
+            "processo": "System(4)",
+            "indice": "826",
+            "n": 1266
+          },
+          {
+            "processo": "Explorer.EXE(4372)",
+            "indice": "822",
+            "n": 829
+          },
+          {
+            "processo": "svchost.exe(2976)",
+            "indice": "883",
+            "n": 741
+          },
+          {
+            "processo": "MsMpEng.exe(2964)",
+            "indice": "882",
+            "n": 487
+          },
+          {
+            "processo": "msiexec.exe(872)",
+            "indice": "939",
+            "n": 319
+          },
+          {
+            "processo": "powershell.exe(5824)",
+            "indice": "903",
+            "n": 290
+          },
+          {
+            "processo": "wmiprvse.exe(2536)",
+            "indice": "931",
+            "n": 237
+          },
+          {
+            "processo": "svchost.exe(352)",
+            "indice": "921",
+            "n": 200
+          }
+        ]
+      },
+      "evidenciaComFiltro": {
+        "integra": true,
+        "avisos": [],
+        "processos": 1,
+        "modulos": 38,
+        "itens": 491,
+        "itensServicoMsi": 490,
+        "mapa": 491,
+        "proprios": 1,
+        "servicoMsi": [
+          5664
+        ],
+        "mutacoesMsiForaDaArvore": 0,
+        "sha": "2959D29B96CC7C25A2D7F3B92C4303167C38FBCB97F75510485A839900188288",
+        "segundos": 1
+      },
+      "tabelaDeProcessosIgual": {
+        "iguais": true,
+        "soNoPrimeiro": [],
+        "soNoSegundo": []
+      },
+      "evidenciaIgual": {
+        "iguais": true,
+        "soNoPrimeiro": [],
+        "soNoSegundo": []
+      },
+      "livreDepois": 68133847040
+    }
+  }
+}
