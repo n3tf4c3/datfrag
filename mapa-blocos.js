@@ -76,15 +76,17 @@
     return blocos;
   }
 
+  // Each cell is a 7 px square on a 9 px grid; a 3 px gutter separates sibling blocks.
+  const PASSO = 9;
   const tonsPorNivel = [
-    ['#24cdb4', '#189e94', '#21b6a4', '#14847f', '#36beac', '#18968d'],
-    ['#6ba9df', '#5593cc', '#80bae5'],
-    ['#dfb267', '#c99950', '#e8bf7d'],
-    ['#ad8fd2', '#9677c0', '#bda1df'],
-    ['#95bb80', '#7ca268', '#abca94'],
-    ['#d695a1', '#c27e8f', '#e3a8b0']
+    ['#2f9e4f', '#2a8f47', '#36ab58', '#26833f', '#319a52', '#2c9349'],
+    ['#3f7fb8', '#356fa3', '#4a8cc4'],
+    ['#b8893f', '#a37734', '#c4964d'],
+    ['#8a6bb3', '#775aa0', '#9879c0'],
+    ['#6f9a5b', '#5f874c', '#7da869'],
+    ['#b0707f', '#9c6070', '#bd8190']
   ];
-  const variacoes = { cresce: '#ff9b76', diminui: '#8ae3b1', estavel: '#b5c0bd', incerto: '#cbbde1' };
+  const variacoes = { cresce: '#c9714d', diminui: '#3f9f72', estavel: '#6f7d7b', incerto: '#8a7aa8' };
   function cor(id, nivel = 0) {
     const tons = tonsPorNivel[nivel % tonsPorNivel.length];
     let indice = 0;
@@ -132,15 +134,15 @@
           if(ref){ref.cursor.hidden=true;ref.pendente.hidden=true;}
           pulsos.delete(id);continue;
         }
-        const col=Math.max(1,Math.floor((bloco.largura-2)/7));
-        const rows=Math.max(1,Math.floor((bloco.altura-2)/7));
+        const col=Math.max(1,Math.floor((bloco.largura-3)/PASSO));
+        const rows=Math.max(1,Math.floor((bloco.altura-3)/PASSO));
         const count=col*rows;
         const cell=Math.min(count-1,Math.floor(count*(pulso.de+(1-pulso.de)*fracao)));
         ref.cursor.hidden=false;
-        const x=7*(cell%col),y=7*Math.floor(cell/col);
-        ref.cursor.style.transform='translate('+(1+x)+'px,'+(1+y)+'px)';
+        const x=3+PASSO*(cell%col),y=3+PASSO*Math.floor(cell/col);
+        ref.cursor.style.transform='translate('+x+'px,'+y+'px)';
         ref.pendente.hidden=false;
-        ref.pendente.style.clipPath='polygon('+x+'px '+y+'px,100% '+y+'px,100% 100%,0 100%,0 '+(y+7)+'px,'+x+'px '+(y+7)+'px)';
+        ref.pendente.style.clipPath='polygon('+x+'px '+y+'px,100% '+y+'px,100% 100%,0 100%,0 '+(y+PASSO)+'px,'+x+'px '+(y+PASSO)+'px)';
       }
       if(pulsos.size)quadroCelulas=win.requestAnimationFrame(animarCelulas);
     }

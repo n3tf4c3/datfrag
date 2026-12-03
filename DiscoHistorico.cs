@@ -263,6 +263,21 @@ namespace Estrato {
                 sinal.Set();
             }
         }
+        // Stops the reading in progress and any manual request. With daily photos active,
+        // the next attempt waits until the next local day instead of restarting at once.
+        public void Interromper(string id){
+            lock(controle){
+                Vol v=Volume(id,false);
+                lock(sync){
+                    pedidos.Remove(id);
+                    if(atual!=null && atual.V.Id==id)atual.Cancelado=true;
+                    Vol escolha;
+                    if(cadastro.TryGetValue(id,out escolha) && escolha.Ativo)
+                        novatentativa[id]=DateTime.Today.AddDays(1).ToUniversalTime();
+                }
+                sinal.Set();
+            }
+        }
         void Executar(){
             while(!fim){
                 try{

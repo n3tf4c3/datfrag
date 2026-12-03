@@ -34,7 +34,7 @@
             <section class="panel hist-fonte" aria-label="Coleta do disco">
               <label class="hist-campo">Disco inteiro<select id="hist-volume"></select></label>
               <div class="hist-volume-info"><strong id="hist-capacidade"></strong><small id="hist-agenda"></small></div>
-              <div class="hist-acoes"><button class="scan-primary" id="hist-monitorar"></button><button class="plain-btn" id="hist-capturar">Fotografar agora</button></div>
+              <div class="hist-acoes"><button class="scan-primary" id="hist-monitorar"></button><button class="plain-btn" id="hist-capturar">Fotografar agora</button><button class="plain-btn" id="hist-interromper" hidden>Interromper leitura</button></div>
               <p class="hist-andamento" id="hist-andamento" role="status" hidden></p>
             </section>
             <section class="panel hist-mapa-painel" id="hist-leitura" hidden><div class="panel-head"><div><h2>Varredura em andamento</h2><p>Área proporcional aos bytes já medidos em cada pasta</p></div></div><div id="hist-mapa-vivo" aria-label="Mapa de blocos durante a leitura"></div></section>
@@ -50,7 +50,7 @@
                 <section class="panel hist-mapa-painel">
                   <div class="panel-head"><div><h2>Mapa de pastas</h2><p id="hist-caminho"></p></div><div class="seg small" aria-label="Área dos blocos"><button id="hist-tamanho" aria-pressed="true">Tamanho</button><button id="hist-variacao" aria-pressed="false">Variação</button></div></div>
                   <div id="hist-mapa" aria-label="Mapa de ocupação das pastas"></div>
-                  <div class="hist-rodape"><span class="legend" id="hist-legenda"><span><u class="dot up"></u>Cresceu</span><span><u class="dot down"></u>Diminuiu</span><span><u class="dot flat"></u>Estável</span></span><button class="plain-btn" id="hist-subir">Pasta acima</button></div>
+                  <div class="hist-rodape"><span class="legend" id="hist-legenda"><span><u class="dot up"></u>Cresceu</span><span><u class="dot down"></u>Diminuiu</span><span><u class="dot flat"></u>Estável</span></span><span><button class="plain-btn" id="hist-ampliar" hidden>Ampliar</button> <button class="plain-btn" id="hist-subir">Pasta acima</button></span></div>
                 </section>
                 <section class="panel hist-detalhe" id="hist-detalhe" aria-label="Histórico da pasta selecionada" hidden>
                   <button class="detail-close plain-btn" id="hist-fechar" aria-label="Fechar detalhes da pasta">Fechar <i data-i="x"></i></button>

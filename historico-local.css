@@ -64,4 +64,63 @@
   .hist-detalhe>.hist-serie,.hist-detalhe>#hist-picos { grid-column:2;grid-row:3/8 }
   .hist-detalhe>#hist-abrir { justify-self:start }
 }
+/* Meus discos compacto: o título vai só para leitores de tela e o mapa ocupa a altura que sobra da janela. */
+#historico-view>.page-head { position:absolute; width:1px; height:1px; margin:0; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.shell:has(#historico-view:not([hidden])) { display:grid; grid-template:auto minmax(0,1fr) / minmax(0,1fr); height:100dvh; min-height:0 }
+.workspace:has(#historico-view:not([hidden])) { display:flex; flex-direction:column; min-height:0 }
+.workspace:has(#historico-view:not([hidden])) main { flex:1; min-height:0; margin:0; overflow:auto; padding:8px clamp(6px,1vw,16px) 12px }
+#historico-view:not([hidden]) { display:flex; flex-direction:column; min-height:100% }
+#hist-dados:not([hidden]) { flex:1; display:flex; flex-direction:column; min-height:0 }
+#historico-view .hist-fonte { padding:7px 12px; margin-bottom:8px; gap:6px 12px }
+#historico-view .hist-fonte .hist-campo { display:flex; align-items:center; gap:8px; min-width:0 }
+#historico-view .hist-fonte select { min-height:30px; padding:4px 8px }
+#historico-view .hist-volume-info { display:flex; align-items:baseline; gap:4px 10px; flex-wrap:wrap }
+#historico-view .hist-acoes button { min-height:30px; padding:5px 12px; font-size:12px }
+#historico-view .hist-volume-info { flex:none }
+#historico-view .hist-andamento { flex:1 1 0; min-width:0; border-top:0; padding:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+#historico-view .hist-acoes { order:1; margin-left:auto }
+#hist-leitura>.panel-head { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%) }
+#historico-view #hist-sem-foto { background:none; border:0; border-radius:0; padding:0 4px; margin:0; font-size:12px; color:var(--sub) }
+#historico-view .hist-nota,#historico-view .hist-aviso { padding:8px 12px; margin-bottom:8px }
+#historico-view .panel-head { padding:7px 12px }
+#historico-view .panel-head>div { display:flex; align-items:baseline; gap:4px 12px; flex-wrap:wrap; min-width:0 }
+#historico-view .panel-head h2 { font-size:15px; line-height:1.25 }
+#historico-view .panel-head p { margin:0 }
+#hist-leitura:not([hidden]) { flex:1; display:flex; flex-direction:column; min-height:260px; padding:6px 0; margin-bottom:4px }
+#hist-mapa-vivo { flex:1; height:auto; min-height:200px; margin:0 6px }
+#historico-view .hist-controles { margin-bottom:8px }
+#hist-mapa { margin:0 6px; height:max(300px,calc(100dvh - 215px)) }
+#historico-view .hist-rodape { padding:6px 12px }
+#historico-view .hist-tabela { margin-top:8px }
+/* Uma linha só no alto: menu em ícones (o nome aparece ao passar o mouse), sem a trilha, e os controles do disco na mesma faixa. */
+.workspace:has(#historico-view:not([hidden]))>.topbar { display:none }
+.shell:has(#historico-view:not([hidden])) .app-menu.side { min-height:40px; height:40px; padding:0 8px; gap:8px }
+.shell:has(#historico-view:not([hidden])) .app-menu .brand span,
+.shell:has(#historico-view:not([hidden])) .app-menu .nav-btn span { display:none }
+.shell:has(#historico-view:not([hidden])) .app-menu .brand img { width:24px; height:24px }
+.shell:has(#historico-view:not([hidden])) .app-menu .side-body { flex:none; gap:4px }
+.shell:has(#historico-view:not([hidden])) .app-menu .nav + .nav { margin-left:0; padding-left:4px }
+.shell:has(#historico-view:not([hidden])) .app-menu .nav-btn { padding:6px 7px; min-width:0 }
+@media(min-width:1000px) {
+  .shell:has(#historico-view:not([hidden])) .app-menu.side { width:max-content }
+  .shell:has(#historico-view:not([hidden])) { background:linear-gradient(#101820 0 40px,transparent 40px) }
+  #historico-view .hist-fonte { position:fixed; z-index:5; top:0; right:0; left:var(--menu-fim,300px); height:40px; margin:0; padding:0 10px;
+    flex-wrap:nowrap; border:0; border-radius:0; background:#101820; color:#e7eef0 }
+  #historico-view .hist-fonte .hist-campo { color:#9fb2ba; font-weight:500; flex:none; white-space:nowrap }
+  #historico-view .hist-fonte>*:not(.hist-andamento) { flex:none }
+  #historico-view .hist-volume-info { flex-wrap:nowrap; white-space:nowrap }
+  #historico-view .hist-fonte select { min-height:28px; background:#1b2a33; color:#fff; border-color:#405058 }
+  #historico-view .hist-volume-info strong { color:#fff; font-size:13px }
+  #historico-view .hist-volume-info small,#historico-view .hist-andamento { color:#9fb2ba }
+  #historico-view .hist-acoes { flex:none; gap:6px }
+  #historico-view .hist-acoes button { min-height:28px; padding:4px 10px; border-radius:6px }
+  #historico-view .hist-acoes .plain-btn { background:transparent; color:#e7eef0; border:1px solid #405058 }
+  #historico-view .hist-acoes .scan-primary { background:#16897a; color:#fff; border:1px solid #16897a }
+  #historico-view .hist-acoes button:disabled { opacity:.45 }
+}
+@media(min-width:1000px) and (max-width:1399px) {
+  #historico-view .hist-fonte .hist-campo { font-size:0; gap:0 }
+  #historico-view .hist-fonte .hist-campo select { font-size:12px }
+  #historico-view .hist-volume-info small { display:none }
+}
 @media(max-width:560px) { .hist-fonte,.hist-detalhe { padding:13px } .hist-tabela td:last-child { display:table-cell } .hist-tabela th,.hist-tabela td { padding:6px; font-size:11px } .hist-acoes,.hist-fonte { gap:8px } #hist-mapa { margin:0 10px } .hist-controles { align-items:start } }
