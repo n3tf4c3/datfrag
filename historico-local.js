@@ -53,13 +53,86 @@
   const comparing = () => first !== last;
   const liveMap = window.EstratoMapaBlocos.criar(h('mapa-vivo'), {formatarBytes:bytes});
   let measured = new Map();
-  function openBlock(item) {
-    if (item.entry.tipo === 'pasta') browse(item.entry.id);
-    else selectItem(item.entry, true);
+  // A folder clicked on the map opens inside its own block, one nested map per level,
+  // as in Escanear pasta. levels[0] is the folder at the top of the map; the last
+  // level is the current folder shown in the table and the details.
+  const levels = [];
+  function mapOptions(index) {
+    const open = item => openFrom(index, item);
+    return {formatarBytes:bytes, pastasExpansiveis:true, aoSelecionar:open, aoAbrir:open, aoSubir:subir};
   }
-  const map = window.EstratoMapaBlocos.criar(h('mapa'), {
-    formatarBytes:bytes, aoSelecionar:openBlock, aoAbrir:openBlock, aoSubir:subir
-  });
+  const map = window.EstratoMapaBlocos.criar(h('mapa'), mapOptions(0));
+  function trimLevels(count) {
+    while (levels.length > count) {
+      const level = levels.pop();
+      if (level.overlay) { level.map.destruir(); level.overlay.remove(); }
+    }
+  }
+  function addLevel(id, name) {
+    const index = levels.length, parent = levels[index - 1];
+    if (!parent) { const level = {id:String(id), nome:name, map, host:h('mapa'), overlay:null, data:null, offset:0}; levels.push(level); return level; }
+    const overlay = node('div', null, 'scan-ramo hist-ramo'), host = node('div', null, 'scan-ramo-mapa');
+    overlay.id = 'hist-ramo-' + index;
+    overlay.setAttribute('role', 'group');
+    overlay.setAttribute('aria-label', 'Conteúdo de ' + (name || 'pasta'));
+    overlay.hidden = true;
+    overlay.append(host);
+    parent.host.append(overlay);
+    const level = {id:String(id), nome:name, map:window.EstratoMapaBlocos.criar(host, mapOptions(index)), host, overlay, data:null, offset:0};
+    levels.push(level);
+    return level;
+  }
+  function mapItems(data) {
+    return (data.itens || []).map(i=>({id:i.id,nome:i.nome,bytes:i.depois,delta:i.delta,kind:i.tipo==='pasta'?'folder':'group',entry:i}));
+  }
+  function drawLevel(index) {
+    const level = levels[index], child = levels[index + 1];
+    if (!level?.data) return;
+    const data = level.data;
+    level.map.atualizar(mapItems(data), {
+      modo:mode, comparacao:comparing(), nivel:index, selecionado:child ? child.id : null,
+      pesoTotal:mode==='tamanho' ? data.pesoTotalTamanho ?? data.fimBytes : data.pesoTotalVariacao,
+      submapa:child ? {id:child.id, camada:child.overlay} : null
+    });
+  }
+  function openFrom(index, item) {
+    const entry = item.entry;
+    if (entry.tipo === 'pasta') {
+      if (String(levels[index + 1]?.id) === String(entry.id)) collapseTo(index);
+      else void openChild(index, entry);
+      return;
+    }
+    if (index < levels.length - 1) collapseTo(index);
+    selectItem(entry, true);
+  }
+  function collapseTo(index) {
+    if (!levels[index]?.data) return;
+    ++mapRequest; ++detailRequest;
+    trimLevels(index + 1);
+    const level = levels[index];
+    folder = level.id; offset = level.offset; comparison = level.data; inspectorOpen = true;
+    clearSearch(); drawLevel(index); drawPanel(level.data); showFolder(level.data);
+  }
+  async function openChild(index, entry) {
+    if (!levels[index]?.data) return;
+    trimLevels(index + 1);
+    const request = ++mapRequest; ++detailRequest;
+    folder = String(entry.id); offset = 0; inspectorOpen = true;
+    clearSearch();
+    const level = addLevel(entry.id, entry.nome);
+    try {
+      level.data = await api('discos/comparar', {volume:volumeId, antes:first, depois:last, pasta:folder, offset:0, limite:pageSize, ordem:mode});
+      if (view.hidden || request !== mapRequest) return;
+      comparison = level.data;
+      drawLevel(index); drawLevel(index + 1); drawPanel(level.data); showFolder(level.data);
+    } catch (e) {
+      if (view.hidden || request !== mapRequest) return;
+      trimLevels(index + 1);
+      folder = levels[index].id; offset = levels[index].offset; comparison = levels[index].data;
+      drawLevel(index); drawPanel(comparison);
+      note(h('erro'), e.message);
+    }
+  }
   async function api(route, query, body) {
     if (!credential || !panelLocal) throw Error('Reabra o painel pelo ícone do DatFrag na bandeja.');
     const path = '/api/' + route + (query ? '?' + new URLSearchParams(query) : '');
@@ -93,6 +166,7 @@
     selected = null;
     watch = null;
     peakLoading = false;
+    trimLevels(0);
     map.atualizar([]);
     h('linhas').replaceChildren();
     h('serie').replaceChildren();
@@ -139,6 +213,8 @@
       number.format(activeCapture.arquivos) + ' arquivos · ' + number.format(activeCapture.pastas) + ' pastas' : '';
     note(h('andamento'), progress || v?.erro || '');
     h('leitura').hidden = !busy;
+    h('interromper').hidden = !busy;
+    h('interromper').disabled = pendingWrite;
     if (busy) {
       const items = (activeCapture.itens || []).map(i=>({id:i.id, nome:i.nome, bytes:i.bytes, kind:'folder', active:i.bytes > (measured.get(i.id) || 0)}));
       liveMap.atualizar(items,{modo:'tamanho',emLeitura:true,pesoTotal:activeCapture.bytes});
@@ -198,36 +274,54 @@
   }
   function browse(id) {
     if (!id) return;
+    trimLevels(0);
     folder = String(id); offset = 0; inspectorOpen=true;
     clearSearch(); void loadMap();
   }
+  function showFolder(data) {
+    if(inspectorOpen)selectItem({id:data.pasta, nome:data.nome, caminho:data.caminho, tipo:'pasta',
+      antes:data.inicioBytes, depois:data.fimBytes, parcialAntes:data.parcialAntes, parcialDepois:data.parcialDepois,
+      delta:!data.parcialAntes && !data.parcialDepois && Number.isFinite(data.fimBytes) && Number.isFinite(data.inicioBytes) ?
+        data.fimBytes - data.inicioBytes : null}, false);
+  }
+  // Reloads every open level, so the nesting survives a change of dates or of mode.
+  // A level that no longer exists in the chosen photos closes along with those below it.
   async function loadMap() {
+    const chain = levels.length ? levels.map(l=>({id:l.id, nome:l.nome, offset:l.offset})) : [{id:folder}];
+    chain.at(-1).offset = offset;
     clearMap();
     if (!volumeId || !first || !last) return;
     const request = mapRequest;
     h('caminho').textContent = 'Carregando fotografia…';
-    try {
-      const data = await api('discos/comparar', {volume:volumeId, antes:first, depois:last, pasta:folder, offset, limite:pageSize, ordem:mode});
-      if (view.hidden || request !== mapRequest) return;
-      comparison = data;
-      drawMap(data);
-      if(inspectorOpen)selectItem({id:data.pasta, nome:data.nome, caminho:data.caminho, tipo:'pasta',
-        antes:data.inicioBytes, depois:data.fimBytes, parcialAntes:data.parcialAntes, parcialDepois:data.parcialDepois,
-        delta:!data.parcialAntes && !data.parcialDepois && Number.isFinite(data.fimBytes) && Number.isFinite(data.inicioBytes) ?
-          data.fimBytes - data.inicioBytes : null}, false);
-    } catch (e) {
-      if (request !== mapRequest || view.hidden) return;
-      h('caminho').textContent = '';
-      note(h('erro'), e.message);
-      if (folder !== root) { h('subir').disabled = false; h('subir').textContent = 'Voltar à raiz'; }
+    const results = await Promise.allSettled(chain.map(c=>api('discos/comparar',
+      {volume:volumeId, antes:first, depois:last, pasta:c.id, offset:c.offset || 0, limite:pageSize, ordem:mode})));
+    if (view.hidden || request !== mapRequest) return;
+    for (const [i, result] of results.entries()) {
+      if (result.status !== 'fulfilled') {
+        if (i === 0) {
+          h('caminho').textContent = '';
+          note(h('erro'), result.reason?.message || String(result.reason));
+          if (folder !== root) { h('subir').disabled = false; h('subir').textContent = 'Voltar à raiz'; }
+          return;
+        }
+        break;
+      }
+      const level = addLevel(chain[i].id, chain[i].nome);
+      level.data = result.value; level.offset = chain[i].offset || 0;
     }
+    const current = levels.at(-1);
+    folder = current.id; offset = current.offset; comparison = current.data;
+    levels.forEach((_, i)=>drawLevel(i));
+    drawPanel(comparison);
+    showFolder(comparison);
   }
-  function drawMap(data) {
+  function drawPanel(data) {
     const items = data.itens || [];
     const partial = comparing() && (data.parcialAntes || data.parcialDepois || items.some(i=>!Number.isFinite(i.delta)));
     h('caminho').textContent = data.caminho;
     h('subir').textContent = 'Pasta acima';
-    h('subir').disabled = !data.pai;
+    h('subir').disabled = !data.pai && levels.length < 2;
+    h('ampliar').hidden = levels.length < 2;
     h('tamanho').setAttribute('aria-pressed', String(mode === 'tamanho'));
     h('variacao').setAttribute('aria-pressed', String(mode === 'variacao'));
     h('legenda').hidden = !comparing();
@@ -238,8 +332,6 @@
     if (data.total > items.length) notes.push('O mapa mostra os itens desta página.');
     note(h('cobertura'), notes.join(' '));
     h('contagem').textContent = number.format(data.total) + (data.total === 1 ? ' item' : ' itens');
-    map.atualizar(items.map(i=>({id:i.id,nome:i.nome,bytes:i.depois,delta:i.delta,kind:i.tipo==='pasta'?'folder':'group',entry:i})),
-      {modo:mode, comparacao:comparing(), selecionado:null, pesoTotal:mode==='tamanho' ? data.pesoTotalTamanho ?? data.fimBytes : data.pesoTotalVariacao});
     h('linhas').replaceChildren(...items.map(item=>{
       const row = node('tr');
       const cell = node('td'), button = node('button', item.nome);
@@ -273,7 +365,7 @@
     h('abrir').hidden = item.tipo !== 'pasta' || String(item.id) === String(folder);
     h('tab-picos').disabled = item.tipo !== 'pasta' || String(item.id) === root;
     if (h('tab-picos').disabled) tab = 'fotos';
-    map.selecionar(item.id);
+    (levels.at(-1)?.map || map).selecionar(item.id);
     for (const row of h('linhas').rows) row.classList.toggle('chosen', row.dataset.id === String(item.id));
     void showTab(tab);
     if (scroll) h('detalhe').scrollIntoView({block:'nearest'});
@@ -422,7 +514,7 @@
     if (pendingWrite) return;
     const scope=version;
     pendingWrite=true;
-    for(const id of ['capturar','monitorar','watch','volume'])h(id).disabled=true;
+    for(const id of ['capturar','interromper','monitorar','watch','volume'])h(id).disabled=true;
     note(h('erro'),'');
     try {
       await api(route,null,body);
@@ -455,21 +547,28 @@
     el('nav-historico').classList.remove('active'); el('nav-historico').removeAttribute('aria-current');
     el('crumb-volume').textContent=previousCrumb;
   });
+  // The disk controls share the top line with the menu and start where it ends.
+  const appMenu = document.querySelector('.app-menu');
+  const menuEnd = ()=>document.documentElement.style.setProperty('--menu-fim', Math.ceil(appMenu.getBoundingClientRect().right) + 'px');
+  if (appMenu && window.ResizeObserver) new ResizeObserver(menuEnd).observe(appMenu);
   h('volume').onchange = ()=>void chooseVolume(h('volume').value);
   h('monitorar').onclick = ()=>void mutate('discos/monitorar',{volume:volumeId,ativo:!volume().monitorado});
   h('capturar').onclick = ()=>void mutate('discos/capturar',{volume:volumeId},()=>inventory(true));
+  h('interromper').onclick = ()=>void mutate('discos/interromper',{volume:volumeId},()=>inventory(true));
   h('antes').onchange=()=>setDates(h('antes').value,last);
   h('depois').onchange=()=>setDates(first,h('depois').value);
   h('tamanho').onclick=()=>{if(mode!=='tamanho'){mode='tamanho';offset=0;void loadMap();}};
   h('variacao').onclick=()=>{if(mode!=='variacao'){mode='variacao';offset=0;void loadMap();}};
   function subir() {
+    if (levels.length > 1) { collapseTo(levels.length - 2); return; }
     if (!h('subir').disabled) browse(comparison?.pai || root);
   }
   h('subir').onclick=subir;
-  h('abrir').onclick=()=>{if(selected?.tipo==='pasta')browse(selected.id);};
+  h('abrir').onclick=()=>{if(selected?.tipo!=='pasta')return; if(levels.length)void openChild(levels.length-1,selected); else browse(selected.id);};
+  h('ampliar').onclick=()=>browse(folder);
   h('fechar').onclick=()=>{
     ++detailRequest; inspectorOpen=false; selected=null; watch=null; peakLoading=false;
-    h('detalhe').hidden=true; map.selecionar(null);
+    h('detalhe').hidden=true; (levels.at(-1)?.map || map).selecionar(null);
     for(const row of h('linhas').rows)row.classList.remove('chosen');
     (h('mapa').querySelector('button[tabindex="0"]') || h('tamanho')).focus({preventScroll:true});
   };
