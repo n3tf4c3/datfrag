@@ -53,12 +53,18 @@ function Get-EstratoErrorDetail([Exception]$Exception) {
 }
 
 function Get-EstratoBackupDirectory([string]$Requested,[switch]$Leitura) {
-    $standard=[IO.Path]::Combine($env:USERPROFILE,'OneDrive','Projetos','DatFrag','backups')
+    # Backups no Google Drive para computador desde 12/2026 (antes, no OneDrive).
+    $standard=[IO.Path]::Combine('G:\Meu Drive','Projetos','DatFrag','backups')
     if(-not $Requested){return $standard}
     $path=[IO.Path]::GetFullPath($Requested).TrimEnd('\')
     if($path -eq $standard){return $standard}
-    if($Leitura -and $path -eq [IO.Path]::Combine($env:USERPROFILE,'OneDrive','Projetos','PulsoDisco','backups')){return $path}
-    # O laboratório não tem OneDrive. O override só aceita áreas descartáveis explicitamente nomeadas.
+    # Leitura de cópias antigas: a pasta do PulsoDisco e os destinos do OneDrive.
+    $antigos=@(
+        [IO.Path]::Combine('G:\Meu Drive','Projetos','PulsoDisco','backups'),
+        [IO.Path]::Combine($env:USERPROFILE,'OneDrive','Projetos','DatFrag','backups'),
+        [IO.Path]::Combine($env:USERPROFILE,'OneDrive','Projetos','PulsoDisco','backups'))
+    if($Leitura -and $antigos -contains $path){return $path}
+    # O laboratório não tem Google Drive. O override só aceita áreas descartáveis explicitamente nomeadas.
     $tempBase=[IO.Path]::GetTempPath().TrimEnd('\')+'\'
     if (-not $path.StartsWith($tempBase,[StringComparison]::OrdinalIgnoreCase) -or
         $path.Substring($tempBase.Length) -notmatch '^estrato-(?:qa|lab|teste)-[a-z0-9-]+(?:\\[a-z0-9_.-]+)*$') {
