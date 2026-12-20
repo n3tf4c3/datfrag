@@ -139,6 +139,14 @@ namespace Estrato.TesteDisco {
     $voltou = $servico.Buscar('teste','2037-02-23','removida',1).itens[0]
     Conferir ($voltou.id -eq $removida.id -and (($servico.Serie('teste',$voltou.id).pontos.bytes -join ',') -eq '17,0,51')) 'Pasta recriada no mesmo caminho conserva o ID e o dia em que esteve ausente'
     Conferir ([Estrato.TesteDisco.Relogio]::Intervalos($deposito,$idSrc) -eq 1 -and [Estrato.TesteDisco.Relogio]::Intervalos($deposito,$idTarget) -eq 3) 'SQLite conserva uma única medida para pasta estável ao longo das três fotografias'
+    $servico.Interromper('teste')
+    [Estrato.TesteDisco.Relogio]::Dia = 24
+    Start-Sleep -Seconds 2
+    Conferir ('2037-02-24' -notin $servico.Estado().volumes[0].datas) 'Interromper adia a fotografia diária para o dia seguinte'
+    $servico.Capturar('teste')
+    EsperarData '2037-02-24'
+    Conferir ($servico.Estado().volumes[0].monitorado) 'Fotografar agora retoma depois de interromper sem desligar a coleta diária'
+    ErroEsperado 400 { $servico.Interromper('..\fora') }
     $servico.Monitorar('teste',$false)
     $servico.Dispose()
     $servico = $null
@@ -146,7 +154,7 @@ namespace Estrato.TesteDisco {
     [IO.Directory]::Move($volume,(Join-Path $area 'desconectado'))
     $servico = [Estrato.DiscoHistorico]::new($deposito,$volume,[Estrato.TesteDisco.Relogio]::Data(23))
     $offline = $servico.Estado().volumes[0]
-    Conferir (!$offline.disponivel -and !$offline.monitorado -and $servico.Serie('teste',$idTarget).pontos.Count -eq 3) 'Volume desconectado conserva histórico e seleção desativada ao reiniciar'
+    Conferir (!$offline.disponivel -and !$offline.monitorado -and $servico.Serie('teste',$idTarget).pontos.Count -eq 4) 'Volume desconectado conserva histórico e seleção desativada ao reiniciar'
     ErroEsperado 409 { $servico.Localizar('teste',$idTarget) }
 } finally {
     if ($null -ne $servico) { $servico.Dispose() }

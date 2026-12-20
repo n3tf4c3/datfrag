@@ -39,6 +39,7 @@ namespace Estrato {
             if(!dados.TryGetValue("volume",out valor) || String.IsNullOrWhiteSpace(volume=valor as string))
                 throw new ErroApi(400,"Escolha um volume.");
             if(rota=="/api/discos/capturar" && dados.Count==1){Fotos.Capturar(volume);return new {ok=true};}
+            if(rota=="/api/discos/interromper" && dados.Count==1){Fotos.Interromper(volume);return new {ok=true};}
             if(!dados.TryGetValue("ativo",out valor) || !(valor is bool))throw new ErroApi(400,"Informe se o acompanhamento deve ficar ativo.");
             bool ativo=(bool)valor;
             if(rota=="/api/discos/monitorar" && dados.Count==2){Fotos.Monitorar(volume,ativo);return new {ok=true};}

@@ -4,7 +4,7 @@
 
 Abra **Iniciar DatFrag.cmd**. Em **Meus discos**, escolha o volume e clique em **Ativar fotografias diárias**. A bandeja faz a primeira leitura e guarda uma fotografia por dia enquanto o Windows estiver em uso e o volume estiver disponível. Você pode fechar a aba. Para retomar automaticamente no próximo login, marque **Iniciar com o Windows** no menu do ícone. Ao voltar depois de um dia inteiro desligado, a coleta recomeça na data atual.
 
-Selecione as datas inicial e final para comparar. **Tamanho** distribui os blocos pelos bytes na data final. **Variação** usa o valor absoluto do crescimento ou da redução. Clique numa pasta para entrar nela e consultar seus detalhes. O botão **Subir** volta à pasta anterior. A busca por nome localiza as pastas `target` e mostra o caminho de cada projeto.
+Selecione as datas inicial e final para comparar. **Tamanho** distribui os blocos pelos bytes na data final. **Variação** usa o valor absoluto do crescimento ou da redução. Clique numa pasta para abri-la dentro do próprio bloco e consultar seus detalhes; clicar de novo fecha. **Ampliar** faz a pasta aberta ocupar o mapa inteiro, e **Pasta acima** volta um nível. A busca por nome localiza as pastas `target` e mostra o caminho de cada projeto.
 
 Para registrar o que acontece entre as fotografias, escolha a pasta `target`, abra **Picos de build** e clique em **Monitorar picos nesta pasta** antes de compilar. O histórico mostra os tamanhos observados e o horário do maior valor. Um build muito rápido pode criar e remover um arquivo entre medições. Períodos com o aplicativo fechado ou a pasta indisponível podem ter lacunas.
 
