@@ -53,12 +53,29 @@ function Get-EstratoErrorDetail([Exception]$Exception) {
 }
 
 function Get-EstratoBackupDirectory([string]$Requested,[switch]$Leitura) {
-    $standard=[IO.Path]::Combine($env:USERPROFILE,'OneDrive','Projetos','DatFrag','backups')
+    # Destino configurável via DATFRAG_BACKUP_DIR; padrão local em %LOCALAPPDATA%\DatFrag\backups.
+    $envBackup = if ($env:DATFRAG_BACKUP_DIR) { $env:DATFRAG_BACKUP_DIR.Trim() } else { '' }
+    if ($envBackup) {
+        if (-not [IO.Path]::IsPathRooted($envBackup)) { throw 'DATFRAG_BACKUP_DIR deve ser um caminho absoluto.' }
+        $standard = [IO.Path]::GetFullPath($envBackup).TrimEnd('\')
+    } else {
+        $standard = [IO.Path]::Combine($env:LOCALAPPDATA,'DatFrag','backups')
+    }
     if(-not $Requested){return $standard}
     $path=[IO.Path]::GetFullPath($Requested).TrimEnd('\')
     if($path -eq $standard){return $standard}
-    if($Leitura -and $path -eq [IO.Path]::Combine($env:USERPROFILE,'OneDrive','Projetos','PulsoDisco','backups')){return $path}
-    # O laboratório não tem OneDrive. O override só aceita áreas descartáveis explicitamente nomeadas.
+    # Leitura opcional de cópias antigas configuradas em DATFRAG_LEGACY_BACKUP_DIRS (separadas por ';').
+    $antigos=@()
+    if($env:DATFRAG_LEGACY_BACKUP_DIRS){
+        foreach($item in ($env:DATFRAG_LEGACY_BACKUP_DIRS -split ';')){
+            $trimmed=$item.Trim()
+            if($trimmed -and [IO.Path]::IsPathRooted($trimmed)){
+                $antigos+=[IO.Path]::GetFullPath($trimmed).TrimEnd('\')
+            }
+        }
+    }
+    if($Leitura -and $antigos -contains $path){return $path}
+    # O override só aceita áreas descartáveis explicitamente nomeadas em TEMP.
     $tempBase=[IO.Path]::GetTempPath().TrimEnd('\')+'\'
     if (-not $path.StartsWith($tempBase,[StringComparison]::OrdinalIgnoreCase) -or
         $path.Substring($tempBase.Length) -notmatch '^estrato-(?:qa|lab|teste)-[a-z0-9-]+(?:\\[a-z0-9_.-]+)*$') {
