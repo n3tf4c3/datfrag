@@ -10,6 +10,8 @@ if(Test-Path -LiteralPath $area){throw 'A área de teste já existe.'}
 [void][IO.Directory]::CreateDirectory($area)
 $tempAnterior=$env:TEMP
 $tmpAnterior=$env:TMP
+$backupEnvAnterior=$env:DATFRAG_BACKUP_DIR
+$legacyEnvAnterior=$env:DATFRAG_LEGACY_BACKUP_DIRS
 try{
     $env:TEMP=$area
     $env:TMP=$area
@@ -84,10 +86,26 @@ try{
     try{$null=Ler;throw 'Cópia age ignorada após remoção do histórico.'}catch{if($_.Exception.Message -ne 'O teste alcançou a etapa de decifragem age.'){throw}}
     [IO.File]::WriteAllText($arquivo,'outro conteúdo')
     try{$null=Ler;throw 'A cópia adulterada chegou à decifragem.'}catch{if($_.Exception.Message -notmatch 'integridade da sessão'){throw}}
+
+    $env:DATFRAG_BACKUP_DIR=$null
+    $env:DATFRAG_LEGACY_BACKUP_DIRS=$null
+    Conferir ((Get-EstratoBackupDirectory) -eq [IO.Path]::Combine($env:LOCALAPPDATA,'DatFrag','backups')) 'Padrão de backup inesperado sem DATFRAG_BACKUP_DIR.'
+    $customDir=Join-Path $area 'custom-backup'
+    $legacyDir=Join-Path $area 'legacy-backup'
+    $env:DATFRAG_BACKUP_DIR=$customDir
+    $env:DATFRAG_LEGACY_BACKUP_DIRS=$legacyDir
+    Conferir ((Get-EstratoBackupDirectory) -eq $customDir) 'DATFRAG_BACKUP_DIR não foi aplicado.'
+    Conferir ((Get-EstratoBackupDirectory $legacyDir -Leitura) -eq $legacyDir) 'DATFRAG_LEGACY_BACKUP_DIRS não foi aceito em leitura.'
+    $recusouEscrita=$false
+    try{$null=Get-EstratoBackupDirectory $legacyDir}catch{$recusouEscrita=$true}
+    Conferir $recusouEscrita 'Escrita em diretório legado deveria ser recusada.'
+
     'PASS: DPAPI, entropia administrativa, reabertura multibloco, publicação interrompida, integridade e seleção de backup.'
 }finally{
     $env:TEMP=$tempAnterior
     $env:TMP=$tmpAnterior
+    $env:DATFRAG_BACKUP_DIR=$backupEnvAnterior
+    $env:DATFRAG_LEGACY_BACKUP_DIRS=$legacyEnvAnterior
     $real=(Resolve-Path -LiteralPath $area).ProviderPath
     if([IO.Path]::GetDirectoryName($real) -ne $raiz -or [IO.Path]::GetFileName($real) -ne $nome){throw 'Área de teste fora da raiz esperada.'}
     Remove-Item -LiteralPath $real -Recurse -Force
