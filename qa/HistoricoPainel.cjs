@@ -112,6 +112,9 @@ async function main(){
     await js("document.querySelector('#hist-mapa button[data-mb-id=\"2\"]').click()");
     await wait(isText('hist-nome','Repo'),'abrir Repo no mapa');
     await js("document.querySelector('#hist-mapa button[data-mb-id=\"3\"]').click()");
+    await wait(isText('hist-nome','target'),'abrir target dentro do bloco de Repo');
+    assert.equal(await js("document.querySelector('#hist-ramo-1:not([hidden]) button[data-mb-id=\"3\"]')?.getAttribute('aria-label').startsWith('target')"),true,'target aberto dentro do bloco de Repo');
+    assert.equal(await js("document.querySelector('#hist-mapa button[data-mb-id=\"2\"]').getAttribute('aria-expanded')"),'true');
     await wait(isText('hist-serie','2 medições'),'histórico de target');
     assert.equal(await js("document.querySelector('#hist-nome').textContent"),'target');
     assert.equal(await js("document.querySelector('#hist-delta').textContent"),'+3 MiB');
@@ -142,15 +145,15 @@ async function main(){
     assert.equal(await js("document.querySelector('#hist-variacao').disabled"),true);
     // Sample a small unobstructed region from the actual compositor output.
     const style=await js("(()=>{const el=document.querySelector('#hist-mapa .mb-bloco');el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect(),s=getComputedStyle(el,'::before');return {mask:s.maskImage,size:s.maskSize,color:s.backgroundColor,base:getComputedStyle(el).backgroundColor,x:Math.floor(r.x+r.width/2+scrollX),y:Math.floor(r.y+r.height/2+scrollY)};})()");
-    assert.equal(style.size,'7px 7px');
+    assert.equal(style.size,'9px 9px');
     assert.match(style.mask,/image\/svg/);
     const rgb=s=>s.match(/\d+/g).slice(0,3).map(Number);
     const color=rgb(style.color),background=rgb(style.base);
     assert(color[1]>color[0] && color[2]>color[0]);
     const snap=await cmd('Page.captureScreenshot',{format:'png',clip:{x:style.x,y:style.y,width:42,height:42,scale:1},captureBeyondViewport:true});
     const stats=await js("(async()=>{const i=new Image();i.src="+JSON.stringify('data:image/png;base64,'+snap.data)+";await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height).data,m={};for(let p=0;p<d.length;p+=4){const k=[d[p],d[p+1],d[p+2]].join(',');m[k]=(m[k]||0)+1;}return m;})()");
-    assert((stats[color.join(',')]??0)>40,'Quadrados verde-água visíveis no render');
-    assert((stats[background.join(',')]??0)>20,'Intervalos do fundo azul-noite visíveis no render');
+    assert((stats[color.join(',')]??0)>40,'Quadrados verdes visíveis no render');
+    assert((stats[background.join(',')]??0)>20,'Intervalos do fundo escuro visíveis no render');
     console.log('Textura renderizada em 42 × 42 px. Cor dos quadrados '+style.color+' ('+stats[color.join(',')]+' px), fundo '+style.base+' ('+stats[background.join(',')]+' px).');
     await change('hist-volume','new');await wait(isText('hist-sem-foto','Ainda não há'),'disco sem fotografias');
     await click('nav-scan');await wait("!document.querySelector('#scan-view').hidden && document.querySelector('#historico-view').hidden",'escaneamento local');

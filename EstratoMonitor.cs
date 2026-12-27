@@ -412,7 +412,7 @@ namespace Estrato {
                 Responder(stream,200,tipo,File.ReadAllBytes(Path.Combine(pasta,arquivo)));return;
             }
             if(metodo!="POST") throw new ErroApi(405,"Método não permitido.");
-            bool ajusteDisco=rota=="/api/discos/monitorar" || rota=="/api/discos/capturar" || rota=="/api/picos/monitorar";
+            bool ajusteDisco=rota=="/api/discos/monitorar" || rota=="/api/discos/capturar" || rota=="/api/discos/interromper" || rota=="/api/picos/monitorar";
             if(!ajusteDisco && rota!="/api/iniciar" && rota!="/api/encerrar" && rota!="/api/assistente") throw new ErroApi(404,"Recurso não encontrado.");
             if((Cab(cab,"Content-Type")??"").Split(';')[0].Trim()!="application/json") throw new ErroApi(415,"Envie JSON.");
             int tamanho;
