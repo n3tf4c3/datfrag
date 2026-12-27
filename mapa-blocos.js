@@ -226,6 +226,11 @@
       el.tabIndex = bloco.id === foco ? 0 : -1;
     }
     const corDivisa = win.getComputedStyle(container).getPropertyValue('--mb-divisa').trim();
+    // A block smaller than this has no room for the contents of its folder.
+    function comporta(id) {
+      const bloco = porId.get(String(id));
+      return !!bloco && bloco.largura >= 34 && bloco.altura >= 36;
+    }
     function pintar() {
       if (encerrado) return;
       const w = plano.clientWidth, h = plano.clientHeight;
@@ -236,7 +241,7 @@
       if (opcoes.submapa) {
         const {id, camada} = opcoes.submapa;
         const pai = porId.get(String(id));
-        camada.hidden = !pai || pai.largura < 34 || pai.altura < 36;
+        camada.hidden = !comporta(id);
         if (pai && !camada.hidden) {
           camada.style.left = pai.x + 'px';
           camada.style.top = pai.y + 'px';
@@ -382,7 +387,7 @@
       pintar();
     }
     return {
-      renderizar: atualizar, atualizar, selecionar,
+      renderizar: atualizar, atualizar, selecionar, comporta,
       destruir() {
         encerrado = true;
         if (quadro) win.cancelAnimationFrame(quadro);

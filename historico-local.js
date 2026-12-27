@@ -57,6 +57,8 @@
   // as in Escanear pasta. levels[0] is the folder at the top of the map; the last
   // level is the current folder shown in the table and the details.
   const levels = [];
+  // Levels of a reload still in progress. Another change of dates or of mode restarts from them.
+  let reloading = null;
   function mapOptions(index) {
     const open = item => openFrom(index, item);
     return {formatarBytes:bytes, pastasExpansiveis:true, aoSelecionar:open, aoAbrir:open, aoSubir:subir};
@@ -115,6 +117,8 @@
   }
   async function openChild(index, entry) {
     if (!levels[index]?.data) return;
+    // Without room inside the block, the folder takes the whole map.
+    if (!levels[index].map.comporta(entry.id)) { browse(entry.id); return; }
     trimLevels(index + 1);
     const request = ++mapRequest; ++detailRequest;
     folder = String(entry.id); offset = 0; inspectorOpen = true;
@@ -181,7 +185,7 @@
     ++version;
     ++inventoryRequest;
     volumes = []; dates = []; volumeId = ''; first = ''; last = ''; peakDate = '';
-    folder = root; offset = 0; lastCapture = ''; viewLoaded = false;
+    folder = root; offset = 0; lastCapture = ''; viewLoaded = false; reloading = null;
     clearMap(); clearSearch();
     for (const id of ['volume','antes','depois']) options(h(id), [], '');
     h('dia-picos').value = ''; h('termo').value = '';
@@ -192,7 +196,7 @@
   }
   const volumeLabel = v => v.nome && v.nome !== v.raiz ? v.nome + ' (' + v.raiz + ')' : v.raiz;
   function resetFolder() {
-    folder = root; offset = 0; inspectorOpen=false;
+    folder = root; offset = 0; inspectorOpen=false; reloading = null;
     clearMap(); clearSearch();
     h('termo').value = '';
   }
@@ -274,7 +278,7 @@
   }
   function browse(id) {
     if (!id) return;
-    trimLevels(0);
+    trimLevels(0); reloading = null;
     folder = String(id); offset = 0; inspectorOpen=true;
     clearSearch(); void loadMap();
   }
@@ -287,8 +291,9 @@
   // Reloads every open level, so the nesting survives a change of dates or of mode.
   // A level that no longer exists in the chosen photos closes along with those below it.
   async function loadMap() {
-    const chain = levels.length ? levels.map(l=>({id:l.id, nome:l.nome, offset:l.offset})) : [{id:folder}];
+    const chain = levels.length ? levels.map(l=>({id:l.id, nome:l.nome, offset:l.offset})) : reloading || [{id:folder}];
     chain.at(-1).offset = offset;
+    reloading = chain;
     clearMap();
     if (!volumeId || !first || !last) return;
     const request = mapRequest;
@@ -309,6 +314,7 @@
       const level = addLevel(chain[i].id, chain[i].nome);
       level.data = result.value; level.offset = chain[i].offset || 0;
     }
+    reloading = null;
     const current = levels.at(-1);
     folder = current.id; offset = current.offset; comparison = current.data;
     levels.forEach((_, i)=>drawLevel(i));
