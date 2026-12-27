@@ -54,6 +54,11 @@ namespace Estrato.TesteDisco {
         public static System.Func<System.DateTimeOffset> Data(int dia) {
             return () => new System.DateTimeOffset(2037,2,dia,12,0,0,System.TimeSpan.FromHours(-4));
         }
+        public static void Adiar(string deposito,System.DateTime ate) {
+            using(var db=new BancoDisco(System.IO.Path.Combine(deposito,"volumes.sqlite3")))
+            using(var q=db.Sql("UPDATE adiamentos SET ate=?"))
+                q.Executar(ate.ToString("yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture));
+        }
         public static long Intervalos(string deposito,string id) {
             using(var db=new BancoDisco(System.IO.Path.Combine(deposito,"teste.sqlite3")))
             using(var q=db.Sql("SELECT COUNT(*) FROM medidas WHERE pasta=?",System.Int64.Parse(id))) {
@@ -143,10 +148,26 @@ namespace Estrato.TesteDisco {
     [Estrato.TesteDisco.Relogio]::Dia = 24
     Start-Sleep -Seconds 2
     Conferir ('2037-02-24' -notin $servico.Estado().volumes[0].datas) 'Interromper adia a fotografia diária para o dia seguinte'
+    $servico.Dispose()
+    $servico = [Estrato.DiscoHistorico]::new($deposito,$volume,[Estrato.TesteDisco.Relogio]::Mutavel())
+    Start-Sleep -Seconds 2
+    Conferir ('2037-02-24' -notin $servico.Estado().volumes[0].datas -and $servico.Estado().volumes[0].monitorado) 'Reiniciar a bandeja no mesmo dia mantém o adiamento e a coleta diária'
     $servico.Capturar('teste')
     EsperarData '2037-02-24'
     Conferir ($servico.Estado().volumes[0].monitorado) 'Fotografar agora retoma depois de interromper sem desligar a coleta diária'
     ErroEsperado 400 { $servico.Interromper('..\fora') }
+    $servico.Dispose()
+    [Estrato.TesteDisco.Relogio]::Dia = 25
+    $servico = [Estrato.DiscoHistorico]::new($deposito,$volume,[Estrato.TesteDisco.Relogio]::Mutavel())
+    EsperarData '2037-02-25'
+    Conferir $true 'Fotografar agora também desfaz o adiamento guardado'
+    $servico.Interromper('teste')
+    $servico.Dispose()
+    [Estrato.TesteDisco.Relogio]::Adiar($deposito,[DateTime]::Today.AddDays(2))
+    [Estrato.TesteDisco.Relogio]::Dia = 26
+    $servico = [Estrato.DiscoHistorico]::new($deposito,$volume,[Estrato.TesteDisco.Relogio]::Mutavel())
+    EsperarData '2037-02-26'
+    Conferir $true 'Adiamento além de amanhã, deixado por um relógio atrasado, não segura a coleta'
     $servico.Monitorar('teste',$false)
     $servico.Dispose()
     $servico = $null
@@ -154,7 +175,7 @@ namespace Estrato.TesteDisco {
     [IO.Directory]::Move($volume,(Join-Path $area 'desconectado'))
     $servico = [Estrato.DiscoHistorico]::new($deposito,$volume,[Estrato.TesteDisco.Relogio]::Data(23))
     $offline = $servico.Estado().volumes[0]
-    Conferir (!$offline.disponivel -and !$offline.monitorado -and $servico.Serie('teste',$idTarget).pontos.Count -eq 4) 'Volume desconectado conserva histórico e seleção desativada ao reiniciar'
+    Conferir (!$offline.disponivel -and !$offline.monitorado -and $servico.Serie('teste',$idTarget).pontos.Count -eq 6) 'Volume desconectado conserva histórico e seleção desativada ao reiniciar'
     ErroEsperado 409 { $servico.Localizar('teste',$idTarget) }
 } finally {
     if ($null -ne $servico) { $servico.Dispose() }

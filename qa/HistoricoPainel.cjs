@@ -17,7 +17,7 @@ async function until(get,what) {
   throw Error('Tempo esgotado em '+what);
 }
 const days=['2025-03-20','2025-03-22'];
-let monitored=false,watch=false,expired=false;
+let monitored=false,watch=false,expired=false,slow=0;
 const writes=[];
 const mb=1024*1024;
 const volumes=[{id:'fixture',raiz:'Q:\\',nome:'Laboratório',disponivel:true,capacidade:1024*mb,livre:730*mb,datas:days},
@@ -26,7 +26,8 @@ const volumes=[{id:'fixture',raiz:'Q:\\',nome:'Laboratório',disponivel:true,cap
 const folders={
   raiz:{nome:'Laboratório',pai:null,caminho:'Q:\\',child:'2',start:10,end:13},
   2:{nome:'Repo',pai:'raiz',caminho:'Q:\\Repo',child:'3',start:10,end:13},
-  3:{nome:'target',pai:'2',caminho:'Q:\\Repo\\target',child:'4',start:10,end:13},
+  3:{nome:'target',pai:'2',caminho:'Q:\\Repo\\target',child:'4',small:'5',start:10,end:13},
+  5:{nome:'mini',pai:'3',caminho:'Q:\\Repo\\target\\mini',start:0,end:0},
   4:{nome:'debug',pai:'3',caminho:'Q:\\Repo\\target\\debug',start:10,end:13}
 };
 const server=http.createServer(async(req,res)=>{
@@ -52,8 +53,9 @@ const server=http.createServer(async(req,res)=>{
     if(p==='/api/discos')return send({volumes:volumes.map(v=>({...v,monitorado:v.id==='fixture' && monitored})),captura:null});
     if(p==='/api/discos/comparar'){
       const id=q.get('pasta'), f=folders[id], child=folders[f.child], same=q.get('antes')===q.get('depois');
+      if(slow)await delay(slow);
       return send({pasta:id, nome:f.nome, caminho:f.caminho, pai:f.pai, inicioBytes:f.start*mb, fimBytes:(same?f.start:f.end)*mb,
-        total:child?1:0, itens:child?[{id:f.child,nome:child.nome,tipo:'pasta',antes:f.start*mb,depois:(same?f.start:f.end)*mb,delta:same?0:3*mb}]:[]});
+        total:child?(f.small?2:1):0, itens:child?[...(f.small?[{id:f.small,nome:folders[f.small].nome,tipo:'pasta',antes:512,depois:512,delta:0}]:[]),{id:f.child,nome:child.nome,tipo:'pasta',antes:f.start*mb,depois:(same?f.start:f.end)*mb,delta:same?0:3*mb}]:[]});
     }
     if(p==='/api/discos/buscar')return send({itens:[{id:'3',nome:'target',caminho:folders['3'].caminho,bytes:13*mb}],mais:false});
     if(p==='/api/discos/serie')return send({pontos:days.map((data,i)=>({data,bytes:(i?13:10)*mb}))});
@@ -116,6 +118,19 @@ async function main(){
     assert.equal(await js("document.querySelector('#hist-ramo-1:not([hidden]) button[data-mb-id=\"3\"]')?.getAttribute('aria-label').startsWith('target')"),true,'target aberto dentro do bloco de Repo');
     assert.equal(await js("document.querySelector('#hist-mapa button[data-mb-id=\"2\"]').getAttribute('aria-expanded')"),'true');
     await wait(isText('hist-serie','2 medições'),'histórico de target');
+    slow=300;
+    await click('hist-variacao');await delay(60);await click('hist-tamanho');
+    await wait("document.querySelector('#hist-tamanho').getAttribute('aria-pressed')==='true' && document.querySelector('#hist-nome').textContent==='target'",'duas trocas seguidas de modo');
+    slow=0;
+    assert.equal(await js("!!document.querySelector('#hist-ramo-1:not([hidden]) button[data-mb-id=\"3\"]') && !!document.querySelector('#hist-ramo-2:not([hidden])')"),true,'Níveis abertos conservados depois de duas trocas seguidas');
+    await js("[...document.querySelectorAll('#hist-linhas button')].find(b=>b.textContent==='mini').click()");
+    await click('hist-abrir');
+    await wait("document.querySelector('#hist-caminho').textContent.endsWith('mini') && !document.querySelector('#hist-ramo-1')",'pasta sem espaço no bloco ocupa o mapa inteiro');
+    await click('hist-subir');await wait("document.querySelector('#hist-caminho').textContent.endsWith('target')",'volta da pasta pequena');
+    await click('hist-subir');await wait("document.querySelector('#hist-caminho').textContent.endsWith('Repo')",'volta a Repo');
+    await js("document.querySelector('#hist-mapa button[data-mb-id=\"3\"]').click()");
+    await wait("document.querySelector('#hist-nome').textContent==='target' && !!document.querySelector('#hist-ramo-1:not([hidden])')",'reabrir target dentro de Repo');
+    await wait(isText('hist-serie','2 medições'),'histórico de target reaberto');
     assert.equal(await js("document.querySelector('#hist-nome').textContent"),'target');
     assert.equal(await js("document.querySelector('#hist-delta').textContent"),'+3 MiB');
     assert(await js("document.querySelector('#hist-detalhe').getBoundingClientRect().top >= document.querySelector('#hist-mapa').getBoundingClientRect().bottom"));

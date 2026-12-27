@@ -152,10 +152,18 @@ namespace Estrato {
             baseExcluida=parent!=null && parent.Parent!=null && parent.Parent.Name.Equals("dados-locais",CI)?parent.Parent.FullName:deposito;
             Privado(deposito);
             using(var db=new BancoDisco(Path.Combine(deposito,"volumes.sqlite3"))) {
-                db.Exec("PRAGMA journal_mode=WAL;CREATE TABLE IF NOT EXISTS volumes(id TEXT PRIMARY KEY, nome TEXT NOT NULL, raiz TEXT NOT NULL, ativo INTEGER NOT NULL)");
+                db.Exec("PRAGMA journal_mode=WAL;CREATE TABLE IF NOT EXISTS volumes(id TEXT PRIMARY KEY, nome TEXT NOT NULL, raiz TEXT NOT NULL, ativo INTEGER NOT NULL);"+
+                    "CREATE TABLE IF NOT EXISTS adiamentos(id TEXT PRIMARY KEY, ate TEXT NOT NULL)");
                 using(var cmd=db.Sql("SELECT id,nome,raiz,ativo FROM volumes"))while(cmd.Proximo()){
                     var v=new Vol{Id=cmd.Texto(0),Nome=cmd.Texto(1),Raiz=cmd.Texto(2),Ativo=cmd.Numero(3)!=0};
                     if(IdValido(v.Id))cadastro[v.Id]=v;
+                }
+                using(var q=db.Sql("SELECT id,ate FROM adiamentos"))while(q.Proximo()){
+                    DateTime ate;
+                    // An interruption never postpones beyond tomorrow. A later date means
+                    // that the clock was set back, so the daily photo resumes.
+                    if(cadastro.ContainsKey(q.Texto(0)) && DateTime.TryParseExact(q.Texto(1),"yyyy-MM-dd",Cultura,DateTimeStyles.AssumeLocal,out ate) &&
+                        ate>DateTime.Now && ate<=DateTime.Today.AddDays(1))novatentativa[q.Texto(0)]=ate.ToUniversalTime();
                 }
             }
             worker=new Thread(Executar){IsBackground=true,Name="Estrato: fotografias diárias",Priority=ThreadPriority.BelowNormal};worker.Start();
@@ -245,10 +253,18 @@ namespace Estrato {
             var registrado=new Vol{Id=v.Id,Nome=v.Nome,Raiz=v.Raiz,Ativo=ativo};
             lock(sync)cadastro[v.Id]=registrado;
         }
+        // Keeps the postponed day across restarts of the tray. Null resumes the daily photo.
+        void Adiar(string id,DateTime? ate){
+            using(var db=new BancoDisco(Path.Combine(deposito,"volumes.sqlite3"))){
+                if(ate==null)using(var q=db.Sql("DELETE FROM adiamentos WHERE id=?"))q.Executar(id);
+                else using(var q=db.Sql("INSERT OR REPLACE INTO adiamentos(id,ate) VALUES(?,?)"))q.Executar(id,ate.Value.ToString("yyyy-MM-dd",Cultura));
+            }
+        }
         public void Monitorar(string id,bool ativo){
             lock(controle){
                 var v=Volume(id,ativo);
                 Registrar(v,ativo);
+                if(ativo)Adiar(id,null);
                 lock(sync){
                     if(ativo){novatentativa.Remove(id);falhas.Remove(id);}
                     else{pedidos.Remove(id);if(atual!=null && atual.V.Id==id)atual.Cancelado=true;}
@@ -258,7 +274,7 @@ namespace Estrato {
         }
         public void Capturar(string id){
             lock(controle){
-                Vol v=Volume(id,true);Registrar(v,v.Ativo);
+                Vol v=Volume(id,true);Registrar(v,v.Ativo);Adiar(id,null);
                 lock(sync){pedidos.Add(id);novatentativa.Remove(id);}
                 sinal.Set();
             }
@@ -267,15 +283,18 @@ namespace Estrato {
         // the next attempt waits until the next local day instead of restarting at once.
         public void Interromper(string id){
             lock(controle){
-                Vol v=Volume(id,false);
+                Volume(id,false);
+                DateTime amanha=DateTime.Today.AddDays(1);
+                bool diaria;
                 lock(sync){
                     pedidos.Remove(id);
                     if(atual!=null && atual.V.Id==id)atual.Cancelado=true;
                     Vol escolha;
-                    if(cadastro.TryGetValue(id,out escolha) && escolha.Ativo)
-                        novatentativa[id]=DateTime.Today.AddDays(1).ToUniversalTime();
+                    diaria=cadastro.TryGetValue(id,out escolha) && escolha.Ativo;
+                    if(diaria)novatentativa[id]=amanha.ToUniversalTime();
                 }
                 sinal.Set();
+                if(diaria)Adiar(id,amanha);
             }
         }
         void Executar(){
